@@ -555,14 +555,18 @@ def fetch_availability(url):
     „gone“: Seite gibt es nicht mehr (404/410) – MVW führt abgelaufene Filme
     teils noch wochenlang weiter, die Videodatei liegt dann oft noch auf dem CDN."""
     out = {"until": None, "geo": None, "gone": False}
-    m = re.search(r"arte\.tv/\w+/videos/(\d+-\d+-[A-Z])/", url)
+    m = re.search(r"arte\.tv/(?:\w+/videos|guide/\w+)/(\d+-\d+-[A-Z])/", url)
     if m:
         r = page_get(f"https://api.arte.tv/api/player/v2/config/de/{m.group(1)}")
         if r.status_code in (404, 410):
             out["gone"] = True
             return out
         j = r.json()
-        end = (((j.get("data") or {}).get("attributes") or {}).get("rights") or {}).get("end")
+        attrs = (j.get("data") or {}).get("attributes") or {}
+        if not attrs.get("streams"):          # Rechte abgelaufen: API antwortet, aber ohne Streams
+            out["gone"] = True
+            return out
+        end = (attrs.get("rights") or {}).get("end")
         out["until"] = _iso(end) if end else None
         return out
     r = page_get(url)
@@ -574,7 +578,20 @@ def fetch_availability(url):
     html = r.text
     # 3sat lässt die Seite nach Ablauf stehen, entfernt aber den Player
     # (Paddington 2, Parasite) → wie eine tote Seite behandeln (ggf. Hidden Gem)
+    # Abgelaufen, obwohl die Seite noch antwortet:
+    #  · Weiterleitung auf eine allgemeine Seite (KiKA: Film → /filme)
+    #  · 3sat: Seite bleibt, Player ist weg (Paddington 2, Parasite)
+    #  · ARD-Mediathek: Seite bleibt, ohne Streams und ohne Ablaufdatum
+    from urllib.parse import urlsplit, unquote
+    p0 = unquote(urlsplit(url).path).rstrip("/")
+    p1 = unquote(urlsplit(getattr(r, "url", url) or url).path).rstrip("/")
+    if p1 != p0 and p0.startswith(p1 + "/"):      # Weiterleitung auf eine übergeordnete Seite
+        out["gone"] = True
+        return out
     if "3sat.de/" in url and "zdfplayer-jsb" not in html:
+        out["gone"] = True
+        return out
+    if "ardmediathek.de/" in url and '"streams"' not in html and "availableToDateTime" not in html:
         out["gone"] = True
         return out
     for pat in (r'Verfügbar bis <time dateTime="([^"]+)"',          # ZDF
