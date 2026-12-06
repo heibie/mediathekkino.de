@@ -1,3 +1,9 @@
+# immer HTTPS
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
 # Filmdaten ändern sich 2× täglich – immer neu prüfen, aber per ETag effizient
 <FilesMatch "\.json$">
   Header set Cache-Control "no-cache"

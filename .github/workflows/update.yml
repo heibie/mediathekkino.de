@@ -35,7 +35,7 @@ jobs:
 
       # TMDB-Abgleich, Wikidata, Ablaufdaten, IMDb-Dataset zwischen Läufen behalten
       - name: Cache wiederherstellen
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: cache
           key: build-cache-${{ github.run_id }}
@@ -46,6 +46,15 @@ jobs:
           TMDB_KEY: ${{ secrets.TMDB_KEY }}
           OMDB_KEY: ${{ secrets.OMDB_KEY }}
         run: python3 scripts/build.py
+
+      # Cache auch nach einem Abbruch (Plausibilitätsprüfung) sichern,
+      # sonst finge jeder Lauf wieder bei null an
+      - name: Cache sichern
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: cache
+          key: build-cache-${{ github.run_id }}
 
       - name: Ergebnis committen und pushen
         run: |
