@@ -38,6 +38,8 @@ jobs:
             --include='index.html' \
             --include='.htaccess' --include='daten.html' --include='impressum.html' \
             --include='assets/***' \
+            --include='proxy/' \
+            --include='proxy/check.php' \
             --include='data/' \
             --include='data/films.json' \
             --exclude='*' \

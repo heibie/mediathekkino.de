@@ -45,6 +45,8 @@ jobs:
         env:
           TMDB_KEY: ${{ secrets.TMDB_KEY }}
           OMDB_KEY: ${{ secrets.OMDB_KEY }}
+          CHECK_PROXY: https://mediathekkino.de/proxy/check.php
+          CHECK_TOKEN: ${{ secrets.CHECK_TOKEN }}
         run: python3 scripts/build.py
 
       # Cache auch nach einem Abbruch (Plausibilitätsprüfung) sichern,

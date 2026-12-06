@@ -15,6 +15,7 @@ Caches liegen in cache/ (TMDB-Abgleich, IMDb-Dataset, OMDb).
 """
 import gzip
 import json
+from collections import Counter
 import os
 import re
 import sys
@@ -35,6 +36,10 @@ if (ROOT / "config.local.json").exists():
     cfg = json.loads((ROOT / "config.local.json").read_text())
 TMDB_KEY = os.environ.get("TMDB_KEY") or cfg.get("tmdb_key")
 OMDB_KEY = os.environ.get("OMDB_KEY") or cfg.get("omdb_key")
+# Prüf-Proxy auf mediathekkino.de (All-Inkl, DE): GitHub-Runner stehen in den USA
+# und bekommen geogesperrte Videodateien/Seiten nicht. Ohne Konfiguration direkt.
+CHECK_PROXY = os.environ.get("CHECK_PROXY") or cfg.get("check_proxy")
+CHECK_TOKEN = os.environ.get("CHECK_TOKEN") or cfg.get("check_token")
 if not TMDB_KEY:
     sys.exit("TMDB_KEY fehlt (config.local.json oder Umgebungsvariable)")
 
@@ -506,6 +511,37 @@ def _iso(s):
         return None
 
 
+def proxy_check(mode, urls):
+    """→ {url: {"status": int, "body"?: str}} über den Prüf-Proxy"""
+    r = S.post(CHECK_PROXY, json={"mode": mode, "urls": urls},
+               headers={"X-Check-Token": CHECK_TOKEN}, timeout=90)
+    r.raise_for_status()
+    return r.json()["results"]
+
+
+class _Resp:
+    def __init__(self, status, text):
+        self.status_code, self.text = status, text
+
+    def json(self):
+        return json.loads(self.text)
+
+
+def page_get(url):
+    """GET direkt; bei verdächtiger Antwort (Geosperre, Fehler) über den Proxy."""
+    try:
+        r = S.get(url, headers=BROWSER_UA, timeout=20)
+        if r.status_code in (200, 404, 410) or not CHECK_PROXY:
+            return r
+    except requests.RequestException:
+        if not CHECK_PROXY:
+            raise
+    res = proxy_check("get", [url]).get(url) or {}
+    if not res.get("status"):
+        raise requests.RequestException(f"Proxy: keine Antwort für {url}")
+    return _Resp(res["status"], res.get("body") or "")
+
+
 def fetch_availability(url):
     """→ {"until": ts|None, "geo": "AT"|None, "gone": bool}
     „gone“: Seite gibt es nicht mehr (404/410) – MVW führt abgelaufene Filme
@@ -513,7 +549,7 @@ def fetch_availability(url):
     out = {"until": None, "geo": None, "gone": False}
     m = re.search(r"arte\.tv/\w+/videos/(\d+-\d+-[A-Z])/", url)
     if m:
-        r = S.get(f"https://api.arte.tv/api/player/v2/config/de/{m.group(1)}", headers=BROWSER_UA, timeout=20)
+        r = page_get(f"https://api.arte.tv/api/player/v2/config/de/{m.group(1)}")
         if r.status_code in (404, 410):
             out["gone"] = True
             return out
@@ -521,10 +557,12 @@ def fetch_availability(url):
         end = (((j.get("data") or {}).get("attributes") or {}).get("rights") or {}).get("end")
         out["until"] = _iso(end) if end else None
         return out
-    r = S.get(url, headers=BROWSER_UA, timeout=20)
+    r = page_get(url)
     if r.status_code in (404, 410):
         out["gone"] = True
         return out
+    if r.status_code != 200:
+        raise requests.RequestException(f"HTTP {r.status_code}")   # nicht cachen, nächster Lauf
     html = r.text
     for pat in (r'Verfügbar bis <time dateTime="([^"]+)"',          # ZDF
                 r'"availableToDateTime":"([^"]+)"',                 # ARD
@@ -580,8 +618,29 @@ def files_alive(urls):
             return u, 200 <= r.status_code < 300
         except requests.RequestException:
             return u, False
+    urls = sorted(set(urls))
+    codes = {}
+    if CHECK_PROXY:
+        def batch(chunk):
+            try:
+                return {u: (v.get("status") or 0) for u, v in proxy_check("head", chunk).items()}
+            except (requests.RequestException, ValueError, KeyError) as e:
+                log(f"  Proxy-Fehler: {e}")
+                return {u: None for u in chunk}      # unbekannt ≠ tot
+        chunks = [urls[i:i + 60] for i in range(0, len(urls), 60)]
+        with ThreadPoolExecutor(max_workers=3) as ex:
+            for part in ex.map(batch, chunks):
+                codes.update(part)
+        unknown = [u for u, c in codes.items() if c is None]
+        if len(unknown) > len(urls) / 2:
+            raise SystemExit(f"Abbruch: Prüf-Proxy für {len(unknown)}/{len(urls)} Dateien ohne Antwort")
+        res = {u: (c is None or 200 <= c < 300) for u, c in codes.items()}
+        fails = Counter(c for c in codes.values() if c is not None and not 200 <= c < 300)
+        log(f"Videodateien bei toten Seiten (über Prüf-Proxy): {sum(res.values())}/{len(res)} noch abrufbar"
+            + (f", Fehlercodes {dict(fails)}" if fails else ""))
+        return res
     with ThreadPoolExecutor(max_workers=8) as ex:
-        res = dict(ex.map(one, sorted(set(urls))))
+        res = dict(ex.map(one, urls))
     log(f"Videodateien bei toten Seiten: {sum(res.values())}/{len(res)} noch abrufbar")
     return res
 
