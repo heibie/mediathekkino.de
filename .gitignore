@@ -1,0 +1,4 @@
+config.local.json
+cache/
+.DS_Store
+__pycache__/

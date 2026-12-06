@@ -1,0 +1,224 @@
+// Mediathek-Kino – Liste + Detailspalte über data/films.json
+(function () {
+  const IMG = 'https://image.tmdb.org/t/p/';
+  const CHANNEL_NAMES = { 'ARTE.DE': 'ARTE', '3Sat': '3sat', 'ZDF-tivi': 'ZDFtivi' };
+  const chName = (c) => CHANNEL_NAMES[c] || c;
+  const fmtNum = (n) => n >= 1000 ? Math.round(n / 1000) + 'k' : String(n);
+  const fmtRating = (r) => r == null ? '–' : r.toFixed(1).replace('.', ',');
+  const fmtDate = (ts) => new Date(ts * 1000).toLocaleDateString('de-DE', { day: 'numeric', month: 'short' });
+  const fmtDay = (ts) => new Date(ts * 1000).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const NOW = Date.now() / 1000;
+  const SOON = 7 * 86400;
+  const mobile = () => window.matchMedia('(max-width: 900px)').matches;
+
+  const $ = (s) => document.querySelector(s);
+  const cover = $('.cover');
+  const detail = $('.detail');
+  const list = $('.film-list');
+  const backdrop = $('.backdrop-img');
+
+  // channels: leer = alle Sender; sonst nur die ausgewählten
+  const state = { all: [], films: [], current: 0, min: 7, sort: 'rating', channels: new Set(), genres: new Set(), gems: false };
+
+  const score = (f) => f.imdb_rating ?? (f.tmdb_rating - 0.3);
+  // inzwischen abgelaufene Angebote ausblenden (Daten werden nur 2× täglich erneuert)
+  // „Hidden Gems“: Mediathek-Seite weg, Videodatei noch abrufbar – nur auf Wunsch
+  const visibleOffers = (f) => f.offers.filter((o) => !(o.until && o.until < NOW) &&
+    (state.gems || !o.page_gone) &&
+    (!state.channels.size || state.channels.has(chName(o.channel))));
+  // bis wann der Film (bei den gewählten Sendern) noch läuft – spätestes Ablaufdatum
+  const until = (f) => Math.max(0, ...visibleOffers(f).map((o) => o.until || 0)) || null;
+
+  function offerNote(o) {
+    const parts = [];
+    if (o.since > NOW) parts.push(`im TV am ${fmtDate(o.since)} – schon online`);
+    if (o.until) parts.push((o.until - NOW < SOON ? '⏰ nur noch bis ' : 'bis ') + fmtDay(o.until));
+    else if (o.since <= NOW) parts.push(`seit ${fmtDate(o.since)}`);
+    if (o.geo && o.geo !== 'DE') parts.push(`nur in ${o.geo}`);
+    if (o.variants.length) parts.push('auch OV/UT');
+    return parts.join(' · ');
+  }
+
+  function applyFilters(keepId) {
+    const n = state.channels.size + state.genres.size;
+    $('.more-count').textContent = n ? `${n} aktiv` : '';
+    const films = state.all.filter((f) => score(f) >= state.min && visibleOffers(f).length &&
+      (!state.genres.size || (f.genres || []).some((g) => state.genres.has(g))));
+    if (state.sort === 'new') films.sort((a, b) => Math.min(b.since, NOW) - Math.min(a.since, NOW));
+    else if (state.sort === 'expiring') films.sort((a, b) => (until(a) || 9e9) - (until(b) || 9e9));
+    else films.sort((a, b) => score(b) - score(a) || b.imdb_votes - a.imdb_votes);
+    state.films = films;
+    const idx = keepId ? films.findIndex((f) => f.tmdb_id === keepId) : -1;
+    renderList();
+    select(idx >= 0 ? idx : 0, { hash: false, open: false, scroll: false });
+  }
+
+  // ── Liste ──────────────────────────────────────────────────────────────────
+  function renderList() {
+    $('.list-count').textContent = state.films.length === 1 ? '1 Film' : `${state.films.length} Filme`;
+    list.replaceChildren(...state.films.map((f, i) => {
+      const li = document.createElement('li');
+      li.dataset.i = i;
+      li.tabIndex = 0;
+      const channels = [...new Set(visibleOffers(f).map((o) => chName(o.channel)))].join(', ');
+      const u = until(f);
+      const onlyFile = visibleOffers(f).every((o) => o.page_gone);
+      const meta = [f.year, (f.genres || []).slice(0, 2).join(', ')].filter(Boolean).join(' · ');
+      li.innerHTML = `
+        <span class="l-rating">${f.imdb_rating != null ? fmtRating(f.imdb_rating) : `<small>TMDB</small>${fmtRating(f.tmdb_rating)}`}${f.imdb_votes ? `<small>${fmtNum(f.imdb_votes)}</small>` : ''}</span>
+        ${f.poster ? `<img src="${IMG}w92${esc(f.poster)}" alt="" loading="lazy">` : '<span class="l-noimg"></span>'}
+        <span class="l-title"><b>${esc(f.title)}</b><span>${esc(meta)}</span></span>
+        <span class="l-channel">${esc(channels)}${onlyFile ? '<small>💎 nur als Datei</small>' : ''}${u ? `<small class="${u - NOW < SOON ? 'soon' : ''}">bis ${fmtDay(u)}</small>` : ''}</span>`;
+      li.addEventListener('click', () => select(i, { open: true, scroll: false }));
+      li.addEventListener('keydown', (e) => { if (e.key === 'Enter') select(i, { open: true, scroll: false }); });
+      return li;
+    }));
+  }
+
+  // ── Auswahl ────────────────────────────────────────────────────────────────
+  function select(i, { hash = true, open = false, scroll = true } = {}) {
+    if (!state.films.length) {
+      cover.replaceChildren();
+      detail.innerHTML = '<p class="empty">Keine Filme für diese Auswahl.</p>';
+      backdrop.style.backgroundImage = '';
+      return;
+    }
+    state.current = Math.max(0, Math.min(state.films.length - 1, i));
+    renderDetail(state.films[state.current]);
+    list.querySelectorAll('li.is-current').forEach((li) => li.classList.remove('is-current'));
+    const li = list.children[state.current];
+    if (li) {
+      li.classList.add('is-current');
+      if (scroll && !mobile()) li.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+    if (open && mobile()) document.body.classList.add('panel-open');
+    if (hash) history.replaceState(null, '', '#film=' + state.films[state.current].tmdb_id);
+  }
+
+  function renderDetail(f) {
+    const meta = [f.year, f.runtime ? f.runtime + ' min' : '', (f.genres || []).slice(0, 3).join(', '), (f.countries || []).join('/')]
+      .filter(Boolean).join(' · ');
+    const ratings = [];
+    if (f.imdb_rating != null) {
+      ratings.push(`<a class="rating imdb" href="https://www.imdb.com/title/${esc(f.imdb_id)}/" target="_blank" rel="noopener">IMDb <b>${fmtRating(f.imdb_rating)}</b> <small>${fmtNum(f.imdb_votes)}</small></a>`);
+    }
+    ratings.push(`<a class="rating" href="https://www.themoviedb.org/movie/${f.tmdb_id}" target="_blank" rel="noopener">TMDB <b>${fmtRating(f.tmdb_rating)}</b> <small>${fmtNum(f.tmdb_votes)}</small></a>`);
+    const q = encodeURIComponent(f.original_title || f.title);
+    if (f.rt != null) ratings.push(`<a class="rating rt" href="https://www.rottentomatoes.com/search?search=${q}" target="_blank" rel="noopener" title="Rotten Tomatoes: Anteil positiver Kritiken">🍅 <b>${f.rt}%</b></a>`);
+    if (f.mc != null) ratings.push(`<a class="rating mc ${f.mc >= 61 ? 'mc-good' : f.mc >= 40 ? 'mc-mid' : 'mc-bad'}" href="https://www.metacritic.com/search/${q}/" target="_blank" rel="noopener" title="Metascore (0–100)">Metascore <b>${f.mc}</b></a>`);
+    if (f.lexikon != null) ratings.push(`<a class="rating" href="https://www.filmdienst.de/suche?q=${encodeURIComponent(f.title)}" target="_blank" rel="noopener" title="Lexikon des internationalen Films / filmdienst (1–5)">filmdienst <b>${'★'.repeat(Math.round(f.lexikon))}</b></a>`);
+    const offers = visibleOffers(f).map((o) => {
+      const soon = o.until && o.until - NOW < SOON;
+      const files = (o.videos || []).map((v) => {
+        const hls = /\.m3u8(\?|$)|\/manifest\//.test(v.url);
+        return `<a href="${esc(v.url)}" target="_blank" rel="noopener" title="${hls ? 'Stream-Playlist (z. B. in VLC öffnen)' : 'Videodatei direkt'}">${esc(v.label)}${hls ? ' (Stream)' : ''}</a>`;
+      }).join('');
+      const fileRow = files ? `<div class="files"><span>⬇ Datei:</span>${files}</div>` : '';
+      if (o.page_gone) {
+        return `<div class="offer-box"><div class="offer offer-gone">${esc(chName(o.channel))}<small>nicht mehr in der Mediathek – Datei noch abrufbar</small></div>${fileRow}</div>`;
+      }
+      return `<div class="offer-box"><a class="offer" href="${esc(o.url)}" target="_blank" rel="noopener">▶ ${esc(chName(o.channel))}<small class="${soon ? 'soon' : ''}">${esc(offerNote(o))}</small></a>${fileRow}</div>`;
+    }).join('');
+    const original = f.original_title && f.original_title !== f.title ? `<p class="original">${esc(f.original_title)}</p>` : '';
+    detail.innerHTML = `
+      <h2>${esc(f.title)}</h2>${original}
+      <p class="meta">${esc(meta)}</p>
+      <div class="ratings">${ratings.join('')}</div>
+      <div class="offers">${offers}</div>
+      ${f.overview ? `<p class="overview">${esc(f.overview)}</p>` : ''}`;
+    backdrop.style.backgroundImage = f.backdrop ? `url(${IMG}w780${f.backdrop})` : '';
+    cover.style.backgroundImage = f.backdrop ? `url(${IMG}w780${f.backdrop})` : '';
+    cover.innerHTML = f.poster
+      ? `<img src="${IMG}w342${esc(f.poster)}" alt="Filmplakat ${esc(f.title)}">`
+      : `<div class="cover-fallback">${esc(f.title)}</div>`;
+  }
+
+  // ── Steuerung ──────────────────────────────────────────────────────────────
+  $('.panel-close').addEventListener('click', () => document.body.classList.remove('panel-open'));
+  document.addEventListener('keydown', (e) => {
+    if (e.target.closest('input, textarea')) return;
+    if (e.key === 'Escape') document.body.classList.remove('panel-open');
+    const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (step && (e.target === document.body || e.target.closest('.film-list'))) {
+      e.preventDefault();
+      select(state.current + step);
+      if (e.target.closest('.film-list')) list.children[state.current]?.focus({ preventScroll: true });
+    }
+  });
+
+  // Filter
+  const currentId = () => state.films[state.current]?.tmdb_id;
+  const gemsBtn = $('[data-gems]');
+  gemsBtn.addEventListener('click', () => {
+    state.gems = !state.gems;
+    gemsBtn.classList.toggle('is-active', state.gems);
+    gemsBtn.setAttribute('aria-pressed', state.gems);
+    applyFilters(currentId());
+  });
+  document.querySelectorAll('[data-min]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-min]').forEach((x) => x.classList.toggle('is-active', x === b));
+    state.min = parseFloat(b.dataset.min);
+    applyFilters(currentId());
+  }));
+  document.querySelectorAll('[data-sort]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-sort]').forEach((x) => x.classList.toggle('is-active', x === b));
+    state.sort = b.dataset.sort;
+    applyFilters();
+  }));
+
+  // Auswahl-Chips (Sender, Genres): „alle“ oder gezielt einzelne anwählen (Mehrfachauswahl)
+  function renderChips(box, label, set, valuesOf) {
+    const counts = {};
+    state.all.forEach((f) => new Set(valuesOf(f)).forEach((v) => { counts[v] = (counts[v] || 0) + 1; }));
+    box.innerHTML = `<span class="filter-label">${label}</span>`;
+    const allBtn = document.createElement('button');
+    allBtn.type = 'button';
+    allBtn.textContent = 'alle';
+    box.appendChild(allBtn);
+    const btns = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b, 'de')).map((v) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.value = v;
+      b.innerHTML = `${esc(v)}<small>${counts[v]}</small>`;
+      box.appendChild(b);
+      return b;
+    });
+    const sync = () => {
+      allBtn.classList.toggle('is-active', !set.size);
+      btns.forEach((b) => b.classList.toggle('is-active', set.has(b.dataset.value)));
+    };
+    allBtn.addEventListener('click', () => { set.clear(); sync(); applyFilters(currentId()); });
+    btns.forEach((b) => b.addEventListener('click', () => {
+      const v = b.dataset.value;
+      set.has(v) ? set.delete(v) : set.add(v);
+      sync();
+      applyFilters(currentId());
+    }));
+    sync();
+  }
+
+  fetch('data/films.json', { cache: 'no-cache' })
+    .then((r) => r.json())
+    .then((data) => {
+      state.all = data.films;
+      const gen = new Date(data.generated);
+      $('.stand').textContent = `Stand: ${gen.toLocaleDateString('de-DE')} ${gen.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} · ${data.count} Filme mit Wertung`;
+      const gems = state.all.filter((f) => f.offers.every((o) => o.page_gone)).length;
+      gemsBtn.querySelector('small').textContent = gems;
+      renderChips($('.filter-channels'), 'Sender', state.channels, (f) => f.offers.map((o) => chName(o.channel)));
+      renderChips($('.filter-genres'), 'Genre', state.genres, (f) => f.genres || []);
+      const m = location.hash.match(/film=(\d+)/);
+      const wanted = m ? +m[1] : null;
+      if (wanted && !state.all.some((f) => f.tmdb_id === wanted && score(f) >= state.min)) {
+        state.min = 0;
+        document.querySelectorAll('[data-min]').forEach((x) => x.classList.toggle('is-active', x.dataset.min === '0'));
+      }
+      applyFilters(wanted);
+      if (wanted) {
+        list.children[state.current]?.scrollIntoView({ block: 'center' });
+        if (mobile()) document.body.classList.add('panel-open');
+      }
+    })
+    .catch(() => { detail.innerHTML = '<p class="empty">Daten konnten nicht geladen werden.</p>'; });
+})();

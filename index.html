@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mediathek-Kino 🍿 Sehenswerte Filme aus ARD, ZDF, ARTE &amp; Co.</title>
+<meta name="description" content="Gut bewertete Spielfilme, die gerade in den Mediatheken von ARD, ZDF, ARTE, 3sat & Co. laufen – automatisch aktualisiert, mit IMDb- und TMDB-Wertungen.">
+<meta name="theme-color" content="#0d0d12">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"><div class="backdrop-img"></div></div>
+
+<header class="site-header">
+  <h1 class="logo"><span class="logo-mark" aria-hidden="true">🍿</span><span class="logo-text">Mediathek-<em>Kino</em></span></h1>
+  <p class="lede">Sehenswerte Spielfilme, die gerade kostenlos in den öffentlich-rechtlichen Mediatheken laufen.</p>
+</header>
+
+<section class="filters" aria-label="Filter">
+  <div class="filter-group" role="group" aria-label="Mindestwertung">
+    <span class="filter-label">IMDb ab</span>
+    <button type="button" data-min="0">alle</button>
+    <button type="button" data-min="6.5">6,5</button>
+    <button type="button" data-min="7" class="is-active">7,0</button>
+    <button type="button" data-min="7.5">7,5</button>
+  </div>
+  <div class="filter-group" role="group" aria-label="Sortierung">
+    <span class="filter-label">Sortierung</span>
+    <button type="button" data-sort="rating" class="is-active">Wertung</button>
+    <button type="button" data-sort="new">neu</button>
+    <button type="button" data-sort="expiring">läuft bald ab</button>
+  </div>
+  <div class="filter-group" role="group" aria-label="Hidden Gems">
+    <button type="button" data-gems aria-pressed="false" title="Auch Filme zeigen, die nicht mehr in der Mediathek stehen, deren Videodatei aber noch abrufbar ist">💎 Hidden Gems<small></small></button>
+  </div>
+  <details class="more-filters">
+    <summary>Weitere Filter <span class="more-count"></span></summary>
+    <div class="filter-group filter-channels" role="group" aria-label="Sender"></div>
+    <div class="filter-group filter-genres" role="group" aria-label="Genre"></div>
+  </details>
+</section>
+
+<main class="layout">
+  <section class="list-section" aria-label="Filmliste">
+    <p class="list-count"></p>
+    <ol class="film-list"></ol>
+  </section>
+
+  <aside class="panel" aria-label="Filmdetails">
+    <button type="button" class="panel-close" aria-label="Details schließen">×</button>
+    <div class="cover"></div>
+    <article class="detail" aria-live="polite"></article>
+  </aside>
+</main>
+
+<footer class="site-footer">
+  <nav class="footer-nav" aria-label="Seiten">
+    <a href="./" aria-current="page">Filme</a>
+    <a href="daten.html">Daten &amp; FAQ</a>
+    <a href="impressum.html">Impressum</a>
+    <a href="impressum.html#datenschutz">Datenschutz</a>
+  </nav>
+  <p class="stand"></p>
+  <p>Programmdaten: <a href="https://mediathekviewweb.de">MediathekViewWeb</a>. Film-Infos und Poster: <a href="https://www.themoviedb.org">TMDB</a>. Dieses Projekt nutzt die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert. Bewertungen: <a href="https://www.imdb.com">IMDb</a> (Information courtesy of IMDb, used with permission); Rotten Tomatoes, Metascore und filmdienst über <a href="https://www.wikidata.org">Wikidata</a> (Stand dort, nicht immer tagesaktuell).</p>
+  <p>Zuordnung automatisch, Irrtümer möglich. Ob ein Film noch verfügbar ist, entscheidet die jeweilige Mediathek.</p>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

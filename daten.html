@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daten &amp; FAQ – Mediathek-Kino</title>
+<meta name="description" content="Woher die Daten bei Mediathek-Kino kommen, wie Filme ausgewählt und bewertet werden und wie oft die Liste aktualisiert wird.">
+<meta name="theme-color" content="#0d0d12">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="subpage">
+
+<header class="site-header">
+  <a class="home-link" href="./"><h1 class="logo"><span class="logo-mark" aria-hidden="true">🍿</span><span class="logo-text">Mediathek-<em>Kino</em></span></h1></a>
+  <p class="lede">Daten &amp; FAQ</p>
+</header>
+
+<main class="page">
+  <p class="back-nav"><a href="./">← Zurück zu den Filmen</a></p>
+
+  <h2>Daten und FAQ</h2>
+  <p class="page-intro">
+    Die Liste wird vollautomatisch zusammengestellt: Programmdaten der öffentlich-rechtlichen
+    Mediatheken werden mit Filmdatenbanken abgeglichen und um Bewertungen ergänzt. Es gibt keine
+    redaktionelle Auswahl. Was oben steht, ist schlicht gut bewertet und gerade abrufbar.
+  </p>
+  <p class="stand-note" id="stand">Datenstand wird geladen …</p>
+
+  <h3>Datenquellen &amp; Lizenzen</h3>
+  <div class="table-wrap">
+    <table class="sources">
+      <thead>
+        <tr><th>Quelle</th><th>Wofür</th><th>Lizenz / Bedingungen</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="https://mediathekviewweb.de" target="_blank" rel="noopener">MediathekViewWeb</a></td>
+          <td>Welche Filme bei welchem Sender laufen: Titel, Beschreibung, Länge, Sendedatum, Link zur Mediathek und zur Videodatei</td>
+          <td>Freie API des Projekts <a href="https://mediathekview.de" target="_blank" rel="noopener">MediathekView</a>; Daten der Sender</td>
+        </tr>
+        <tr>
+          <td>Mediatheken von ARD, ZDF, ARTE, 3sat, ORF u. a.</td>
+          <td>„Verfügbar bis“-Datum, Geosperre, Prüfung, ob ein Film noch online ist</td>
+          <td>Öffentlich abrufbare Angaben der jeweiligen Mediathek-Seite bzw. ARTE-Player-API</td>
+        </tr>
+        <tr>
+          <td><a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a></td>
+          <td>Filmzuordnung, Originaltitel, Jahr, Laufzeit, Genres, Inhaltsangabe, Plakate, TMDB-Wertung</td>
+          <td><a href="https://www.themoviedb.org/api-terms-of-use" target="_blank" rel="noopener">TMDB API Terms</a>. Dieses Projekt nutzt die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert.</td>
+        </tr>
+        <tr>
+          <td><a href="https://www.imdb.com" target="_blank" rel="noopener">IMDb</a></td>
+          <td>IMDb-Wertung und Anzahl der Stimmen</td>
+          <td><a href="https://developer.imdb.com/non-commercial-datasets/" target="_blank" rel="noopener">IMDb Non-Commercial Datasets</a>. Information courtesy of IMDb (https://www.imdb.com). Used with permission.</td>
+        </tr>
+        <tr>
+          <td><a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a></td>
+          <td>Rotten Tomatoes (Tomatometer), Metascore, Lexikon des internationalen Films (filmdienst)</td>
+          <td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.de" target="_blank" rel="noopener">CC0</a>; Werte geben den Stand bei Wikidata wieder und sind nicht immer tagesaktuell</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Häufige Fragen</h3>
+
+  <details class="faq" open>
+    <summary>Welche Filme kommen in die Liste?</summary>
+    <p>Ein Film wird aufgenommen, wenn er</p>
+    <ul>
+      <li>bei einem deutschsprachigen öffentlich-rechtlichen Sender läuft (ARD und Dritte, ONE, ZDF, ZDFneo, 3sat, ARTE, KiKA, ORF, SRF),</li>
+      <li>mindestens 75 Minuten lang ist und als Spielfilm gekennzeichnet ist (keine Dokumentarfilme, keine Tatort- oder Polizeiruf-Folgen, keine Mehrteiler),</li>
+      <li>sich eindeutig einem Film bei TMDB zuordnen lässt: gleicher Titel, passende Laufzeit, bei Zweifeln bestätigt durch Produktionsjahr oder Besetzung,</li>
+      <li>eine belastbare Bewertung hat: mindestens 500 Stimmen bei IMDb oder 100 bei TMDB.</li>
+    </ul>
+    <p>Wie gut ein Film sein muss, stellen Sie oben mit „IMDb ab“ selbst ein; voreingestellt ist 7,0.</p>
+  </details>
+
+  <details class="faq">
+    <summary>Wie oft wird die Liste aktualisiert?</summary>
+    <p>
+      Zweimal täglich, gegen 6 und 18 Uhr. Morgens fliegt raus, was über Nacht abgelaufen ist,
+      abends kommt Neues vor dem Fernsehabend dazu. Zwischen zwei Läufen blendet die Seite Angebote,
+      deren „verfügbar bis“-Datum vorbei ist, selbst aus.
+    </p>
+  </details>
+
+  <details class="faq">
+    <summary>Was bedeuten die Bewertungen?</summary>
+    <ul>
+      <li><b>IMDb</b>: Durchschnitt der Nutzerwertungen auf einer Skala von 1 bis 10, dazu die Zahl der Stimmen. Wonach sortiert wird, entscheidet diese Wertung.</li>
+      <li><b>TMDB</b>: Nutzerwertung der Filmdatenbank TMDB (1–10). Sie wird genutzt, wenn ein Film keine IMDb-Wertung hat; dann zählt sie 0,3 Punkte weniger.</li>
+      <li><b>🍅 Rotten Tomatoes</b>: Anteil positiver Kritiken (Tomatometer).</li>
+      <li><b>Metascore</b>: gewichteter Durchschnitt von Kritiken bei Metacritic (0–100); grün ab 61, gelb ab 40.</li>
+      <li><b>filmdienst</b>: Sterne-Wertung des Lexikons des internationalen Films (1–5).</li>
+    </ul>
+  </details>
+
+  <details class="faq">
+    <summary>Was sind „💎 Hidden Gems“?</summary>
+    <p>
+      Filme, die nicht mehr offiziell in der Mediathek stehen (die Seite liefert „nicht gefunden“),
+      deren Videodatei auf dem Server des Senders aber noch abrufbar ist. Ob die Datei noch antwortet,
+      wird bei jeder Aktualisierung geprüft. Weil das jederzeit enden kann, sind diese Filme
+      standardmäßig ausgeblendet und lassen sich per Schalter dazunehmen.
+    </p>
+  </details>
+
+  <details class="faq">
+    <summary>Was bedeuten „im TV am … – schon online“ und „nur in AT“?</summary>
+    <p>
+      Viele Filme stehen schon vor der Fernsehausstrahlung in der Mediathek; dann wird der TV-Termin
+      mit angezeigt. „nur in AT“ heißt, dass der Film nur aus Österreich abrufbar ist (Geosperre,
+      vor allem beim ORF). ⏰ markiert Filme, die in weniger als sieben Tagen ablaufen.
+    </p>
+  </details>
+
+  <details class="faq">
+    <summary>Was verlinkt „⬇ Datei“?</summary>
+    <p>
+      Die Videodatei direkt beim Sender, in HD, falls vorhanden, und in allen verfügbaren
+      Sprachfassungen (z. B. Originalversion mit Untertiteln). Bei ARTE ist es eine Stream-Playlist
+      (<code>.m3u8</code>), die sich z. B. in VLC öffnen lässt. Die Links stammen aus MediathekViewWeb.
+    </p>
+  </details>
+
+  <details class="faq">
+    <summary>Ein Film ist falsch zugeordnet oder fehlt. Was tun?</summary>
+    <p>
+      Die Zuordnung zu TMDB läuft automatisch über Titel, Laufzeit, Jahr und Besetzung. Bei
+      gleichnamigen Filmen oder knappen Beschreibungen kann sie danebenliegen. Fehler bitte an
+      <a href="mailto:kontakt@bielinski.de">kontakt@bielinski.de</a>, am besten mit dem Link zum
+      Film (über die Adresszeile lässt sich jeder Film direkt verlinken).
+    </p>
+  </details>
+
+  <details class="faq">
+    <summary>Gibt es die Daten auch maschinenlesbar?</summary>
+    <p>
+      Ja, die komplette Liste liegt als <a href="data/films.json">data/films.json</a> vor. Für die
+      Weiterverwendung gelten die Bedingungen der jeweiligen Quellen (siehe Tabelle oben), insbesondere
+      sind TMDB- und IMDb-Daten nur nicht-kommerziell nutzbar.
+    </p>
+  </details>
+
+  <h3>Technik</h3>
+  <p>
+    Statische Seite ohne Cookies und ohne Tracking. Die Daten erzeugt ein Python-Skript, das zweimal
+    täglich über GitHub Actions läuft und das Ergebnis als JSON-Datei ablegt.
+  </p>
+</main>
+
+<footer class="site-footer">
+  <nav class="footer-nav" aria-label="Seiten">
+    <a href="./">Filme</a>
+    <a href="daten.html" aria-current="page">Daten &amp; FAQ</a>
+    <a href="impressum.html">Impressum</a>
+    <a href="impressum.html#datenschutz">Datenschutz</a>
+  </nav>
+</footer>
+
+<script>
+  // Datenstand aus films.json
+  fetch('data/films.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => {
+    const g = new Date(d.generated);
+    const live = d.films.filter((f) => f.offers.some((o) => !o.page_gone)).length;
+    document.getElementById('stand').textContent =
+      `Datenstand: ${g.toLocaleDateString('de-DE')}, ${g.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} Uhr · ` +
+      `${live} Filme in den Mediatheken, ${d.count - live} Hidden Gems`;
+  }).catch(() => { document.getElementById('stand').textContent = ''; });
+</script>
+</body>
+</html>

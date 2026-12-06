@@ -1,0 +1,60 @@
+name: Filmdaten aktualisieren
+
+on:
+  schedule:
+    # 5:00 und 17:00 UTC = 6/18 Uhr MEZ (7/19 Uhr MESZ): morgens Abgelaufenes
+    # abräumen, abends Neues vor dem Fernsehabend mitnehmen.
+    - cron: '0 5,17 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # Push mit dem Default-GITHUB_TOKEN löst keine Folge-Workflows aus –
+      # deshalb PAT, sonst springt deploy.yml nach dem Daten-Commit nicht an
+      # (gleiche Falle wie bei openbibmuc.de, 2026-08).
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GH_PAT }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      # TMDB-Abgleich, Wikidata, Ablaufdaten, IMDb-Dataset zwischen Läufen behalten
+      - name: Cache wiederherstellen
+        uses: actions/cache@v4
+        with:
+          path: cache
+          key: build-cache-${{ github.run_id }}
+          restore-keys: build-cache-
+
+      - name: Daten bauen
+        env:
+          TMDB_KEY: ${{ secrets.TMDB_KEY }}
+          OMDB_KEY: ${{ secrets.OMDB_KEY }}
+        run: python3 scripts/build.py
+
+      - name: Ergebnis committen und pushen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/films.json
+          if git diff --staged --quiet; then
+            echo "Keine Änderungen."
+          else
+            git commit -m "data: Filmdaten aktualisiert ($(date -u +'%Y-%m-%d %H:%M') UTC)"
+            git push
+          fi
