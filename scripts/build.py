@@ -572,6 +572,11 @@ def fetch_availability(url):
     if r.status_code != 200:
         raise requests.RequestException(f"HTTP {r.status_code}")   # nicht cachen, nächster Lauf
     html = r.text
+    # 3sat lässt die Seite nach Ablauf stehen, entfernt aber den Player
+    # (Paddington 2, Parasite) → wie eine tote Seite behandeln (ggf. Hidden Gem)
+    if "3sat.de/" in url and "zdfplayer-jsb" not in html:
+        out["gone"] = True
+        return out
     for pat in (r'Verfügbar bis <time dateTime="([^"]+)"',          # ZDF
                 r'"availableToDateTime":"([^"]+)"',                 # ARD
                 r'"expires":"([^"]+)"'):                            # ORF
