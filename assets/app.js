@@ -19,7 +19,7 @@
   const backdrop = $('.backdrop-img');
 
   // channels: leer = alle Sender; sonst nur die ausgewählten
-  const state = { all: [], films: [], current: 0, min: 7, sort: 'rating', channels: new Set(), genres: new Set(), gems: false };
+  const state = { all: [], films: [], current: 0, min: 7, sort: 'rating', channels: new Set(), genres: new Set(), gems: false, q: '' };
 
   const score = (f) => f.imdb_rating ?? (f.tmdb_rating - 0.3);
   // inzwischen abgelaufene Angebote ausblenden (Daten werden nur 2× täglich erneuert)
@@ -40,11 +40,27 @@
     return parts.join(' · ');
   }
 
+  // Suche: Akzente/Groß-Klein egal, alle Wörter müssen in Titel oder Originaltitel vorkommen
+  const fold = (s) => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, ' ').trim();
+  const words = () => fold(state.q).split(' ').filter(Boolean);
+  const hit = (f, ws) => {
+    f._s ??= ' ' + fold(f.title + ' ' + (f.original_title || ''));
+    return ws.every((w) => f._s.includes(' ' + w) || (w.length > 2 && f._s.includes(w)));
+  };
+
   function applyFilters(keepId) {
     const n = state.channels.size + state.genres.size;
     $('.more-count').textContent = n ? `${n} aktiv` : '';
-    const films = state.all.filter((f) => score(f) >= state.min && visibleOffers(f).length &&
-      (!state.genres.size || (f.genres || []).some((g) => state.genres.has(g))));
+    const ws = words();
+    // bei einer Suche gilt die IMDb-Schwelle nicht – gesuchte Filme sollen auftauchen
+    const base = (f) => (ws.length ? hit(f, ws) : score(f) >= state.min) &&
+      (!state.genres.size || (f.genres || []).some((g) => state.genres.has(g)));
+    const films = state.all.filter((f) => base(f) && visibleOffers(f).length);
+    state.hiddenGemHits = ws.length && !state.gems
+      ? state.all.filter((f) => base(f) && !visibleOffers(f).length &&
+          f.offers.some((o) => o.page_gone && !(o.until && o.until < NOW))).length
+      : 0;
     if (state.sort === 'new') films.sort((a, b) => Math.min(b.since, NOW) - Math.min(a.since, NOW));
     else if (state.sort === 'expiring') films.sort((a, b) => (until(a) || 9e9) - (until(b) || 9e9));
     else films.sort((a, b) => score(b) - score(a) || b.imdb_votes - a.imdb_votes);
@@ -56,7 +72,13 @@
 
   // ── Liste ──────────────────────────────────────────────────────────────────
   function renderList() {
-    $('.list-count').textContent = state.films.length === 1 ? '1 Film' : `${state.films.length} Filme`;
+    const cnt = state.films.length === 1 ? '1 Film' : `${state.films.length} Filme`;
+    const lc = $('.list-count');
+    if (words().length) {
+      lc.innerHTML = `${cnt} für „${esc(state.q.trim())}“ <small>(alle Wertungen)</small>` +
+        (state.hiddenGemHits ? ` · <button type="button" class="link-btn" data-show-gems>+ ${state.hiddenGemHits} als 💎 Hidden Gem</button>` : '');
+      lc.querySelector('[data-show-gems]')?.addEventListener('click', () => gemsBtn.click());
+    } else lc.textContent = cnt;
     list.replaceChildren(...state.films.map((f, i) => {
       const li = document.createElement('li');
       li.dataset.i = i;
@@ -150,6 +172,34 @@
   // Filter
   const currentId = () => state.films[state.current]?.tmdb_id;
   const gemsBtn = $('[data-gems]');
+  const search = $('.search input');
+  const syncUrl = () => {
+    const u = new URL(location.href);
+    if (state.q.trim()) u.searchParams.set('suche', state.q.trim()); else u.searchParams.delete('suche');
+    history.replaceState(null, '', u);
+  };
+  let searchTimer;
+  search.addEventListener('input', () => {
+    state.q = search.value;
+    applyFilters(currentId());
+    syncUrl();
+    // Suchbegriff an Matomo (Site Search), erst wenn das Tippen pausiert
+    clearTimeout(searchTimer);
+    const q = state.q.trim();
+    if (q.length >= 2) searchTimer = setTimeout(() => {
+      window._paq?.push(['trackSiteSearch', q, false, state.films.length]);
+    }, 1500);
+  });
+  search.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && state.films.length) {      // Enter: ersten Treffer öffnen
+      e.preventDefault();
+      select(0, { open: true });
+      list.children[0]?.focus({ preventScroll: true });
+    } else if (e.key === 'Escape' && search.value) {
+      search.value = '';
+      search.dispatchEvent(new Event('input'));
+    }
+  });
   gemsBtn.addEventListener('click', () => {
     state.gems = !state.gems;
     gemsBtn.classList.toggle('is-active', state.gems);
@@ -208,6 +258,7 @@
       gemsBtn.querySelector('small').textContent = gems;
       renderChips($('.filter-channels'), 'Sender', state.channels, (f) => f.offers.map((o) => chName(o.channel)));
       renderChips($('.filter-genres'), 'Genre', state.genres, (f) => f.genres || []);
+      state.q = search.value = new URLSearchParams(location.search).get('suche') || '';
       const m = location.hash.match(/film=(\d+)/);
       const wanted = m ? +m[1] : null;
       if (wanted && !state.all.some((f) => f.tmdb_id === wanted && score(f) >= state.min)) {

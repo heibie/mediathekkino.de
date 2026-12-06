@@ -8,6 +8,21 @@
 <meta name="theme-color" content="#0d0d12">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
+<!-- Matomo -->
+<script>
+  var _paq = window._paq = window._paq || [];
+  _paq.push(['disableCookies']);
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u="https://piwik.bielinski.de/";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', '16']);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+<!-- End Matomo Code -->
 </head>
 <body class="subpage">
 
@@ -141,7 +156,8 @@
 
   <h3>Technik</h3>
   <p>
-    Statische Seite ohne Cookies und ohne Tracking. Die Daten erzeugt ein Python-Skript, das zweimal
+    Statische Seite ohne Cookies; die Reichweite wird mit einer selbst gehosteten Matomo-Instanz
+    anonym gemessen (siehe <a href="impressum.html#datenschutz">Datenschutz</a>). Die Daten erzeugt ein Python-Skript, das zweimal
     täglich über GitHub Actions läuft und das Ergebnis als JSON-Datei ablegt.
   </p>
 </main>
