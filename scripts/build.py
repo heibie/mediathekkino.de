@@ -443,12 +443,20 @@ def wikidata_scores(imdb_ids):
           OPTIONAL { ?st pq:P447 ?by } OPTIONAL { ?st pq:P585 ?date }
           SERVICE wikibase:label { bd:serviceParam wikibase:language "en". } }""" % " ".join(f'"{i}"' for i in chunk)
         try:
-            r = S.get("https://query.wikidata.org/sparql", params={"query": q},
-                      headers={"Accept": "application/sparql-results+json"}, timeout=90)
+            for attempt in range(4):
+                r = S.get("https://query.wikidata.org/sparql", params={"query": q},
+                          headers={"Accept": "application/sparql-results+json"}, timeout=90)
+                if r.status_code != 429:
+                    break
+                # Rate-Limit: Retry-After abwarten (Sekunden), sonst wachsend
+                ra = r.headers.get("Retry-After", "")
+                time.sleep(min(int(ra), 120) if ra.isdigit() else 15 * (attempt + 1))
             r.raise_for_status()
             rows = r.json()["results"]["bindings"]
         except (requests.RequestException, ValueError, KeyError) as e:
-            log("Wikidata-Fehler", e)
+            # gekürzt: die Fehlermeldung enthält sonst die komplette Query-URL
+            log(f"Wikidata-Fehler (Block {k // 150 + 1}, wird beim nächsten Lauf nachgeholt):",
+                f"HTTP {e.response.status_code}" if getattr(e, "response", None) is not None else type(e).__name__)
             continue
         found = {i: {} for i in chunk}
         for b in rows:
