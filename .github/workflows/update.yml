@@ -2,9 +2,10 @@ name: Filmdaten aktualisieren
 
 on:
   schedule:
-    # 5:00 und 17:00 UTC = 6/18 Uhr MEZ (7/19 Uhr MESZ): morgens Abgelaufenes
+    # 5:23 und 17:23 UTC = 6:23/18:23 Uhr MEZ (7:23/19:23 MESZ): morgens Abgelaufenes
     # abräumen, abends Neues vor dem Fernsehabend mitnehmen.
-    - cron: '0 5,17 * * *'
+    # nicht zur vollen Stunde: GitHub verschiebt oder verwirft dort geplante Läufe häufig
+    - cron: '23 5,17 * * *'
   workflow_dispatch:
 
 permissions:
@@ -68,5 +69,6 @@ jobs:
             echo "Keine Änderungen."
           else
             git commit -m "data: Filmdaten aktualisiert ($(date -u +'%Y-%m-%d %H:%M') UTC)"
+            git pull --rebase   # falls während des Laufs Code gepusht wurde
             git push
           fi
