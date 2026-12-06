@@ -19,14 +19,18 @@
   const backdrop = $('.backdrop-img');
 
   // channels: leer = alle Sender; sonst nur die ausgewählten
-  const state = { all: [], films: [], current: 0, min: 7, sort: 'rating', channels: new Set(), genres: new Set(), gems: false, q: '' };
+  const state = { all: [], films: [], current: 0, min: 7, sort: 'rating', channels: new Set(), genres: new Set(), gems: false, ov: false, q: '' };
 
   const score = (f) => f.imdb_rating ?? (f.tmdb_rating - 0.3);
   // inzwischen abgelaufene Angebote ausblenden (Daten werden nur 2× täglich erneuert)
   // „Hidden Gems“: Mediathek-Seite weg, Videodatei noch abrufbar – nur auf Wunsch
-  const visibleOffers = (f) => f.offers.filter((o) => !(o.until && o.until < NOW) &&
+  // OV: Angebot hat eine Originalfassung (laut MVW-Titel: OV, OmU, Englisch, Französisch …)
+  const OV_LABELS = new Set(['OV', 'OV mit UT', 'Englisch', 'Französisch']);
+  const isOv = (o) => (o.videos || []).some((v) => OV_LABELS.has(v.label));
+  const baseOffers = (f) => f.offers.filter((o) => !(o.until && o.until < NOW) &&
     (state.gems || !o.page_gone) &&
     (!state.channels.size || state.channels.has(chName(o.channel))));
+  const visibleOffers = (f) => baseOffers(f).filter((o) => !state.ov || isOv(o));
   // bis wann der Film (bei den gewählten Sendern) noch läuft – spätestes Ablaufdatum
   const until = (f) => Math.max(0, ...visibleOffers(f).map((o) => o.until || 0)) || null;
 
@@ -36,7 +40,8 @@
     if (o.until) parts.push((o.until - NOW < SOON ? '⏰ nur noch bis ' : 'bis ') + fmtDay(o.until));
     else if (o.since <= NOW) parts.push(`seit ${fmtDate(o.since)}`);
     if (o.geo && o.geo !== 'DE') parts.push(`nur in ${o.geo}`);
-    if (o.variants.length) parts.push('auch OV/UT');
+    if (isOv(o)) parts.push('auch OV');
+    else if (o.variants.length) parts.push('mit UT');
     return parts.join(' · ');
   }
 
@@ -57,6 +62,9 @@
     const base = (f) => (ws.length ? hit(f, ws) : score(f) >= state.min) &&
       (!state.genres.size || (f.genres || []).some((g) => state.genres.has(g)));
     const films = state.all.filter((f) => base(f) && visibleOffers(f).length);
+    // Zähler am OV-Knopf: wie viele der aktuell passenden Filme es in OV gibt
+    ovBtn.querySelector('small').textContent =
+      state.all.filter((f) => base(f) && baseOffers(f).some(isOv)).length;
     state.hiddenGemHits = ws.length && !state.gems
       ? state.all.filter((f) => base(f) && !visibleOffers(f).length &&
           f.offers.some((o) => o.page_gone && !(o.until && o.until < NOW))).length
@@ -172,6 +180,7 @@
   // Filter
   const currentId = () => state.films[state.current]?.tmdb_id;
   const gemsBtn = $('[data-gems]');
+  const ovBtn = $('[data-ov]');
   const search = $('.search input');
   const syncUrl = () => {
     const u = new URL(location.href);
@@ -199,6 +208,12 @@
       search.value = '';
       search.dispatchEvent(new Event('input'));
     }
+  });
+  ovBtn.addEventListener('click', () => {
+    state.ov = !state.ov;
+    ovBtn.classList.toggle('is-active', state.ov);
+    ovBtn.setAttribute('aria-pressed', state.ov);
+    applyFilters(currentId());
   });
   gemsBtn.addEventListener('click', () => {
     state.gems = !state.gems;
