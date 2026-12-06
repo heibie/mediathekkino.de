@@ -132,6 +132,8 @@ def clean_title(t):
             break
         t = t2
     t = re.sub(r"^(spielfilm|fernsehfilm|kinofilm|film)\s*[:\-–]\s*", "", t, flags=re.I)
+    # Reihen-Etikett vor dem eigentlichen Titel („Edgar Wallace: Der Frosch mit der Maske“)
+    t = re.sub(r"^(bryan\s+)?edgar\s+wallace\s*[:\-–]\s*", "", t, flags=re.I)
     t = re.sub(r"\s*[\-–|]\s*(spielfilm|fernsehfilm|der film|film)$", "", t, flags=re.I)
     return t.strip(" -–")
 
