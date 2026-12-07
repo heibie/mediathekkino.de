@@ -22,6 +22,31 @@
   const state = { all: [], films: [], current: 0, min: 0, sort: 'new', channels: new Set(), genres: new Set(), gems: false, ov: false, q: '' };
 
   const score = (f) => f.imdb_rating ?? (f.tmdb_rating - 0.3);
+
+  // ── Nur lokal (MAMP, z. B. https://mediathekkino:444): Plex-Bestand + Download über die Downloadstation ──
+  // Die Downloadstation (http://127.0.0.1:8420, ~/Sites/downloadstation) liefert den Bestand der
+  // Plex-Bibliothek „Filme“ und nimmt Filme per Knopfdruck in die Warteschlange. Auf der Live-Seite
+  // ist das alles aus; läuft die Downloadstation nicht, fehlt einfach die Markierung.
+  const LOCAL = !location.hostname.includes('.');   // lokaler MAMP-Host ohne Domain, nie die Live-Seite
+  const DS = 'http://127.0.0.1:8420/api/mediathekkino/';
+  const plex = { lib: null, queue: {} };
+  const normT = (t) => (t || '').toLowerCase().normalize('NFKD').replace(/[^\x00-\x7f]/g, '').replace(/[^a-z0-9]+/g, '');
+  const inPlex = (f) => {
+    const l = plex.lib;
+    if (!l) return null;
+    if (l.tmdb.has(f.tmdb_id) || (f.imdb_id && l.imdb.has(f.imdb_id))) return true;
+    return [f.title, f.original_title].some((t) => t && f.year &&
+      [f.year - 1, f.year, f.year + 1].some((y) => l.titles.has(normT(t) + '|' + y)));
+  };
+  const isHls = (u) => /\.m3u8(\?|$)|\/manifest\//.test(u);
+  // was geladen wird: direkte deutsche MP4 > Mediathek-Seite (yt-dlp) > irgendeine Datei
+  const dlUrl = (o) => {
+    const vs = o.videos || [];
+    const direct = vs.find((v) => v.label === 'Deutsch' && !isHls(v.url));
+    return direct ? direct.url : !o.page_gone ? o.url : vs[0]?.url;
+  };
+  const dlOffer = (f) => visibleOffers(f).filter(dlUrl)
+    .sort((a, b) => (!!a.page_gone - !!b.page_gone) || ((b.until || 9e9) - (a.until || 9e9)))[0];
   // inzwischen abgelaufene Angebote ausblenden (Daten werden nur 2× täglich erneuert)
   // „Hidden Gems“: Mediathek-Seite weg, Videodatei noch abrufbar – nur auf Wunsch
   // OV: Angebot hat eine Originalfassung (laut MVW-Titel: OV, OmU, Englisch, Französisch …)
@@ -61,7 +86,7 @@
     // bei einer Suche gilt die IMDb-Schwelle nicht – gesuchte Filme sollen auftauchen
     const base = (f) => (ws.length ? hit(f, ws) : score(f) >= state.min) &&
       (!state.genres.size || (f.genres || []).some((g) => state.genres.has(g)));
-    const films = state.all.filter((f) => base(f) && visibleOffers(f).length);
+    const films = state.all.filter((f) => base(f) && visibleOffers(f).length && (!state.notPlex || inPlex(f) === false));
     // Zähler am OV-Knopf: wie viele der aktuell passenden Filme es in OV gibt
     ovBtn.querySelector('small').textContent =
       state.all.filter((f) => base(f) && baseOffers(f).some(isOv)).length;
@@ -103,7 +128,7 @@
       li.innerHTML = `
         <span class="l-rating">${f.imdb_rating != null ? fmtRating(f.imdb_rating) : `<small>TMDB</small>${fmtRating(f.tmdb_rating)}`}${f.imdb_votes ? `<small>${fmtNum(f.imdb_votes)}</small>` : ''}</span>
         ${f.poster ? `<img src="${IMG}w92${esc(f.poster)}" alt="" loading="lazy">` : '<span class="l-noimg"></span>'}
-        <span class="l-title"><b>${esc(f.title)}</b><span>${esc(meta)}</span></span>
+        <span class="l-title"><b>${esc(f.title)}</b><span>${esc(meta)}${inPlex(f) ? ' <small class="plex-have" title="Schon in Plex">✓ Plex</small>' : ''}</span></span>
         <span class="l-channel">${esc(channels)}${onlyFile ? '<small>💎 nur als Datei</small>' : ''}${u ? `<small class="${u - NOW < SOON ? 'soon' : ''}">bis ${fmtDay(u)}</small>` : ''}</span>`;
       li.addEventListener('click', () => select(i, { open: true, scroll: false }));
       li.addEventListener('keydown', (e) => { if (e.key === 'Enter') select(i, { open: true, scroll: false }); });
@@ -171,13 +196,71 @@
       <h2>${esc(f.title)}</h2>${original}
       <p class="meta">${esc(meta)}</p>
       <div class="ratings">${ratings.join('')}</div>
-      <div class="offers">${offers}</div>
+      <div class="offers">${offers}</div>${plexRow(f)}
       ${f.overview ? `<p class="overview">${esc(f.overview)}</p>` : ''}`;
     backdrop.style.backgroundImage = f.backdrop ? `url(${IMG}w780${f.backdrop})` : '';
     cover.style.backgroundImage = f.backdrop ? `url(${IMG}w780${f.backdrop})` : '';
     cover.innerHTML = f.poster
       ? `<img src="${IMG}w342${esc(f.poster)}" alt="Filmplakat ${esc(f.title)}">`
       : `<div class="cover-fallback">${esc(f.title)}</div>`;
+  }
+
+  function plexRow(f) {
+    if (!plex.lib) return '';
+    if (inPlex(f)) return '<p class="plex-row plex-have">✓ Schon in Plex</p>';
+    const o = dlOffer(f);
+    if (!o) return '<p class="plex-row">Nicht in Plex – keine ladbare Datei</p>';
+    const q = plex.queue[dlUrl(o)];
+    const label = !q ? `📥 In Plex laden <small>(${esc(chName(o.channel))})</small>`
+      : q.status === 'done' ? '✓ Geladen – Plex-Scan abwarten'
+      : q.status === 'error' ? '⚠ Fehler – in der Downloadstation ansehen'
+      : q.status === 'downloading' ? `⏳ Lädt …${q.percent != null ? ' ' + q.percent + ' %' : ''}`
+      : '⏳ In der Warteschlange';
+    return `<p class="plex-row">Nicht in Plex · <button type="button" class="plex-dl" data-dl="${f.tmdb_id}" ${q && q.status !== 'error' ? 'disabled' : ''}>${label}</button></p>`;
+  }
+
+  if (LOCAL) {
+    let pollTimer;
+    const refresh = () => fetch(DS + 'status', { cache: 'no-store' }).then((r) => r.json()).then((d) => {
+      const first = !plex.lib;
+      if (d.plex) {
+        plex.lib = { tmdb: new Set(d.plex.tmdb), imdb: new Set(d.plex.imdb), titles: new Set(d.plex.titles) };
+        notPlexBtn.hidden = false;
+      }
+      plex.queue = d.queue || {};
+      if (first && state.all.length) applyFilters(currentId());
+      else if (state.films.length) renderDetail(state.films[state.current]);
+      // solange etwas lädt, Fortschritt nachziehen
+      clearTimeout(pollTimer);
+      if (Object.values(plex.queue).some((q) => q.status === 'pending' || q.status === 'downloading')) pollTimer = setTimeout(refresh, 3000);
+    }).catch(() => {});
+    detail.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-dl]');
+      if (!b) return;
+      const f = state.all.find((x) => x.tmdb_id === +b.dataset.dl);
+      const o = f && dlOffer(f);
+      if (!o) return;
+      b.disabled = true;
+      b.textContent = '⏳ Wird übergeben …';
+      fetch(DS + 'download', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title: f.title, year: f.year, url: dlUrl(o) }) })
+        .then((r) => r.json()).then(refresh)
+        .catch(() => { b.textContent = '⚠ Downloadstation nicht erreichbar'; });
+    });
+    // Filter „nicht in Plex“ (erscheint erst, wenn der Plex-Bestand geladen ist)
+    var notPlexBtn = document.createElement('button');
+    notPlexBtn.type = 'button';
+    notPlexBtn.hidden = true;
+    notPlexBtn.setAttribute('aria-pressed', 'false');
+    notPlexBtn.title = 'Nur Filme, die noch nicht in Plex liegen (nur lokal)';
+    notPlexBtn.textContent = '📥 nicht in Plex';
+    notPlexBtn.addEventListener('click', () => {
+      state.notPlex = !state.notPlex;
+      notPlexBtn.classList.toggle('is-active', state.notPlex);
+      notPlexBtn.setAttribute('aria-pressed', state.notPlex);
+      applyFilters(currentId());
+    });
+    state.refreshPlex = refresh;
   }
 
   // ── Steuerung ──────────────────────────────────────────────────────────────
@@ -198,6 +281,7 @@
   const gemsBtn = $('[data-gems]');
   const ovBtn = $('[data-ov]');
   const search = $('.search input');
+  if (LOCAL) { gemsBtn.after(notPlexBtn); state.refreshPlex(); }
   // Filter als URL-Parameter (teilbar, Lesezeichen): nur was vom Standard abweicht.
   //   ?imdb=7  &sortierung=wertung|neu|ablauf  &sender=ZDF,ARTE  &genre=Drama,Komödie
   //   &ov=1  &gems=1  &suche=…   (#film=<tmdb-id> bleibt wie gehabt im Hash)
