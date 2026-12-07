@@ -69,8 +69,10 @@
       ? state.all.filter((f) => base(f) && !visibleOffers(f).length &&
           f.offers.some((o) => o.page_gone && !(o.until && o.until < NOW))).length
       : 0;
-    // „neu“: späteres aus Mediathek-Datum (Zukunft gekappt) und „erstmals bei uns gesehen“
-    const fresh = (f) => Math.max(Math.min(f.since, NOW), f.first_seen || 0);
+    // „neu“: wann der Film bei uns aufgetaucht ist (first_seen). Filme aus dem Startbestand
+    // haben keins – dort zählt das Mediathek-Datum, höchstens aber der Start der Seite
+    // (sonst kleben Filme mit TV-Termin in der Zukunft wochenlang oben).
+    const fresh = (f) => f.first_seen || Math.min(f.since, 1796546323);
     if (state.sort === 'new') films.sort((a, b) => fresh(b) - fresh(a));
     else if (state.sort === 'expiring') films.sort((a, b) => (until(a) || 9e9) - (until(b) || 9e9));
     else films.sort((a, b) => score(b) - score(a) || b.imdb_votes - a.imdb_votes);
