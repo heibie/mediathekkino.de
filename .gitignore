@@ -3,3 +3,4 @@ cache/
 .DS_Store
 __pycache__/
 proxy/_cfg.php
+cron/_cfg.php

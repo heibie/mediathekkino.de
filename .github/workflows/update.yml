@@ -5,6 +5,7 @@ on:
     # 5:23 und 17:23 UTC = 6:23/18:23 Uhr MEZ (7:23/19:23 MESZ): morgens Abgelaufenes
     # abräumen, abends Neues vor dem Fernsehabend mitnehmen.
     # nicht zur vollen Stunde: GitHub verschiebt oder verwirft dort geplante Läufe häufig
+    # zuverlässiger Auslöser ist der KAS-Cronjob (cron/trigger_update.php), das hier ist nur Reserve
     - cron: '23 5,17 * * *'
   workflow_dispatch:
 

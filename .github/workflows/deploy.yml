@@ -40,6 +40,8 @@ jobs:
             --include='assets/***' \
             --include='proxy/' \
             --include='proxy/check.php' \
+            --include='cron/' \
+            --include='cron/trigger_update.php' \
             --include='data/' \
             --include='data/films.json' \
             --exclude='*' \
