@@ -751,6 +751,19 @@ def main():
             sys.exit(f"Abbruch: nur {len(out)} Filme statt zuletzt {prev} – films.json bleibt unverändert "
                      f"(mit FORCE=1 erzwingen)")
 
+    # „first_seen“: wann der Film zum ersten Mal in unseren Daten auftauchte. Die Sortierung
+    # „neu“ nimmt das spätere aus Mediathek-Datum und first_seen, sonst landen Filme mit altem
+    # MVW-Zeitstempel (z. B. 2021 hochgeladen, erst jetzt gefunden) ganz hinten. Fehlt der Wert,
+    # war der Film schon beim Start der Seite drin (dann zählt nur das Mediathek-Datum).
+    if OUT.exists():
+        prev_films = {f["tmdb_id"]: f for f in json.loads(OUT.read_text()).get("films", [])}
+        now_ts = int(time.time())
+        for f in out:
+            p = prev_films.get(f["tmdb_id"])
+            fs = p.get("first_seen") if p else now_ts
+            if fs:
+                f["first_seen"] = fs
+
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps({
         "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),

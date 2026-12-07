@@ -69,7 +69,9 @@
       ? state.all.filter((f) => base(f) && !visibleOffers(f).length &&
           f.offers.some((o) => o.page_gone && !(o.until && o.until < NOW))).length
       : 0;
-    if (state.sort === 'new') films.sort((a, b) => Math.min(b.since, NOW) - Math.min(a.since, NOW));
+    // „neu“: späteres aus Mediathek-Datum (Zukunft gekappt) und „erstmals bei uns gesehen“
+    const fresh = (f) => Math.max(Math.min(f.since, NOW), f.first_seen || 0);
+    if (state.sort === 'new') films.sort((a, b) => fresh(b) - fresh(a));
     else if (state.sort === 'expiring') films.sort((a, b) => (until(a) || 9e9) - (until(b) || 9e9));
     else films.sort((a, b) => score(b) - score(a) || b.imdb_votes - a.imdb_votes);
     state.films = films;
