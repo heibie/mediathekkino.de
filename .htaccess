@@ -3,6 +3,8 @@
   RewriteEngine On
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # RSS-Feed unter kurzer Adresse
+  RewriteRule ^feed\.xml$ data/feed.xml [L]
 </IfModule>
 # Filmdaten ändern sich 2× täglich – immer neu prüfen, aber per ETag effizient
 <FilesMatch "\.json$">
@@ -16,4 +18,8 @@
   ExpiresByType text/css "access plus 1 day"
   ExpiresByType application/javascript "access plus 1 day"
 </IfModule>
+<Files "feed.xml">
+  ForceType "application/rss+xml; charset=utf-8"
+  Header set Cache-Control "no-cache"
+</Files>
 Options -Indexes

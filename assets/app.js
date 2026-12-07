@@ -80,6 +80,7 @@
     const idx = keepId ? films.findIndex((f) => f.tmdb_id === keepId) : -1;
     renderList();
     select(idx >= 0 ? idx : 0, { hash: false, open: false, scroll: false });
+    syncUrl();
   }
 
   // ── Liste ──────────────────────────────────────────────────────────────────
@@ -193,16 +194,48 @@
   const gemsBtn = $('[data-gems]');
   const ovBtn = $('[data-ov]');
   const search = $('.search input');
+  // Filter als URL-Parameter (teilbar, Lesezeichen): nur was vom Standard abweicht.
+  //   ?imdb=7  &sortierung=wertung|neu|ablauf  &sender=ZDF,ARTE  &genre=Drama,Komödie
+  //   &ov=1  &gems=1  &suche=…   (#film=<tmdb-id> bleibt wie gehabt im Hash)
+  const SORT_PARAM = { rating: 'wertung', new: 'neu', expiring: 'ablauf' };
+  const DEFAULTS = { min: 0, sort: 'new' };
   const syncUrl = () => {
     const u = new URL(location.href);
-    if (state.q.trim()) u.searchParams.set('suche', state.q.trim()); else u.searchParams.delete('suche');
-    history.replaceState(null, '', u);
+    const set = (k, v) => (v ? u.searchParams.set(k, v) : u.searchParams.delete(k));
+    set('imdb', state.min !== DEFAULTS.min ? String(state.min).replace('.', ',') : '');
+    set('sortierung', state.sort !== DEFAULTS.sort ? SORT_PARAM[state.sort] : '');
+    set('sender', [...state.channels].join(','));
+    set('genre', [...state.genres].join(','));
+    set('ov', state.ov ? '1' : '');
+    set('gems', state.gems ? '1' : '');
+    set('suche', state.q.trim());
+    if (u.href !== location.href) history.replaceState(null, '', u);
+  };
+  // beim Laden: Parameter → state + Knöpfe (Chips werden danach aus den Sets gerendert)
+  const readUrl = () => {
+    const p = new URLSearchParams(location.search);
+    const list = (k) => (p.get(k) || '').split(',').map((v) => v.trim()).filter(Boolean);
+    const known = (vals, all) => vals.map((v) => all.find((a) => a.toLowerCase() === v.toLowerCase())).filter(Boolean);
+    const minBtn = [...document.querySelectorAll('[data-min]')]
+      .find((b) => parseFloat(b.dataset.min) === parseFloat((p.get('imdb') || '').replace(',', '.')));
+    if (minBtn) state.min = parseFloat(minBtn.dataset.min);
+    const sort = Object.keys(SORT_PARAM).find((k) => SORT_PARAM[k] === (p.get('sortierung') || '').toLowerCase());
+    if (sort) state.sort = sort;
+    const channels = [...new Set(state.all.flatMap((f) => f.offers.map((o) => chName(o.channel))))];
+    const genres = [...new Set(state.all.flatMap((f) => f.genres || []))];
+    known(list('sender'), channels).forEach((v) => state.channels.add(v));
+    known(list('genre'), genres).forEach((v) => state.genres.add(v));
+    state.ov = p.get('ov') === '1';
+    state.gems = p.get('gems') === '1';
+    state.q = search.value = p.get('suche') || '';
+    document.querySelectorAll('[data-min]').forEach((x) => x.classList.toggle('is-active', parseFloat(x.dataset.min) === state.min));
+    document.querySelectorAll('[data-sort]').forEach((x) => x.classList.toggle('is-active', x.dataset.sort === state.sort));
+    [[ovBtn, state.ov], [gemsBtn, state.gems]].forEach(([b, on]) => { b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on); });
   };
   let searchTimer;
   search.addEventListener('input', () => {
     state.q = search.value;
     applyFilters(currentId());
-    syncUrl();
     // Suchbegriff an Matomo (Site Search), erst wenn das Tippen pausiert
     clearTimeout(searchTimer);
     const q = state.q.trim();
@@ -282,14 +315,21 @@
       $('.stand').textContent = `Stand: ${gen.toLocaleDateString('de-DE')} ${gen.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} · ${data.count} Filme mit Wertung`;
       const gems = state.all.filter((f) => f.offers.every((o) => o.page_gone)).length;
       gemsBtn.querySelector('small').textContent = gems;
+      readUrl();
       renderChips($('.filter-channels'), 'Sender', state.channels, (f) => f.offers.map((o) => chName(o.channel)));
       renderChips($('.filter-genres'), 'Genre', state.genres, (f) => f.genres || []);
-      state.q = search.value = new URLSearchParams(location.search).get('suche') || '';
       const m = location.hash.match(/film=(\d+)/);
       const wanted = m ? +m[1] : null;
       if (wanted && !state.all.some((f) => f.tmdb_id === wanted && score(f) >= state.min)) {
         state.min = 0;
         document.querySelectorAll('[data-min]').forEach((x) => x.classList.toggle('is-active', x.dataset.min === '0'));
+      }
+      // Deep-Link auf einen Hidden Gem: Schalter automatisch an, sonst wäre der Film nicht in der Liste
+      const wf = wanted && state.all.find((f) => f.tmdb_id === wanted);
+      if (wf && !state.gems && !visibleOffers(wf).length) {
+        state.gems = true;
+        gemsBtn.classList.add('is-active');
+        gemsBtn.setAttribute('aria-pressed', true);
       }
       applyFilters(wanted);
       if (wanted) {

@@ -21,6 +21,7 @@
 <meta name="twitter:title" content="Daten &amp; FAQ – Mediathek-Kino">
 <meta name="twitter:description" content="Woher die Daten bei Mediathek-Kino kommen, wie Filme ausgewählt und bewertet werden und wie oft die Liste aktualisiert wird.">
 <meta name="twitter:image" content="https://mediathekkino.de/assets/og-image.jpg">
+<link rel="alternate" type="application/rss+xml" title="Mediathek-Kino: neue Filme" href="https://mediathekkino.de/feed.xml">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 <!-- Matomo -->
@@ -133,6 +134,27 @@
   </details>
 
   <details class="faq">
+    <summary>Kann ich eine Filterauswahl speichern oder teilen?</summary>
+    <p>
+      Ja, alle Filter stehen in der Adresszeile und lassen sich als Lesezeichen speichern oder
+      verschicken. Beispiel: <a href="./?imdb=7&amp;sortierung=wertung&amp;sender=ARTE&amp;ov=1">mediathekkino.de/?imdb=7&amp;sortierung=wertung&amp;sender=ARTE&amp;ov=1</a>.
+      Parameter: <code>imdb</code> (6,5 · 7 · 7,5), <code>sortierung</code> (neu · wertung · ablauf),
+      <code>sender</code> und <code>genre</code> (mehrere mit Komma), <code>ov=1</code>, <code>gems=1</code>,
+      <code>suche</code>.
+    </p>
+  </details>
+
+  <details class="faq">
+    <summary>Kann ich neue Filme abonnieren?</summary>
+    <p>
+      Ja, per RSS-Feed: <a href="feed.xml">mediathekkino.de/feed.xml</a>. Die Adresse in einen
+      Feedreader eintragen. Der Feed enthält die 50 neuesten Filme mit Wertungen, Kurzbeschreibung und Links zu den
+      Sendern und wird mit jedem Datenlauf (einmal am Tag am Abend) aktualisiert. Hidden Gems, die nur
+      noch als Datei abrufbar sind, stehen mit 💎 darin, samt Links zu den Dateien.
+    </p>
+  </details>
+
+  <details class="faq">
     <summary>Was zeigt der Filter „🌐 OV“?</summary>
     <p>
       Nur Filme, die der Sender auch in der Originalfassung anbietet, mit oder ohne Untertitel.
@@ -193,6 +215,7 @@
     <a href="daten.html" aria-current="page">Daten &amp; FAQ</a>
     <a href="impressum.html">Impressum</a>
     <a href="impressum.html#datenschutz">Datenschutz</a>
+    <a href="feed.xml" title="Neue Filme per RSS abonnieren">RSS-Feed</a>
   </nav>
 </footer>
 

@@ -44,5 +44,6 @@ jobs:
             --include='cron/trigger_update.php' \
             --include='data/' \
             --include='data/films.json' \
+            --include='data/feed.xml' \
             --exclude='*' \
             ./ "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH"
