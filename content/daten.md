@@ -58,10 +58,6 @@ Einmal täglich, gegen 18:30 Uhr.
 
 Filme, die nicht mehr offiziell auf den Mediathek-Seiten der Sender stehen aber noch über die Suche von MediathekViewWeb mit funktionierendem Direktlink auf eine Videodatei gefunden werden.
 
-### Warum kann ich einen Film bei ARTE nicht direkt runterladen? {#arte}
-
-Bei ARTE funktioniert in MediathekViewWeb der direkte Download nicht mehr, da ARTE ein neues Streaming-Verfahren nutzt. [Mehr Infos dazu und wie man die Datei trotzdem herunterladen kann](https://feddit.org/post/38291906). Außerdem gibt es auf der Seite von MediatheViewWeb die Möglichkeit den Film direkt in einem WebPlayer zu streamen. Bei den Hidden Gems von ARTE, bei denen es keinen direkten Mediathek-Eintrag mehr gibt, ist deshalb im jeweiligen Eintrag noch ein Direktlink zum Treffer bei MediathekViewWeb.
-
 ### Kann ich eine Filterauswahl speichern oder teilen?
 
 Ja, alle Filter stehen in der Adresszeile und lassen sich als Lesezeichen speichern oder verschicken. Beispiel: [mediathekkino.de/?imdb=7&sortierung=wertung&sender=ARTE&ov=1](./?imdb=7&sortierung=wertung&sender=ARTE&ov=1). Parameter: `imdb` (6,5 · 7 · 7,5), `sortierung` (neu · wertung · ablauf), `sender` und `genre` (mehrere mit Komma), `ov=1`, `gems=1`, `suche`.
@@ -80,7 +76,11 @@ Viele Filme stehen schon vor der Fernsehausstrahlung in der Mediathek; dann wird
 
 ### Was verlinkt „⬇ Datei“?
 
-Die Videodatei direkt beim Sender, in HD, falls vorhanden, und in allen verfügbaren Sprachfassungen (z. B. Originalversion mit Untertiteln). Bei ARTE ist es eine Stream-Playlist (`.m3u8`), die sich z. B. in VLC öffnen lässt; im Browser abspielen geht über den Link „▶ MediathekViewWeb“. Die Links stammen aus MediathekViewWeb.
+Die Videodatei direkt beim Sender, in HD, falls vorhanden, und in allen verfügbaren Sprachfassungen (z. B. Originalversion mit Untertiteln). 
+
+### Warum kann ich einen Film bei ARTE nicht direkt runterladen? {#arte}
+
+Bei ARTE ist es der Dateilink eine Stream-Playlist (`.m3u8`), die sich z. B. in VLC öffnen lässt. Außerdem gibt es auf der Seite von MediatheViewWeb die Möglichkeit den Film direkt in einem WebPlayer zu streamen. Dafür auf den Link „▶ MediathekViewWeb“ klicken. [Mehr Infos dazu und wie man die Datei trotzdem herunterladen kann](https://feddit.org/post/38291906). 
 
 ### Ein Film ist falsch zugeordnet oder fehlt. Was tun?
 
