@@ -148,7 +148,14 @@
         const hls = /\.m3u8(\?|$)|\/manifest\//.test(v.url);
         return `<a href="${esc(v.url)}" target="_blank" rel="noopener" title="${hls ? 'Stream-Playlist (z. B. in VLC öffnen)' : 'Videodatei direkt'}">${esc(v.label)}${hls ? ' (Stream)' : ''}</a>`;
       }).join('');
-      const fileRow = files ? `<div class="files"><span>⬇ Datei:</span>${files}</div>` : '';
+      // HLS-Playlists (v. a. ARTE) lassen sich im Browser meist nicht direkt öffnen → Suche bei
+      // MediathekViewWeb, dort spielt der eingebaute Player den Stream ab. Einen Deep-Link auf
+      // einzelne Einträge hat MVW nicht, deshalb Suche nach Sender + Titel.
+      const hasHls = (o.videos || []).some((v) => /\.m3u8(\?|$)|\/manifest\//.test(v.url));
+      const mvw = hasHls
+        ? `<a class="mvw" href="https://mediathekviewweb.de/#query=${encodeURIComponent('!' + o.channel.toLowerCase() + ' ' + f.title)}" target="_blank" rel="noopener" title="Bei MediathekViewWeb suchen und dort im Browser abspielen">▶ MediathekViewWeb</a>`
+        : '';
+      const fileRow = files ? `<div class="files"><span>⬇ Datei:</span>${files}${mvw}</div>` : '';
       if (o.page_gone) {
         return `<div class="offer-box"><div class="offer offer-gone">${esc(chName(o.channel))}<small>nicht mehr in der Mediathek – Datei noch abrufbar</small></div>${fileRow}</div>`;
       }
