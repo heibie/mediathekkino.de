@@ -80,7 +80,7 @@ Die Videodatei direkt beim Sender, in HD, falls vorhanden, und in allen verfügb
 
 ### Warum kann ich einen Film bei ARTE nicht direkt runterladen? {#arte}
 
-Bei ARTE ist es der Dateilink eine Stream-Playlist (`.m3u8`), die sich z. B. in VLC öffnen lässt. Außerdem gibt es auf der Seite von MediatheViewWeb die Möglichkeit den Film direkt in einem WebPlayer zu streamen. Dafür auf den Link „▶ MediathekViewWeb“ klicken. [Mehr Infos dazu und wie man die Datei trotzdem herunterladen kann](https://feddit.org/post/38291906). 
+Bei ARTE ist der Dateilink eine Stream-Playlist (`.m3u8`), die sich z. B. in VLC öffnen lässt. Außerdem gibt es auf der Seite von MediathekViewWeb die Möglichkeit den Film direkt in einem WebPlayer zu streamen. Dafür auf den Link „▶ MediathekViewWeb“ klicken. [Mehr Infos dazu und wie man die Datei trotzdem herunterladen kann](https://feddit.org/post/38291906). 
 
 ### Ein Film ist falsch zugeordnet oder fehlt. Was tun?
 
