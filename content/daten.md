@@ -1,0 +1,95 @@
+---
+title: Daten & FAQ
+description: Woher die Daten bei Mediathek-Kino kommen, wie Filme ausgewählt und bewertet werden und wie oft die Liste aktualisiert wird.
+lede: Daten & FAQ
+---
+
+<!--
+  Pflege-Hinweise (dieser Kommentar erscheint nicht auf der Seite):
+  #   = Seitenüberschrift          ##  = Abschnitt
+  ### = FAQ-Frage (aufklappbar, alles bis zur nächsten Überschrift ist die Antwort; die erste ist offen)
+        Sprungmarke für Links: {#name} ans Ende der Frage, sonst wird sie aus dem Fragetext gebildet
+  Der erste Absatz nach der Seitenüberschrift wird als Einleitung hervorgehoben.
+  HTML ist erlaubt. Externe Links öffnen automatisch in einem neuen Tab.
+-->
+
+# Daten und FAQ
+
+Die Liste der Filme wird vollautomatisch zusammengestellt: Programmdaten der öffentlich-rechtlichen Mediatheken werden mit der TMDB abgeglichen und um Bewertungen von weiteren Filmdatenbanken, wie z. B. der IMDB und Rotten Tomatoes ergänzt. Es gibt keine redaktionelle Auswahl. Mehr Infos zur Idee auch [hier im Blog](https://bielinski.de/2026/12/mediathek-kino/).
+
+<p class="stand-note" id="stand">Datenstand wird geladen …</p>
+
+## Datenquellen & Lizenzen
+
+| Quelle | Wofür | Lizenz / Bedingungen |
+|---|---|---|
+| [MediathekViewWeb](https://mediathekviewweb.de) | Welche Filme bei welchem Sender laufen: Titel, Beschreibung, Länge, Sendedatum, Link zur Mediathek und zur Videodatei | Freie API des Projekts [MediathekView](https://mediathekview.de); Daten der Sender |
+| Mediatheken von ARD, ZDF, ARTE, 3sat, ORF u. a. | „Verfügbar bis“-Datum, Geosperre, Prüfung, ob ein Film noch online ist | Öffentlich abrufbare Angaben der jeweiligen Mediathek-Seite bzw. ARTE-Player-API |
+| [TMDB](https://www.themoviedb.org) | Filmzuordnung, Originaltitel, Jahr, Laufzeit, Genres, Inhaltsangabe, Plakate, TMDB-Wertung | [TMDB API Terms](https://www.themoviedb.org/api-terms-of-use). Dieses Projekt nutzt die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert. |
+| [IMDb](https://www.imdb.com) | IMDb-Wertung und Anzahl der Stimmen | [IMDb Non-Commercial Datasets](https://developer.imdb.com/non-commercial-datasets/). Information courtesy of IMDb (https://www.imdb.com). Used with permission. |
+| [Wikidata](https://www.wikidata.org) | Rotten Tomatoes (Tomatometer), Metascore, Lexikon des internationalen Films (filmdienst) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.de); Werte geben den Stand bei Wikidata wieder und sind nicht immer tagesaktuell |
+
+## Häufige Fragen
+
+### Welche Filme kommen in die Liste?
+
+Ein Film wird aufgenommen, wenn er
+
+- bei einem deutschsprachigen öffentlich-rechtlichen Sender läuft (ARD und Dritte, ONE, ZDF, ZDFneo, 3sat, ARTE, KiKA, ORF, SRF),
+- mindestens 75 Minuten lang ist und als Spielfilm gekennzeichnet ist (keine Dokumentarfilme, keine Tatort- oder Polizeiruf-Folgen, keine Mehrteiler),
+- sich eindeutig einem Film bei TMDB zuordnen lässt: gleicher Titel, passende Laufzeit, bei Zweifeln bestätigt durch Produktionsjahr oder Besetzung,
+- eine belastbare Bewertung hat: mindestens 500 Stimmen bei IMDb oder 100 bei TMDB.
+
+Über die verschiedenen Filter könnt ihr die Filme nach Kriterien wie Bewertung, Genre, Sender oder Ablaufdatum, Hinzugefügt-Datum sortieren und filtern.
+
+### Wie oft wird die Liste aktualisiert?
+
+Einmal täglich, gegen 18:30 Uhr.
+
+### Was bedeuten die Bewertungen?
+
+- **IMDb**: Durchschnitt der Nutzerwertungen auf einer Skala von 1 bis 10, dazu die Zahl der Stimmen. Danach sortiert die Seite, wenn du „Wertung“ wählst (Standard ist „neu“).
+- **TMDB**: Nutzerwertung der Filmdatenbank TMDB (1–10). Sie wird genutzt, wenn ein Film keine IMDb-Wertung hat; dann zählt sie 0,3 Punkte weniger.
+- **🍅 Rotten Tomatoes**: Anteil positiver Kritiken (Tomatometer).
+- **Metascore**: gewichteter Durchschnitt von Kritiken bei Metacritic (0–100); grün ab 61, gelb ab 40.
+- **filmdienst**: Sterne-Wertung des Lexikons des internationalen Films (1–5).
+
+### Was sind „💎 Hidden Gems“?
+
+Filme, die nicht mehr offiziell auf den Mediathek-Seiten der Sender stehen aber noch über die Suche von MediathekViewWeb mit funktionierendem Direktlink auf eine Videodatei gefunden werden.
+
+### Warum kann ich einen Film bei ARTE nicht direkt runterladen? {#arte}
+
+Bei ARTE funktioniert in MediathekViewWeb der direkte Download nicht mehr, da ARTE ein neues Streaming-Verfahren nutzt. [Mehr Infos dazu und wie man die Datei trotzdem herunterladen kann](https://feddit.org/post/38291906). Außerdem gibt es auf der Seite von MediatheViewWeb die Möglichkeit den Film direkt in einem WebPlayer zu streamen. Bei den Hidden Gems von ARTE, bei denen es keinen direkten Mediathek-Eintrag mehr gibt, ist deshalb im jeweiligen Eintrag noch ein Direktlink zum Treffer bei MediathekViewWeb.
+
+### Kann ich eine Filterauswahl speichern oder teilen?
+
+Ja, alle Filter stehen in der Adresszeile und lassen sich als Lesezeichen speichern oder verschicken. Beispiel: [mediathekkino.de/?imdb=7&sortierung=wertung&sender=ARTE&ov=1](./?imdb=7&sortierung=wertung&sender=ARTE&ov=1). Parameter: `imdb` (6,5 · 7 · 7,5), `sortierung` (neu · wertung · ablauf), `sender` und `genre` (mehrere mit Komma), `ov=1`, `gems=1`, `suche`.
+
+### Kann ich neue Filme abonnieren?
+
+Ja, per RSS-Feed: [mediathekkino.de/feed.xml](feed.xml). Die Adresse in einen Feedreader eintragen. Der Feed enthält die 50 neuesten Filme mit Wertungen, Kurzbeschreibung und Links zu den Sendern und wird mit jedem Datenlauf (einmal am Tag am Abend) aktualisiert. Hidden Gems, die nur noch als Datei abrufbar sind, stehen mit 💎 darin, samt Links zu den Dateien.
+
+### Was zeigt der Filter „🌐 OV“?
+
+Nur Filme, die der Sender auch in der Originalfassung anbietet, mit oder ohne Untertitel. Erkannt wird das am Titel des Beitrags in MediathekViewWeb (z. B. „Originalversion mit Untertitel“, „OmU“, „Englisch“). Deutsche Filme in ihrer Originalsprache zählen nicht dazu. Unter „⬇ Datei“ stehen die einzelnen Sprachfassungen.
+
+### Was bedeuten „im TV am … – schon online“ und „nur in AT“?
+
+Viele Filme stehen schon vor der Fernsehausstrahlung in der Mediathek; dann wird der TV-Termin mit angezeigt. „nur in AT“ heißt, dass der Film nur aus Österreich abrufbar ist (Geosperre, vor allem beim ORF). ⏰ markiert Filme, die in weniger als sieben Tagen ablaufen.
+
+### Was verlinkt „⬇ Datei“?
+
+Die Videodatei direkt beim Sender, in HD, falls vorhanden, und in allen verfügbaren Sprachfassungen (z. B. Originalversion mit Untertiteln). Bei ARTE ist es eine Stream-Playlist (`.m3u8`), die sich z. B. in VLC öffnen lässt; im Browser abspielen geht über den Link „▶ MediathekViewWeb“. Die Links stammen aus MediathekViewWeb.
+
+### Ein Film ist falsch zugeordnet oder fehlt. Was tun?
+
+Die Zuordnung zu TMDB läuft automatisch über Titel, Laufzeit, Jahr und Besetzung. Bei gleichnamigen Filmen oder knappen Beschreibungen kann sie danebenliegen. Fehler bitte an [kontakt@bielinski.de](mailto:kontakt@bielinski.de), am besten mit dem Link zum Film (über die Adresszeile lässt sich jeder Film direkt verlinken).
+
+### Gibt es die Daten auch maschinenlesbar?
+
+Ja, die komplette Liste liegt als [data/films.json](data/films.json) vor. Für die Weiterverwendung gelten die Bedingungen der jeweiligen Quellen (siehe Tabelle oben), insbesondere sind TMDB- und IMDb-Daten nur nicht-kommerziell nutzbar.
+
+## Technik
+
+Statische Seite ohne Cookies; die Reichweite wird mit einer selbst gehosteten Matomo-Instanz anonym gemessen (siehe [Datenschutz](impressum.html#datenschutz)). Die Daten erzeugt ein Python-Skript, das einmal täglich über GitHub Actions läuft und das Ergebnis als JSON-Datei ablegt.

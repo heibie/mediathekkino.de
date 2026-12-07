@@ -156,7 +156,11 @@
       const mvw = hasHls
         ? `<a class="mvw" href="https://mediathekviewweb.de/#query=${encodeURIComponent('!' + o.channel.toLowerCase() + ' ' + f.title)}" target="_blank" rel="noopener" title="Bei MediathekViewWeb suchen und dort im Browser abspielen">▶ MediathekViewWeb</a>`
         : '';
-      const fileRow = files ? `<div class="files"><span>⬇ Datei:</span>${files}${mvw}</div>` : '';
+      // ARTE: Info-Symbol mit Sprung zur FAQ, warum es keinen direkten Download gibt
+      const info = /^ARTE/i.test(o.channel)
+        ? '<a class="info" href="daten.html#arte" title="Warum kein direkter Download bei ARTE?" aria-label="Info: Download bei ARTE">ⓘ</a>'
+        : '';
+      const fileRow = files || info ? `<div class="files">${files ? `<span>⬇ Datei:</span>${files}${mvw}` : ''}${info}</div>` : '';
       if (o.page_gone) {
         return `<div class="offer-box"><div class="offer offer-gone">${esc(chName(o.channel))}<small>nicht mehr in der Mediathek – Datei noch abrufbar</small></div>${fileRow}</div>`;
       }

@@ -383,3 +383,5 @@ a { color: var(--accent-2); }
 }
 .optout { margin-top: 0.5rem; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--bg-2); }
 .files a.mvw { padding-left: 0.6rem; border-left: 1px solid currentColor; }
+.files a.info { font-size: 0.95rem; line-height: 1; opacity: 0.75; }
+.files a.info:hover { opacity: 1; text-decoration: none; }

@@ -5,6 +5,8 @@
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
   # RSS-Feed unter kurzer Adresse
   RewriteRule ^feed\.xml$ data/feed.xml [L]
+  # redaktionelle Seiten aus Markdown (content/*.md → page.php)
+  RewriteRule ^(daten|impressum)\.html$ page.php?p=$1 [L,QSA]
 </IfModule>
 # Filmdaten ändern sich 2× täglich – immer neu prüfen, aber per ETag effizient
 <FilesMatch "\.json$">
