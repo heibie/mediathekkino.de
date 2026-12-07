@@ -753,16 +753,20 @@ def main():
 
     # „first_seen“: wann der Film zum ersten Mal in unseren Daten auftauchte. Die Sortierung
     # „neu“ nimmt das spätere aus Mediathek-Datum und first_seen, sonst landen Filme mit altem
-    # MVW-Zeitstempel (z. B. 2021 hochgeladen, erst jetzt gefunden) ganz hinten. Fehlt der Wert,
-    # war der Film schon beim Start der Seite drin (dann zählt nur das Mediathek-Datum).
+    # MVW-Zeitstempel (z. B. 2021 hochgeladen, erst jetzt gefunden) ganz hinten. Filme, die schon
+    # beim Start der Seite drin waren, bekommen min(Mediathek-Datum, Start) – einmal festgeschrieben,
+    # denn der MVW-Zeitstempel wackelt (neu hochgeladene Datei) und würde sonst Sortierung und
+    # Feed-GUID verschieben (Feedreader zeigen den Film dann erneut als neu).
+    LAUNCH = 1796546323  # wie in assets/app.js und scripts/feed.py
     if OUT.exists():
         prev_films = {f["tmdb_id"]: f for f in json.loads(OUT.read_text()).get("films", [])}
         now_ts = int(time.time())
         for f in out:
             p = prev_films.get(f["tmdb_id"])
-            fs = p.get("first_seen") if p else now_ts
-            if fs:
-                f["first_seen"] = fs
+            if not p:
+                f["first_seen"] = now_ts
+            else:
+                f["first_seen"] = p.get("first_seen") or min(p["since"], LAUNCH)
 
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps({
