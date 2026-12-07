@@ -19,7 +19,7 @@
   const backdrop = $('.backdrop-img');
 
   // channels: leer = alle Sender; sonst nur die ausgewählten
-  const state = { all: [], films: [], current: 0, min: 7, sort: 'rating', channels: new Set(), genres: new Set(), gems: false, ov: false, q: '' };
+  const state = { all: [], films: [], current: 0, min: 0, sort: 'new', channels: new Set(), genres: new Set(), gems: false, ov: false, q: '' };
 
   const score = (f) => f.imdb_rating ?? (f.tmdb_rating - 0.3);
   // inzwischen abgelaufene Angebote ausblenden (Daten werden nur 2× täglich erneuert)
