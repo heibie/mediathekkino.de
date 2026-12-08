@@ -67,7 +67,8 @@ def item(f, now):
     link = f"{SITE}#film={f['tmdb_id']}"
 
     meta = [str(f["year"]) if f.get("year") else "", f"{f['runtime']} min" if f.get("runtime") else "",
-            ", ".join((f.get("genres") or [])[:3]), "/".join(f.get("countries") or [])]
+            ", ".join((f.get("genres") or [])[:3]), "/".join(f.get("countries") or []),
+            f"FSK {f['fsk']}" if f.get("fsk") is not None else ""]
     scores = []
     if rating:
         scores.append(f"IMDb {num(rating)}")
@@ -99,7 +100,17 @@ def item(f, now):
         links.append(f"💎 {escape(ch_name(o['channel']))}: nicht mehr in der Mediathek, Datei noch abrufbar{escape(note)}"
                      + ("<br>⬇ " + " · ".join(files) if files else ""))
     html.append("<p>" + "<br>".join(links) + "</p>")
-    html.append(f'<p><a href="{escape(link)}">Auf Mediathek-Kino ansehen</a></p>')
+    ids = [f'<a href="https://www.themoviedb.org/movie/{f["tmdb_id"]}">TMDB {f["tmdb_id"]}</a>']
+    if f.get("imdb_id"):
+        ids.append(f'<a href="https://www.imdb.com/title/{escape(f["imdb_id"])}/">IMDb {escape(f["imdb_id"])}</a>')
+    html.append(f'<p><a href="{escape(link)}">Auf Mediathek-Kino ansehen</a> · {" · ".join(ids)}</p>')
+
+    # maschinenlesbare Felder im eigenen Namensraum (mk:), z. B. für Abgleiche mit Plex/Trakt
+    ext = [f"<mk:tmdb>{f['tmdb_id']}</mk:tmdb>"]
+    if f.get("imdb_id"):
+        ext.append(f"<mk:imdb>{escape(f['imdb_id'])}</mk:imdb>")
+    if f.get("fsk") is not None:
+        ext.append(f"<mk:fsk>{f['fsk']}</mk:fsk>")
 
     cats = "".join(f"<category>{escape(g)}</category>" for g in f.get("genres") or [])
     return f"""  <item>
@@ -108,6 +119,7 @@ def item(f, now):
     <guid isPermaLink="false">mediathekkino-{f['tmdb_id']}-{fresh(f)}</guid>
     <pubDate>{formatdate(fresh(f), usegmt=True)}</pubDate>
     {cats}
+    {''.join(ext)}
     <description>{escape(''.join(html))}</description>
   </item>"""
 
@@ -121,7 +133,7 @@ def main():
     built = datetime.fromisoformat(data["generated"]).timestamp()
     items = "\n".join(item(f, now) for f in films)
     OUT.write_text(f"""<?xml version="1.0" encoding="utf-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:mk="https://mediathekkino.de/ns/feed">
 <channel>
   <title>Mediathek-Kino 🍿 Neu in den Mediatheken</title>
   <link>{SITE}</link>

@@ -25,7 +25,7 @@ Die Liste der Filme wird vollautomatisch zusammengestellt: Programmdaten der öf
 |---|---|---|
 | [MediathekViewWeb](https://mediathekviewweb.de) | Welche Filme bei welchem Sender laufen: Titel, Beschreibung, Länge, Sendedatum, Link zur Mediathek und zur Videodatei | Freie API des Projekts [MediathekView](https://mediathekview.de); Daten der Sender |
 | Mediatheken von ARD, ZDF, ARTE, 3sat, ORF u. a. | „Verfügbar bis“-Datum, Geosperre, Prüfung, ob ein Film noch online ist | Öffentlich abrufbare Angaben der jeweiligen Mediathek-Seite bzw. ARTE-Player-API |
-| [TMDB](https://www.themoviedb.org) | Filmzuordnung, Originaltitel, Jahr, Laufzeit, Genres, Inhaltsangabe, Plakate, TMDB-Wertung | [TMDB API Terms](https://www.themoviedb.org/api-terms-of-use). Dieses Projekt nutzt die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert. |
+| [TMDB](https://www.themoviedb.org) | Filmzuordnung, Originaltitel, Jahr, Laufzeit, Genres, Inhaltsangabe, Plakate, TMDB-Wertung, FSK-Freigabe | [TMDB API Terms](https://www.themoviedb.org/api-terms-of-use). Dieses Projekt nutzt die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert. |
 | [IMDb](https://www.imdb.com) | IMDb-Wertung und Anzahl der Stimmen | [IMDb Non-Commercial Datasets](https://developer.imdb.com/non-commercial-datasets/). Information courtesy of IMDb (https://www.imdb.com). Used with permission. |
 | [Wikidata](https://www.wikidata.org) | Rotten Tomatoes (Tomatometer), Metascore, Lexikon des internationalen Films (filmdienst) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.de); Werte geben den Stand bei Wikidata wieder und sind nicht immer tagesaktuell |
 
@@ -60,11 +60,11 @@ Filme, die nicht mehr offiziell auf den Mediathek-Seiten der Sender stehen aber 
 
 ### Kann ich eine Filterauswahl speichern oder teilen?
 
-Ja, alle Filter stehen in der Adresszeile und lassen sich als Lesezeichen speichern oder verschicken. Beispiel: [mediathekkino.de/?imdb=7&sortierung=wertung&sender=ARTE&ov=1](./?imdb=7&sortierung=wertung&sender=ARTE&ov=1). Parameter: `imdb` (6,5 · 7 · 7,5), `sortierung` (neu · wertung · ablauf), `sender` und `genre` (mehrere mit Komma), `ov=1`, `gems=1`, `suche`.
+Ja, alle Filter stehen in der Adresszeile und lassen sich als Lesezeichen speichern oder verschicken. Beispiel: [mediathekkino.de/?imdb=7&sortierung=wertung&sender=ARTE&ov=1](./?imdb=7&sortierung=wertung&sender=ARTE&ov=1). Parameter: `imdb` (6,5 · 7 · 7,5), `sortierung` (neu · wertung · ablauf), `sender` und `genre` (mehrere mit Komma), `fsk` (0 · 6 · 12 · 16), `ov=1`, `gems=1`, `suche`.
 
 ### Kann ich neue Filme abonnieren?
 
-Ja, per RSS-Feed: [mediathekkino.de/feed.xml](feed.xml). Die Adresse in einen Feedreader eintragen. Der Feed enthält die 50 neuesten Filme mit Wertungen, Kurzbeschreibung und Links zu den Sendern und wird mit jedem Datenlauf (einmal am Tag am Abend) aktualisiert. Hidden Gems, die nur noch als Datei abrufbar sind, stehen mit 💎 darin, samt Links zu den Dateien.
+Ja, per RSS-Feed: [mediathekkino.de/feed.xml](feed.xml). Die Adresse in einen Feedreader eintragen. Der Feed enthält die 50 neuesten Filme mit Wertungen, Kurzbeschreibung und Links zu den Sendern und wird mit jedem Datenlauf (einmal am Tag am Abend) aktualisiert. Hidden Gems, die nur noch als Datei abrufbar sind, stehen mit 💎 darin, samt Links zu den Dateien. Für Abgleiche mit der eigenen Filmsammlung (z. B. Plex oder Trakt) hat jeder Eintrag zusätzlich die TMDB- und IMDb-ID und, falls bekannt, die FSK-Freigabe als eigene Felder (`mk:tmdb`, `mk:imdb`, `mk:fsk`).
 
 ### Was zeigt der Filter „🌐 OV“?
 

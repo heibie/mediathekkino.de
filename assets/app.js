@@ -19,7 +19,7 @@
   const backdrop = $('.backdrop-img');
 
   // channels: leer = alle Sender; sonst nur die ausgewählten
-  const state = { all: [], films: [], current: 0, min: 0, sort: 'new', channels: new Set(), genres: new Set(), gems: false, ov: false, q: '' };
+  const state = { all: [], films: [], current: 0, min: 0, sort: 'new', channels: new Set(), genres: new Set(), gems: false, ov: false, q: '', fsk: null };
 
   const score = (f) => f.imdb_rating ?? (f.tmdb_rating - 0.3);
 
@@ -80,12 +80,13 @@
   };
 
   function applyFilters(keepId) {
-    const n = state.channels.size + state.genres.size;
+    const n = state.channels.size + state.genres.size + (state.fsk != null ? 1 : 0);
     $('.more-count').textContent = n ? `${n} aktiv` : '';
     const ws = words();
     // bei einer Suche gilt die IMDb-Schwelle nicht – gesuchte Filme sollen auftauchen
     const base = (f) => (ws.length ? hit(f, ws) : score(f) >= state.min) &&
-      (!state.genres.size || (f.genres || []).some((g) => state.genres.has(g)));
+      (!state.genres.size || (f.genres || []).some((g) => state.genres.has(g))) &&
+      (state.fsk == null || (f.fsk != null && f.fsk <= state.fsk));
     const films = state.all.filter((f) => base(f) && visibleOffers(f).length && (!state.notPlex || inPlex(f) === false));
     // Zähler am OV-Knopf: wie viele der aktuell passenden Filme es in OV gibt
     ovBtn.querySelector('small').textContent =
@@ -157,7 +158,7 @@
   }
 
   function renderDetail(f) {
-    const meta = [f.year, f.runtime ? f.runtime + ' min' : '', (f.genres || []).slice(0, 3).join(', '), (f.countries || []).join('/')]
+    const meta = [f.year, f.runtime ? f.runtime + ' min' : '', (f.genres || []).slice(0, 3).join(', '), (f.countries || []).join('/'), f.fsk != null ? 'FSK ' + f.fsk : '']
       .filter(Boolean).join(' · ');
     const ratings = [];
     if (f.imdb_rating != null) {
@@ -284,7 +285,7 @@
   if (LOCAL) { gemsBtn.after(notPlexBtn); state.refreshPlex(); }
   // Filter als URL-Parameter (teilbar, Lesezeichen): nur was vom Standard abweicht.
   //   ?imdb=7  &sortierung=wertung|neu|ablauf  &sender=ZDF,ARTE  &genre=Drama,Komödie
-  //   &ov=1  &gems=1  &suche=…   (#film=<tmdb-id> bleibt wie gehabt im Hash)
+  //   &fsk=12  &ov=1  &gems=1  &suche=…   (#film=<tmdb-id> bleibt wie gehabt im Hash)
   const SORT_PARAM = { rating: 'wertung', new: 'neu', expiring: 'ablauf' };
   const DEFAULTS = { min: 0, sort: 'new' };
   const syncUrl = () => {
@@ -294,6 +295,7 @@
     set('sortierung', state.sort !== DEFAULTS.sort ? SORT_PARAM[state.sort] : '');
     set('sender', [...state.channels].join(','));
     set('genre', [...state.genres].join(','));
+    set('fsk', state.fsk != null ? String(state.fsk) : '');
     set('ov', state.ov ? '1' : '');
     set('gems', state.gems ? '1' : '');
     set('suche', state.q.trim());
@@ -313,6 +315,9 @@
     const genres = [...new Set(state.all.flatMap((f) => f.genres || []))];
     known(list('sender'), channels).forEach((v) => state.channels.add(v));
     known(list('genre'), genres).forEach((v) => state.genres.add(v));
+    const fsk = p.get('fsk');
+    state.fsk = fsk !== null && [0, 6, 12, 16].includes(+fsk) && fsk !== '' ? +fsk : null;
+    document.querySelectorAll('[data-fsk]').forEach((x) => x.classList.toggle('is-active', x.dataset.fsk === (state.fsk == null ? '' : String(state.fsk))));
     state.ov = p.get('ov') === '1';
     state.gems = p.get('gems') === '1';
     state.q = search.value = p.get('suche') || '';
@@ -356,6 +361,11 @@
   document.querySelectorAll('[data-min]').forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll('[data-min]').forEach((x) => x.classList.toggle('is-active', x === b));
     state.min = parseFloat(b.dataset.min);
+    applyFilters(currentId());
+  }));
+  document.querySelectorAll('[data-fsk]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-fsk]').forEach((x) => x.classList.toggle('is-active', x === b));
+    state.fsk = b.dataset.fsk === '' ? null : +b.dataset.fsk;
     applyFilters(currentId());
   }));
   document.querySelectorAll('[data-sort]').forEach((b) => b.addEventListener('click', () => {
@@ -411,6 +421,8 @@
       $('.stand').textContent = `Stand: ${gen.toLocaleDateString('de-DE')} ${gen.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} · ${data.count} Filme mit Wertung${dataSrc}`;
       const gems = state.all.filter((f) => f.offers.every((o) => o.page_gone)).length;
       gemsBtn.querySelector('small').textContent = gems;
+      // FSK-Filter erst zeigen, wenn die Daten Freigaben enthalten
+      $('.filter-fsk').hidden = !state.all.some((f) => f.fsk != null);
       readUrl();
       renderChips($('.filter-channels'), 'Sender', state.channels, (f) => f.offers.map((o) => chName(o.channel)));
       renderChips($('.filter-genres'), 'Genre', state.genres, (f) => f.genres || []);

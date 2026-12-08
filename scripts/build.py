@@ -386,6 +386,39 @@ def enrich_tmdb(groups):
     log(f"TMDB: {lookups} neue Abfragen, {sum(1 for g in groups.values() if g.get('tmdb'))} Treffer")
 
 
+# FSK (Altersfreigabe Deutschland) aus TMDB release_dates – eigener Cache, 30 Tage gültig,
+# damit es auch für Filme aus dem bestehenden TMDB-Abgleich-Cache nachgeladen wird.
+FSK_CACHE = CACHE / "fsk.json"
+FSK_VALUES = {0, 6, 12, 16, 18}
+
+
+def fsk_ratings(tmdb_ids):
+    c = json.loads(FSK_CACHE.read_text()) if FSK_CACHE.exists() else {}
+    now = time.time()
+    todo = [i for i in tmdb_ids if str(i) not in c or now - c[str(i)]["t"] > 30 * 86400]
+    for n, i in enumerate(todo):
+        try:
+            d = tmdb(f"/movie/{i}/release_dates") or {}
+        except requests.RequestException:
+            continue   # nächster Lauf
+        de = [rd for x in d.get("results") or [] if x.get("iso_3166_1") == "DE"
+              for rd in x.get("release_dates") or [] if (rd.get("certification") or "").strip()]
+        de.sort(key=lambda rd: rd.get("type") != 3)   # Kinostart bevorzugt
+        val = None
+        for rd in de:
+            m = re.search(r"\d+", rd["certification"])
+            if m and int(m.group()) in FSK_VALUES:
+                val = int(m.group())
+                break
+        c[str(i)] = {"fsk": val, "t": now}
+        if n % 100 == 99:
+            FSK_CACHE.write_text(json.dumps(c))
+    FSK_CACHE.write_text(json.dumps(c))
+    out = {i: (c.get(str(i)) or {}).get("fsk") for i in tmdb_ids}
+    log(f"FSK: {len(todo)} neue Abfragen, {sum(v is not None for v in out.values())}/{len(out)} mit Freigabe")
+    return out
+
+
 # ── 4. Ratings ───────────────────────────────────────────────────────────────
 def imdb_ratings(ids):
     f = CACHE / "title.ratings.tsv.gz"
@@ -738,6 +771,11 @@ def main():
 
     if OMDB_KEY:
         OMDB_CACHE.write_text(json.dumps(omdb_cache, ensure_ascii=False))
+
+    fsk = fsk_ratings([f["tmdb_id"] for f in out])
+    for f in out:
+        if fsk.get(f["tmdb_id"]) is not None:
+            f["fsk"] = fsk[f["tmdb_id"]]
 
     def score(f):
         return f["imdb_rating"] if f["imdb_rating"] is not None else f["tmdb_rating"] - 0.3
