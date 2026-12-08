@@ -395,12 +395,20 @@
     sync();
   }
 
-  fetch('data/films.json', { cache: 'no-cache' })
-    .then((r) => r.json())
+  // lokal immer den Live-Datenstand zeigen (kein git pull nötig); ?lokal=1 nimmt die lokale Datei,
+  // und ist die Live-Seite nicht erreichbar, fällt es ebenfalls auf die lokale zurück
+  const LIVE_DATA = 'https://mediathekkino.de/data/films.json';
+  const loadData = () => LOCAL && !new URLSearchParams(location.search).has('lokal')
+    ? fetch(LIVE_DATA, { cache: 'no-cache' }).then((r) => r.ok ? r : Promise.reject())
+      .catch(() => fetch('data/films.json', { cache: 'no-cache' }))
+    : fetch('data/films.json', { cache: 'no-cache' });
+  let dataSrc = '';
+  loadData()
+    .then((r) => { if (LOCAL) dataSrc = r.url === LIVE_DATA ? ' · Live-Daten' : ' · lokale Daten'; return r.json(); })
     .then((data) => {
       state.all = data.films;
       const gen = new Date(data.generated);
-      $('.stand').textContent = `Stand: ${gen.toLocaleDateString('de-DE')} ${gen.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} · ${data.count} Filme mit Wertung`;
+      $('.stand').textContent = `Stand: ${gen.toLocaleDateString('de-DE')} ${gen.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} · ${data.count} Filme mit Wertung${dataSrc}`;
       const gems = state.all.filter((f) => f.offers.every((o) => o.page_gone)).length;
       gemsBtn.querySelector('small').textContent = gems;
       readUrl();
