@@ -456,3 +456,4 @@ a { color: var(--accent-2); }
 .credits { margin: 0.35rem 0 0; font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
 .credits .credit { padding: 0; border: 0; background: none; color: #dcdad3; font: inherit; cursor: pointer; text-decoration: underline dotted rgba(255,255,255,0.3); text-underline-offset: 2px; }
 .credits .credit:hover { color: var(--accent-2); }
+.filters button.is-empty:not(.is-active) { opacity: 0.45; }

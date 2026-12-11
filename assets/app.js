@@ -90,7 +90,22 @@
     const base = (f) => (ws.length ? hit(f, ws) : score(f) >= state.min) &&
       (!state.genres.size || (f.genres || []).some((g) => state.genres.has(g))) &&
       (state.fsk == null || (f.fsk != null && f.fsk <= state.fsk));
-    const films = state.all.filter((f) => base(f) && visibleOffers(f).length && (!state.notPlex || inPlex(f) === false));
+    const plexOk = (f) => !state.notPlex || inPlex(f) === false;
+    const films = state.all.filter((f) => base(f) && visibleOffers(f).length && plexOk(f));
+    // Zahlen an den Sender-/Genre-Chips: so viele Filme stünden in der Liste, wenn man den Chip
+    // (zusätzlich) wählt – mit allen übrigen Filtern inkl. Hidden-Gems-Schalter, Suche, OV
+    const offerOk = (o) => !(o.until && o.until < NOW) && (state.gems || searching() || !o.page_gone) &&
+      (!state.ov || isOv(o));
+    const baseNoGenre = (f) => (ws.length ? hit(f, ws) : score(f) >= state.min) &&
+      (state.fsk == null || (f.fsk != null && f.fsk <= state.fsk));
+    const gc = {}, cc = {};
+    state.all.forEach((f) => {
+      if (!plexOk(f)) return;
+      if (baseNoGenre(f) && visibleOffers(f).length) (f.genres || []).forEach((g) => { gc[g] = (gc[g] || 0) + 1; });
+      if (base(f)) new Set(f.offers.filter(offerOk).map((o) => chName(o.channel))).forEach((c) => { cc[c] = (cc[c] || 0) + 1; });
+    });
+    $('.filter-genres')._counts?.(gc);
+    $('.filter-channels')._counts?.(cc);
     // Zähler am OV-Knopf: wie viele der aktuell passenden Filme es in OV gibt
     ovBtn.querySelector('small').textContent =
       state.all.filter((f) => base(f) && baseOffers(f).some(isOv)).length;
@@ -428,6 +443,11 @@
       b.innerHTML = `${esc(v)}<small>${counts[v]}</small>`;
       box.appendChild(b);
       return b;
+    });
+    box._counts = (c) => btns.forEach((b) => {
+      const n = c[b.dataset.value] || 0;
+      b.querySelector('small').textContent = n;
+      b.classList.toggle('is-empty', !n);
     });
     const sync = () => {
       allBtn.classList.toggle('is-active', !set.size);
