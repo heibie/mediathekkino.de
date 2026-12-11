@@ -32,11 +32,15 @@ from build import (BROWSER_UA, CACHE, CHANNELS, ROOT, S, _iso, availability,  # 
                    imdb_ratings, log, page_get, tmdb, tmdb_extras)
 
 OUT = ROOT / "data" / "series.json"
-DAYS = int(os.environ.get("SERIES_DAYS", "120"))
+DAYS = int(os.environ.get("SERIES_DAYS", "365"))  # MVW behält bei Wiederholungen das alte Datum (z. B. The Rookie)
 MIN_DUR, MAX_DUR = 18 * 60, 100 * 60
 MIN_EPISODES = 2
 MIN_IMDB_VOTES = 250        # Serien haben weniger Stimmen als Filme (Filme: 500)
 MIN_TMDB_VOTES = 100
+# neue deutschsprachige Produktionen haben auf IMDb anfangs kaum Stimmen (z. B. „Nine to Five –
+# Das Amt“: 134) – für Serien aus DE/AT/CH mit Start in den letzten 2 Jahren reichen 100
+MIN_IMDB_VOTES_NEW_DACH = 100
+DACH = {"DE", "AT", "CH"}
 # Von Hand ausgeschlossen (TMDB-ID): richtig zugeordnet, gehört aber nicht in die Serienliste
 EXCLUDE_TMDB = {
     33466,   # „Alice im Wunderland“ (2009): Zweiteiler, eher ein Film (ORF)
@@ -643,7 +647,10 @@ def main():
         ir, iv = ratings.get(imdb_id, (None, 0))
         tv_votes = d.get("vote_count") or 0
         # redaktionell ausgewählte Serien (ZDF-Retro-Seite) ohne Mindeststimmen
-        if not (iv >= MIN_IMDB_VOTES or tv_votes >= MIN_TMDB_VOTES or g.get("curated")):
+        dach_new = (bool(DACH & set(d.get("origin_country") or []))
+                    and (d.get("first_air_date") or "0")[:4] >= str(datetime.now().year - 2))
+        min_imdb = MIN_IMDB_VOTES_NEW_DACH if dach_new else MIN_IMDB_VOTES
+        if not (iv >= min_imdb or tv_votes >= MIN_TMDB_VOTES or g.get("curated")):
             continue
         for x in mvw_query([{"fields": ["topic", "title"], "query": g["name"]}], max_pages=5):
             if x["id"] in g["items"] or is_variant(x):

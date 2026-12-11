@@ -19,7 +19,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       # Push mit dem Default-GITHUB_TOKEN löst keine Folge-Workflows aus –
       # deshalb PAT, sonst springt deploy.yml nach dem Daten-Commit nicht an
@@ -59,7 +59,7 @@ jobs:
       # (dann bleibt die bisherige series.json stehen)
       - name: Seriendaten bauen
         continue-on-error: true
-        timeout-minutes: 20
+        timeout-minutes: 30
         env:
           TMDB_KEY: ${{ secrets.TMDB_KEY }}
           CHECK_PROXY: https://mediathekkino.de/proxy/check.php
