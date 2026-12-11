@@ -6,8 +6,17 @@
   <atom:link href="https://mediathekkino.de/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Spielfilme, die neu in den Mediatheken von ARD, ZDF, ARTE, 3sat &amp; Co. stehen – mit IMDb- und TMDB-Wertungen.</description>
   <language>de-de</language>
-  <lastBuildDate>Fri, 11 Dec 2026 18:13:59 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 11 Dec 2026 22:05:24 GMT</lastBuildDate>
   <ttl>360</ttl>
+  <item>
+    <title>Norm - König der Arktis (2016) – KiKA · IMDb 3,4</title>
+    <link>https://mediathekkino.de/#film=276905</link>
+    <guid isPermaLink="false">mediathekkino-276905-1797026724</guid>
+    <pubDate>Fri, 11 Dec 2026 22:05:24 GMT</pubDate>
+    <category>Abenteuer</category><category>Animation</category><category>Komödie</category><category>Familie</category>
+    <mk:tmdb>276905</mk:tmdb><mk:imdb>tt1594972</mk:imdb><mk:fsk>0</mk:fsk>
+    <description>&lt;p&gt;&lt;img src="https://image.tmdb.org/t/p/w342/5zkflkZcQG3CJmIjSpB3TVUJHKV.jpg" alt="Filmplakat Norm - König der Arktis" width="342"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;2016 · 87 min · Abenteuer, Animation, Komödie · IN/IE/US · FSK 0&lt;/b&gt;&lt;br&gt;IMDb 3,4 · TMDB 4,7 · Rotten Tomatoes 7 % · Metascore 21&lt;/p&gt;&lt;p&gt;Der gutmütige Eisbär Norm genießt sein Leben in der Ruhe der frostigen Arktis. Doch immer mehr amerikanischen Touristen legen mit riesigen Kreuzfahrt-Schiffen in den kühlen Gefilden an und stören den Frieden der Elche, Robben, Eisbären und Co. Fiese Investoren planen sogar den Bau von luxuriösen Shopping-Malls in der bisher unberührten Arktis. Das geht eindeutig zu weit! Norm muss etwas gegen die profitgierigen Menschen unternehmen und die Heimat seiner Freunde schützen. In der Begleitung von drei unerschrockenen Freunden reist der Eisbär nach New York City, um den Wahnsinn zu stoppen. Im Big Apple erwarten die Tiere ungeahnte Abenteuer und so wird "Norm of the North" plötzlich zum gefeierten TV-Star. Dazu soll der plüschige Bär auch noch das Maskottchen des Unternehmens werden, das er eigentlich aufhalten will.&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.kika.de/filme/videos/norm-koenig-der-arktis-104"&gt;▶ KiKA&lt;/a&gt; (bis 10.01.2027)&lt;/p&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/#film=276905"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.themoviedb.org/movie/276905"&gt;TMDB 276905&lt;/a&gt; · &lt;a href="https://www.imdb.com/title/tt1594972/"&gt;IMDb tt1594972&lt;/a&gt;&lt;/p&gt;</description>
+  </item>
   <item>
     <title>💎 King's Land (2023) – 3sat · IMDb 7,7</title>
     <link>https://mediathekkino.de/#film=980026</link>
@@ -448,15 +457,6 @@
     <category>Abenteuer</category><category>Action</category><category>Thriller</category>
     <mk:tmdb>36669</mk:tmdb><mk:imdb>tt0246460</mk:imdb><mk:fsk>12</mk:fsk>
     <description>&lt;p&gt;&lt;img src="https://image.tmdb.org/t/p/w342/tAWx4Ju69rzDTMkntblMRhuCy.jpg" alt="Filmplakat James Bond 007 - Stirb an einem anderen Tag" width="342"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;2002 · 133 min · Abenteuer, Action, Thriller · GB · FSK 12&lt;/b&gt;&lt;br&gt;IMDb 6,1 · TMDB 6,0 · Rotten Tomatoes 56 % · Metascore 56&lt;/p&gt;&lt;p&gt;Auf der Jagd nach dem größenwahnsinnigen Schurken Gustav Graves und seinem gnadenlosen Erfüllungsgehilfen Zao reist Bond in die Höhle des Löwen bis nach Island. In einem fantastischen, vollkommen aus Eis erbauten Palast muss er am eigenen Leib die durchschlagende Wirkung einer neuen Superwaffe kennen lernen. Das Geschehen spitzt sich zu, bis es schließlich, wieder am Ausgangsort Korea angelangt, zu einem explosiven Showdown – und einem unvergesslichen Schlussakt – kommt.&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.3sat.de/film/james-bond/james-bond-007---stirb-an-einem-anderen-tag-100.html"&gt;▶ 3sat&lt;/a&gt; (bis 29.01.2027)&lt;/p&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/#film=36669"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.themoviedb.org/movie/36669"&gt;TMDB 36669&lt;/a&gt; · &lt;a href="https://www.imdb.com/title/tt0246460/"&gt;IMDb tt0246460&lt;/a&gt;&lt;/p&gt;</description>
-  </item>
-  <item>
-    <title>Die Stadt der Verlorenen (1957) – ARTE · IMDb 6,1</title>
-    <link>https://mediathekkino.de/#film=25848</link>
-    <guid isPermaLink="false">mediathekkino-25848-1796546323</guid>
-    <pubDate>Sun, 06 Dec 2026 08:38:43 GMT</pubDate>
-    <category>Abenteuer</category>
-    <mk:tmdb>25848</mk:tmdb><mk:imdb>tt0050629</mk:imdb><mk:fsk>12</mk:fsk>
-    <description>&lt;p&gt;&lt;img src="https://image.tmdb.org/t/p/w342/arJkkci390lWiZ9Ujs9alV4OJek.jpg" alt="Filmplakat Die Stadt der Verlorenen" width="342"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;1957 · 109 min · Abenteuer · IT/US · FSK 12&lt;/b&gt;&lt;br&gt;IMDb 6,1 · TMDB 6,2&lt;/p&gt;&lt;p&gt;Der Archäologe Paul Bonnard hat von seinem mittlerweile verschollenen Vater von einer versunkenen Stadt in der Sahara erfahren. Dort soll ein geheimnisvoller Schatz existieren. Paul beschließt, sich auf die Suche danach zu machen. In Timbuktu sucht er sich einen wüstentauglichen Führer. In dem verwegenen Abenteurer Joe Januar glaubt er den richtigen Mann gefunden zu haben. Kurz vor der Reise stößt noch die ehemalige Straßendirne Dita zu ihnen. Sie will Joes Frau werden. Schon bald werden die beiden Männer Rivalen um die Liebe der schönen Dita. Aber um in der Wüste zu überleben, müssen die drei zusammenhalten. Doch als sie nach vielen Strapazen tatsächlich die Stadt und den Schatz finden, dreht Paul durch. Denn dort liegen auch die Skelette seines Vaters und dessen Führer, die sich offensichtlich gegenseitig umbrachten.&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.arte.tv/de/videos/134440-000-A/die-stadt-der-verlorenen/"&gt;▶ ARTE&lt;/a&gt; (bis 05.01.2027)&lt;/p&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/#film=25848"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.themoviedb.org/movie/25848"&gt;TMDB 25848&lt;/a&gt; · &lt;a href="https://www.imdb.com/title/tt0050629/"&gt;IMDb tt0050629&lt;/a&gt;&lt;/p&gt;</description>
   </item>
 </channel>
 </rss>
