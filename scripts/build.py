@@ -419,6 +419,54 @@ def fsk_ratings(tmdb_ids):
     return out
 
 
+EXTRAS_CACHE = CACHE / "tmdb_extras.json"
+TRAILER_LANGS = "de,en,fr,it,es,da,sv,no,nl,ja,ko,null"
+
+
+def _pick_trailer(videos):
+    """Deutsch bevorzugt, sonst englisch, sonst jede Sprache; innerhalb einer Sprache
+    offizielle Trailer vor Teasern, dann der neueste."""
+    vs = [v for v in videos if v.get("site") == "YouTube" and v.get("key") and v.get("type") in ("Trailer", "Teaser")]
+    if not vs:
+        return None
+    rank = lambda v: ({"de": 0, "en": 1}.get(v.get("iso_639_1"), 2), v["type"] != "Trailer", not v.get("official"))
+    vs.sort(key=rank)
+    best = max([v for v in vs if rank(v) == rank(vs[0])], key=lambda v: v.get("published_at") or "")
+    return {"yt": best["key"], "name": best.get("name") or "", "lang": best.get("iso_639_1")}
+
+
+def tmdb_extras(tmdb_ids, kind="movie"):
+    """Trailer (YouTube) + Besetzung von TMDB in einem Abruf pro Titel, Cache 14 Tage.
+    → {id: {"trailer": {...}|None, "cast": [4 Namen], "directors": [...]}}
+    Filme: Regie aus der Crew; Serien: „created_by“ (Erfinder) statt Regie."""
+    c = json.loads(EXTRAS_CACHE.read_text()) if EXTRAS_CACHE.exists() else {}
+    now = time.time()
+    key = lambda i: f"{kind}:{i}"
+    todo = [i for i in tmdb_ids if key(i) not in c or now - c[key(i)]["t"] > 14 * 86400]
+    for n, i in enumerate(todo):
+        try:
+            d = tmdb(f"/{kind}/{i}", language="de-DE", append_to_response="videos,credits",
+                     include_video_language=TRAILER_LANGS) or {}
+        except requests.RequestException:
+            continue
+        cr = d.get("credits") or {}
+        cast = [p["name"] for p in sorted(cr.get("cast") or [], key=lambda p: p.get("order", 99))[:4]]
+        if kind == "movie":
+            directors = [p["name"] for p in cr.get("crew") or [] if p.get("job") == "Director"][:2]
+        else:
+            directors = [p["name"] for p in d.get("created_by") or []][:2]
+        c[key(i)] = {"t": now, "v": {"trailer": _pick_trailer((d.get("videos") or {}).get("results") or []),
+                                     "cast": cast, "directors": directors}}
+        if n % 100 == 99:
+            EXTRAS_CACHE.write_text(json.dumps(c, ensure_ascii=False))
+    EXTRAS_CACHE.write_text(json.dumps(c, ensure_ascii=False))
+    out = {i: (c.get(key(i)) or {}).get("v") or {} for i in tmdb_ids}
+    tr = [v["trailer"] for v in out.values() if v.get("trailer")]
+    log(f"TMDB-Extras ({kind}): {len(todo)} neue Abfragen, {len(tr)}/{len(out)} mit Trailer "
+        f"({sum(1 for t in tr if t.get('lang') == 'de')} deutsch), {sum(1 for v in out.values() if v.get('cast'))} mit Besetzung")
+    return out
+
+
 # ── 4. Ratings ───────────────────────────────────────────────────────────────
 def imdb_ratings(ids):
     f = CACHE / "title.ratings.tsv.gz"
@@ -776,6 +824,12 @@ def main():
     for f in out:
         if fsk.get(f["tmdb_id"]) is not None:
             f["fsk"] = fsk[f["tmdb_id"]]
+    ex = tmdb_extras([f["tmdb_id"] for f in out])
+    for f in out:
+        x = ex.get(f["tmdb_id"]) or {}
+        for k in ("trailer", "cast", "directors"):
+            if x.get(k):
+                f[k] = x[k]
 
     def score(f):
         return f["imdb_rating"] if f["imdb_rating"] is not None else f["tmdb_rating"] - 0.3

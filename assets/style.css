@@ -397,3 +397,62 @@ a { color: var(--accent-2); }
 
 /* hidden-Attribut gegen display:flex/inline-flex der Filter durchsetzen (FSK-Gruppe, „nicht in Plex“) */
 [hidden] { display: none !important; }
+
+/* Reiter Filme / Serien */
+.tabs { display: flex; gap: 0.3rem; margin: 0.9rem 0 0; border-bottom: 1px solid var(--line); }
+.tabs a {
+  padding: 0.45rem 0.95rem; border: 1px solid transparent; border-bottom: none;
+  border-radius: 8px 8px 0 0; color: var(--muted); text-decoration: none; font-weight: 600;
+  margin-bottom: -1px;
+}
+.tabs a:hover { color: var(--text); }
+.tabs a[aria-current="page"] { color: var(--text); background: rgba(255, 255, 255, 0.06); border-color: var(--line); }
+.tabs small { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); margin-left: 0.2rem; vertical-align: 0.15em; }
+
+/* Serien: Folgenliste */
+.ep-count { margin: 0.2rem 0 0.5rem; font-size: 0.85rem; color: var(--muted); }
+.seasons { display: flex; flex-direction: column; gap: 0.4rem; }
+.season { border: 1px solid var(--line); border-radius: 8px; background: rgba(255, 255, 255, 0.03); }
+.season summary { cursor: pointer; padding: 0.5rem 0.75rem; font-weight: 600; list-style: none; }
+.season summary::-webkit-details-marker { display: none; }
+.season summary::before { content: "▸ "; color: var(--muted); }
+.season[open] summary::before { content: "▾ "; }
+.season summary small { font-weight: 400; color: var(--muted); margin-left: 0.3rem; }
+.episodes { list-style: none; margin: 0; padding: 0 0.75rem 0.5rem; max-height: 22rem; overflow-y: auto; }
+.episodes li { display: grid; grid-template-columns: 4.2rem 1fr auto; gap: 0.5rem; align-items: baseline; padding: 0.3rem 0; border-top: 1px solid var(--line); font-size: 0.85rem; }
+.ep-no { color: var(--muted); font-variant-numeric: tabular-nums; }
+.ep-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ep-links { display: flex; gap: 0.5rem; }
+.ep-links a { color: var(--accent-2); text-decoration: none; white-space: nowrap; }
+.ep-links a:hover { text-decoration: underline; }
+.ep-links small { font-size: 0.7rem; opacity: 0.7; }
+.episodes li { grid-template-columns: 4.2rem 1fr auto auto; }
+.ep-until { color: var(--muted); font-size: 0.75rem; white-space: nowrap; min-width: 4.5rem; text-align: right; }
+.ep-until.soon { color: var(--soon); font-weight: 600; }
+.series-pages { margin: 0 0 0.8rem; }
+.trailer { margin: 0 0 0.8rem; }
+.trailer video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; }
+.trailer figcaption { margin-top: 0.3rem; font-size: 0.75rem; color: var(--muted); }
+.ep-badge { display: inline-block; margin-right: 0.4rem; padding: 0 0.35rem; border-radius: 3px; font-size: 0.68rem; font-weight: 700; background: rgba(255, 255, 255, 0.12); color: var(--muted); vertical-align: 0.05em; }
+.ep-badge.ep-new { background: var(--accent); color: var(--bg); text-transform: uppercase; letter-spacing: 0.04em; }
+.ep-new-text { color: var(--accent); font-weight: 600; }
+.season-date { font-weight: 400; color: var(--muted); }
+
+/* Trailer (YouTube, Zwei-Klick) */
+.yt-trailer {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.35rem;
+  width: 100%; aspect-ratio: 16 / 9; margin: 0 0 0.8rem; padding: 1rem; border: 1px solid var(--line); border-radius: 8px;
+  background: #000 center / cover no-repeat; color: #fff; cursor: pointer; font: inherit; overflow: hidden;
+}
+.yt-trailer::before { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.55); transition: background 0.15s; }
+.yt-trailer:hover::before { background: rgba(0, 0, 0, 0.35); }
+.yt-trailer > * { position: relative; }
+.yt-play { padding: 0.5rem 1rem; border-radius: 999px; background: rgba(255, 255, 255, 0.92); color: #111; font-weight: 700; }
+.yt-trailer small { font-size: 0.72rem; opacity: 0.85; }
+.yt-trailer small a { color: inherit; }
+.yt-frame { margin: 0 0 0.8rem; }
+.yt-frame iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; background: #000; }
+
+.credits { margin: 0.35rem 0 0; font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
+.credits .credit { padding: 0; border: 0; background: none; color: #dcdad3; font: inherit; cursor: pointer; text-decoration: underline dotted rgba(255,255,255,0.3); text-underline-offset: 2px; }
+.credits .credit:hover { color: var(--accent-2); }

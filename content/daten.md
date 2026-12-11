@@ -56,7 +56,7 @@ Einmal täglich, gegen 18:30 Uhr.
 
 ### Was sind „💎 Hidden Gems“?
 
-Filme, die nicht mehr offiziell auf den Mediathek-Seiten der Sender stehen aber noch über die Suche von MediathekViewWeb mit funktionierendem Direktlink auf eine Videodatei gefunden werden.
+Filme, die nicht mehr offiziell auf den Mediathek-Seiten der Sender stehen aber noch über die Suche von MediathekViewWeb mit funktionierendem Direktlink auf eine Videodatei gefunden werden. Normalerweise blendet sie der Schalter „💎 Hidden Gems“ ein; bei einer Suche erscheinen sie immer mit.
 
 ### Kann ich eine Filterauswahl speichern oder teilen?
 

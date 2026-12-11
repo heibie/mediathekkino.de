@@ -31,11 +31,12 @@ jobs:
           ssh-keyscan -H -p 22 "$DEPLOY_HOST" >> ~/.ssh/known_hosts 2>/dev/null
 
           # Cache-Buster: CSS/JS mit Commit-Hash versionieren
-          sed -i "s#assets/style.css#assets/style.css?v=${GITHUB_SHA::8}#; s#assets/app.js#assets/app.js?v=${GITHUB_SHA::8}#" index.html page.php
+          sed -i "s#assets/style.css#assets/style.css?v=${GITHUB_SHA::8}#; s#assets/app.js#assets/app.js?v=${GITHUB_SHA::8}#; s#assets/serien.js#assets/serien.js?v=${GITHUB_SHA::8}#" index.html serien.html page.php
 
           # nur die statische Seite ausliefern
           rsync -az --delete -e "ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=yes" \
             --include='index.html' \
+            --include='serien.html' \
             --include='.htaccess' \
             --include='page.php' \
             --include='content/***' \
@@ -48,5 +49,6 @@ jobs:
             --include='data/' \
             --include='data/films.json' \
             --include='data/feed.xml' \
+            --include='data/series.json' \
             --exclude='*' \
             ./ "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH"

@@ -52,8 +52,11 @@
   // OV: Angebot hat eine Originalfassung (laut MVW-Titel: OV, OmU, Englisch, Französisch …)
   const OV_LABELS = new Set(['OV', 'OV mit UT', 'Englisch', 'Französisch']);
   const isOv = (o) => (o.videos || []).some((v) => OV_LABELS.has(v.label));
+  // bei einer Suche immer auch Hidden Gems zeigen (gesuchte Filme sollen auftauchen; in der Liste
+  // stehen sie mit „💎 nur als Datei“)
+  const searching = () => !!(state.q && state.q.trim());
   const baseOffers = (f) => f.offers.filter((o) => !(o.until && o.until < NOW) &&
-    (state.gems || !o.page_gone) &&
+    (state.gems || searching() || !o.page_gone) &&
     (!state.channels.size || state.channels.has(chName(o.channel))));
   const visibleOffers = (f) => baseOffers(f).filter((o) => !state.ov || isOv(o));
   // bis wann der Film (bei den gewählten Sendern) noch läuft – spätestes Ablaufdatum
@@ -75,7 +78,7 @@
     .replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, ' ').trim();
   const words = () => fold(state.q).split(' ').filter(Boolean);
   const hit = (f, ws) => {
-    f._s ??= ' ' + fold(f.title + ' ' + (f.original_title || ''));
+    f._s ??= ' ' + fold([f.title, f.original_title, ...(f.directors || []), ...(f.cast || [])].filter(Boolean).join(' '));
     return ws.every((w) => f._s.includes(' ' + w) || (w.length > 2 && f._s.includes(w)));
   };
 
@@ -195,8 +198,8 @@
     const original = f.original_title && f.original_title !== f.title ? `<p class="original">${esc(f.original_title)}</p>` : '';
     detail.innerHTML = `
       <h2>${esc(f.title)}</h2>${original}
-      <p class="meta">${esc(meta)}</p>
-      <div class="ratings">${ratings.join('')}</div>
+      <p class="meta">${esc(meta)}</p>${credits(f.directors, f.cast, 'Regie')}
+      <div class="ratings">${ratings.join('')}</div>${ytTrailer(f.trailer, f.backdrop)}
       <div class="offers">${offers}</div>${plexRow(f)}
       ${f.overview ? `<p class="overview">${esc(f.overview)}</p>` : ''}`;
     backdrop.style.backgroundImage = f.backdrop ? `url(${IMG}w780${f.backdrop})` : '';
@@ -205,6 +208,41 @@
       ? `<img src="${IMG}w342${esc(f.poster)}" alt="Filmplakat ${esc(f.title)}">`
       : `<div class="cover-fallback">${esc(f.title)}</div>`;
   }
+
+  // Trailer von YouTube erst nach Klick laden (Zwei-Klick-Lösung): vorher geht keine Anfrage an
+  // YouTube raus, das Vorschaubild ist das TMDB-Szenenbild. Danach youtube-nocookie.com.
+  // Regie + wichtigste Darsteller (TMDB); Klick sucht nach dem Namen
+  function credits(dirs, cast, label) {
+    const link = (n) => `<button type="button" class="link-btn credit" data-q="${esc(n)}" title="Nach ${esc(n)} suchen">${esc(n)}</button>`;
+    const parts = [];
+    if (dirs && dirs.length) parts.push(`${label}: ${dirs.map(link).join(', ')}`);
+    if (cast && cast.length) parts.push(`Mit ${cast.map(link).join(', ')}`);
+    return parts.length ? `<p class="credits">${parts.join(' · ')}</p>` : '';
+  }
+  const LANGS = { en: 'englisch', fr: 'französisch', it: 'italienisch', es: 'spanisch', da: 'dänisch', sv: 'schwedisch', no: 'norwegisch', nl: 'niederländisch', ja: 'japanisch', ko: 'koreanisch' };
+  function ytTrailer(t, bg) {
+    if (!t || !t.yt) return '';
+    return `<button type="button" class="yt-trailer" data-yt="${esc(t.yt)}" data-title="${esc(t.name)}"${bg ? ` style="background-image:url(${IMG}w780${esc(bg)})"` : ''}>
+      <span class="yt-play">▶ Trailer abspielen${t.lang && t.lang !== 'de' ? ` <small>(${esc(LANGS[t.lang] || t.lang)})</small>` : ''}</span>
+      <small>Lädt das Video von YouTube · <a href="impressum.html#datenschutz">Datenschutz</a></small></button>`;
+  }
+  detail.addEventListener('click', (e) => {
+    const c = e.target.closest('.credit');
+    if (c) {
+      search.value = c.dataset.q;
+      search.dispatchEvent(new Event('input'));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.body.classList.remove('panel-open');
+      return;
+    }
+    const b = e.target.closest('.yt-trailer');
+    if (!b || e.target.closest('a')) return;
+    const f = document.createElement('div');
+    f.className = 'yt-frame';
+    f.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.yt)}?autoplay=1&rel=0" title="${b.dataset.title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    b.replaceWith(f);
+    window._paq?.push(['trackEvent', 'Trailer', 'abspielen', b.dataset.title]);
+  });
 
   function plexRow(f) {
     if (!plex.lib) return '';

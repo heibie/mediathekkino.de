@@ -64,6 +64,10 @@ Der Verarbeitung kann jederzeit widersprochen werden:
 
 Filmplakate und Szenenbilder werden direkt von den Servern von The Movie Database ([TMDB](https://www.themoviedb.org), TiVo / Xperi, USA) geladen. Dabei wird Ihre IP-Adresse an TMDB übermittelt, damit die Bilder ausgeliefert werden können. Rechtsgrundlage ist unser berechtigtes Interesse an einer ansprechenden Darstellung (Art. 6 Abs. 1 lit. f DSGVO). Details: [Datenschutzerklärung von TMDB](https://www.themoviedb.org/privacy-policy).
 
+## Trailer von YouTube
+
+Zu vielen Filmen und Serien gibt es einen Trailer, der bei YouTube liegt (Google Ireland Limited). Er wird **erst geladen, wenn Sie auf „Trailer abspielen“ klicken**; vorher werden keine Daten an YouTube übertragen. Nach dem Klick wird das Video über youtube-nocookie.com eingebunden, dabei werden Ihre IP-Adresse und technische Daten an YouTube/Google übermittelt, auch in die USA. Rechtsgrundlage ist Ihre Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO). Details: [Datenschutzerklärung von Google](https://policies.google.com/privacy). Trailer, die direkt aus einer Mediathek stammen, werden vom jeweiligen Sender geladen.
+
 ## Externe Links
 
 Erst wenn Sie einen Link zu einer Mediathek, zu IMDb, TMDB, Rotten Tomatoes, Metacritic oder filmdienst anklicken, verlassen Sie diese Website; dort gelten die Datenschutzbestimmungen des jeweiligen Anbieters.

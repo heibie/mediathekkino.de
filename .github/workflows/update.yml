@@ -1,4 +1,4 @@
-name: Filmdaten aktualisieren
+name: Film- und Seriendaten aktualisieren
 
 on:
   schedule:
@@ -19,7 +19,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       # Push mit dem Default-GITHUB_TOKEN löst keine Folge-Workflows aus –
       # deshalb PAT, sonst springt deploy.yml nach dem Daten-Commit nicht an
@@ -55,6 +55,17 @@ jobs:
       - name: RSS-Feed bauen
         run: python3 scripts/feed.py
 
+      # Serien: eigener Schritt, ein Fehler hier darf den Filmlauf nicht verhindern
+      # (dann bleibt die bisherige series.json stehen)
+      - name: Seriendaten bauen
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          TMDB_KEY: ${{ secrets.TMDB_KEY }}
+          CHECK_PROXY: https://mediathekkino.de/proxy/check.php
+          CHECK_TOKEN: ${{ secrets.CHECK_TOKEN }}
+        run: python3 scripts/build_series.py
+
       # Cache auch nach einem Abbruch (Plausibilitätsprüfung) sichern,
       # sonst finge jeder Lauf wieder bei null an
       - name: Cache sichern
@@ -68,7 +79,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/films.json data/feed.xml
+          git add data/films.json data/feed.xml data/series.json
           if git diff --staged --quiet; then
             echo "Keine Änderungen."
           else
