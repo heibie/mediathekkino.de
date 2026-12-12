@@ -18,7 +18,7 @@
   const list = $('.film-list');
   const backdrop = $('.backdrop-img');
 
-  const state = { all: [], items: [], current: 0, min: 0, sort: 'rating', channels: new Set(), genres: new Set(), countries: new Set(), q: '' };
+  const state = { all: [], items: [], current: 0, min: 0, sort: 'rating', channels: new Set(), genres: new Set(), countries: new Set(), q: '', ivo: false };
   const score = (s) => s.imdb_rating ?? (s.tmdb_rating - 0.3);
 
   // Folgen bei den gewählten Sendern
@@ -30,6 +30,8 @@
   // „neu“: jüngste Folge, die schon in der Mediathek steht (künftige TV-Termine zählen nicht)
   const latest = (s) => Math.max(0, ...s.episodes.flatMap((e) => e.offers.map((o) => (o.since && o.since <= NOW ? o.since : 0))));
   const years = (s) => s.year ? (s.year_end && s.year_end !== s.year ? `${s.year}–${s.year_end}` : s.year_end ? String(s.year) : `seit ${s.year}`) : '';
+  // Spezialfilter „Nix Deutsches (für Ivo)“: ohne deutschsprachige Produktionen (auch Koproduktionen)
+  const DACH = new Set(['DE', 'AT', 'CH']);
   // Produktionsland: ISO-Code → deutscher Name
   const LAND = (() => { try { return new Intl.DisplayNames(['de'], { type: 'region' }); } catch { return null; } })();
   const landName = (c) => { try { return LAND?.of(c) || c; } catch { return c; } };
@@ -52,12 +54,13 @@
   };
 
   function applyFilters(keepId) {
-    const n = state.channels.size + state.genres.size + state.countries.size;
+    const n = state.channels.size + state.genres.size + state.countries.size + (state.ivo ? 1 : 0);
     $('.more-count').textContent = n ? `${n} aktiv` : '';
     const ws = words();
     const items = state.all.filter((s) => (ws.length ? hit(s, ws) : score(s) >= state.min) &&
       (!state.genres.size || (s.genres || []).some((g) => state.genres.has(g))) &&
       (!state.countries.size || (s.countries || []).some((c) => state.countries.has(c))) &&
+      (!state.ivo || !(s.countries || []).some((c) => DACH.has(c))) &&
       visibleEps(s).length);
     if (state.sort === 'expiring') items.sort((a, b) => nextExpiry(visibleEps(a)) - nextExpiry(visibleEps(b)));
     else if (state.sort === 'new') items.sort((a, b) => latest(b) - latest(a));
@@ -241,6 +244,19 @@
     }
   });
   const search = $('.search input');
+  // Ivo-Filter: als ?ivo=1 in der Adresse, damit sich der Link verschicken lässt
+  const ivoBtn = $('[data-ivo]');
+  const setIvo = (on) => {
+    state.ivo = on;
+    ivoBtn.classList.toggle('is-active', on);
+    ivoBtn.setAttribute('aria-pressed', on);
+    const u = new URL(location.href);
+    on ? u.searchParams.set('ivo', '1') : u.searchParams.delete('ivo');
+    if (u.href !== location.href) history.replaceState(null, '', u);
+  };
+  setIvo(new URLSearchParams(location.search).get('ivo') === '1');
+  if (state.ivo) $('.more-filters').open = true;   // per Link aktiv → Filter sichtbar machen
+  ivoBtn.addEventListener('click', () => { setIvo(!state.ivo); applyFilters(currentId()); });
   search.addEventListener('input', () => { state.q = search.value; applyFilters(currentId()); });
   document.querySelectorAll('[data-min]').forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll('[data-min]').forEach((x) => x.classList.toggle('is-active', x === b));
