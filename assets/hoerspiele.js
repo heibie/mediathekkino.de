@@ -159,7 +159,7 @@
       const links = [e.page && `<a href="${esc(e.page)}" target="_blank" rel="noopener">▶ ARD Sounds</a>`,
         e.mp3 && `<a class="ep-file" href="${esc(e.mp3)}" download title="MP3-Datei">⬇ MP3</a>`].filter(Boolean);
       return `
-      <li><span class="hs-ep-title">${e.since && e.since <= NOW && NOW - e.since < FRESH ? '<span class="ep-badge ep-new-ep">Neue Folge</span>' : ''}${esc(e.title)}</span>
+      <li${e.image ? ' class="has-img"' : ''}>${e.image ? `<img class="hs-ep-img" src="${esc(e.image)}" alt="" loading="lazy">` : ''}<span class="hs-ep-title">${e.since && e.since <= NOW && NOW - e.since < FRESH ? '<span class="ep-badge ep-new-ep">Neue Folge</span>' : ''}${esc(e.title)}</span>
         <span class="hs-ep-meta">${[...info, ...links].join('<span class="dot">·</span>')}</span></li>`;
     }).join('');
     // Suchtreffer in den Folgen oben zeigen

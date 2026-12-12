@@ -43,6 +43,7 @@ API = "https://api.ardaudiothek.de/graphql"
 CATEGORY = "42914712"            # „Hörspiel“
 PAGE = 50
 IMG_WIDTH = 400
+EP_IMG_WIDTH = 160      # Folgenbild klein (Anzeige ~56 px, 2×/3× scharf)
 
 # Reihen ohne Hörspiele (Podcasts über Hörspiel/TV, Kunst)
 NON_FICTION = {"Tatort. Der Podcast", "Neues aus Büttenwarder – der Podcast", "artmix.galerie"}
@@ -306,6 +307,7 @@ def build_reihe(s, its):
             "since": ts(i.get("publishDate")),
             "until": ts(i.get("endDate")),
             "first_aired": ts(i.get("firstPublishDate")),
+            "image": ((i.get("image") or {}).get("url1X1") or "").replace("{width}", str(EP_IMG_WIDTH)) or None,
             "_desc": i.get("description"),
         })
     if not eps:
@@ -315,9 +317,13 @@ def build_reihe(s, its):
     else:
         eps.sort(key=lambda e: -(e["since"] or 0))
     cr, year, dra = credits(eps[0]["_desc"] if any(e["season"] for e in eps) else eps[-1]["_desc"])
+    img = ((s.get("image") or {}).get("url1X1") or "").replace("{width}", str(IMG_WIDTH)) or None
+    set_img = ((s.get("image") or {}).get("url1X1") or "").split("?")[0]
     for e in eps:
         e.pop("_desc")
-    img = ((s.get("image") or {}).get("url1X1") or "").replace("{width}", str(IMG_WIDTH)) or None
+        # eigenes Folgenbild nur speichern, wenn es nicht das Reihenbild ist
+        if e["image"] and e["image"].split("?")[0] == set_img:
+            e["image"] = None
     return [{
         "id": "r" + s["id"],
         "type": "reihe",
