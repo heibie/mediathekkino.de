@@ -27,6 +27,7 @@ Die Liste der Filme wird vollautomatisch zusammengestellt: Programmdaten der öf
 | Mediatheken von ARD, ZDF, ARTE, 3sat, ORF u. a. | „Verfügbar bis“-Datum, Geosperre, Prüfung, ob ein Film noch online ist | Öffentlich abrufbare Angaben der jeweiligen Mediathek-Seite bzw. ARTE-Player-API |
 | [TMDB](https://www.themoviedb.org) | Filmzuordnung, Originaltitel, Jahr, Laufzeit, Genres, Inhaltsangabe, Plakate, TMDB-Wertung, FSK-Freigabe | [TMDB API Terms](https://www.themoviedb.org/api-terms-of-use). Dieses Projekt nutzt die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert. |
 | [IMDb](https://www.imdb.com) | IMDb-Wertung und Anzahl der Stimmen | [IMDb Non-Commercial Datasets](https://developer.imdb.com/non-commercial-datasets/). Information courtesy of IMDb (https://www.imdb.com). Used with permission. |
+| [ARD Sounds](https://www.ardsounds.de) | Hörspiele, Hörbücher und Kinderreihen: Reihen, Folgen, Beschreibungen, Bilder, Verfügbarkeit, Links zu den MP3-Dateien | Öffentlich abrufbare Programmdaten der ARD-Audioplattform (inoffizielle Schnittstelle); Inhalte von ARD und Deutschlandradio |
 | [Wikidata](https://www.wikidata.org) | Rotten Tomatoes (Tomatometer), Metascore, Lexikon des internationalen Films (filmdienst) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.de); Werte geben den Stand bei Wikidata wieder und sind nicht immer tagesaktuell |
 
 ## Häufige Fragen
@@ -68,9 +69,15 @@ Ja, per RSS-Feed: [mediathekkino.de/feed.xml](feed.xml). Die Adresse in einen Fe
 
 Für Serien gibt es einen eigenen Feed: [mediathekkino.de/feed-serien.xml](feed-serien.xml). Jeder Eintrag steht für einen Schub neuer Folgen einer Serie (Folgen, die innerhalb weniger Tage online gegangen sind), mit Links zu den einzelnen Folgen und zur Serienübersicht der Mediathek. Kommen später weitere Folgen dazu, gibt es einen neuen Eintrag. Wiederholungen älterer Staffeln sind als „wieder online“ gekennzeichnet.
 
+### Was steht im Bereich „Hörspiele“?
+
+Hörspiel-, Hörbuch- und Kinderreihen, die gerade bei [ARD Sounds](https://www.ardsounds.de) (früher ARD Audiothek) kostenlos stehen – ein Eintrag pro Reihe, so wie ARD Sounds selbst gruppiert, also auch Sammelreihen wie der „ARD Hörspiel-Speicher“ oder der „ARD Radio Tatort“. Die Suche durchsucht auch alle Folgentitel; ein einzelnes Hörspiel findet man so in seiner Reihe, die Treffer stehen dann oben in der Folgenliste. Wertungen gibt es hier keine.
+
+Aufgenommen werden die Reihen der ARD-Sounds-Rubriken „Hörspiel“, „Hörbuch“ und „Für Kinder“ (dort nur erzählende Reihen, keine Quiz- oder Wissenspodcasts) sowie Reihen ohne Rubrik, die sich selbst „Hörspiel“ nennen. Neue Reihen ohne Rubrik erkennt der Datenlauf an den Schlagwörtern ihrer Folgen. „Neue Reihe“ heißt: in den letzten 14 Tagen erstmals aufgetaucht; „Neue Folge“: in den letzten 14 Tagen veröffentlicht. Neue Reihen und Folgen gibt es auch als Feed: [mediathekkino.de/feed-hoerspiele.xml](feed-hoerspiele.xml).
+
 ### Gibt es die Daten zu einem Film oder einer Serie maschinenlesbar?
 
-Ja. Unter jedem Eintrag führt „{ } Daten als JSON“ zu einer Datei mit allen Angaben: Titel, IDs (TMDB, IMDb), Wertungen, Genres, Produktionsländer, Besetzung, Beschreibung, Plakat, Trailer und alle Angebote der Sender mit Verfügbarkeit, Link zur Mediathek-Seite und direkten Links zu den Videodateien. Bei Serien sind die Folgen nach Staffeln gegliedert, mit dem Vermerk, ob eine Staffel komplett in der Mediathek steht. Die Adressen sind fest: `mediathekkino.de/data/film/<TMDB-ID>.json` und `mediathekkino.de/data/serie/<TMDB-ID>.json`, aktualisiert mit jedem Datenlauf. Die Gesamtdaten liegen in [data/films.json](data/films.json) und [data/series.json](data/series.json).
+Ja. Unter jedem Eintrag führt „{ } Daten als JSON“ zu einer Datei mit allen Angaben: Titel, IDs (TMDB, IMDb), Wertungen, Genres, Produktionsländer, Besetzung, Beschreibung, Plakat, Trailer und alle Angebote der Sender mit Verfügbarkeit, Link zur Mediathek-Seite und direkten Links zu den Videodateien. Bei Serien sind die Folgen nach Staffeln gegliedert, mit dem Vermerk, ob eine Staffel komplett in der Mediathek steht. Die Adressen sind fest: `mediathekkino.de/data/film/<TMDB-ID>.json` und `mediathekkino.de/data/serie/<TMDB-ID>.json`, aktualisiert mit jedem Datenlauf. Die Gesamtdaten liegen in [data/films.json](data/films.json) und [data/series.json](data/series.json). Für Hörspielreihen: `mediathekkino.de/data/hoerspiel/r<ARD-Sounds-ID>.json` mit allen Folgen, Links zu ARD Sounds und den MP3-Dateien; die Übersicht steht in [data/hoerspiele.json](data/hoerspiele.json).
 
 ### Was zeigt der Filter „🌐 OV“?
 

@@ -1,4 +1,4 @@
-name: Film- und Seriendaten aktualisieren
+name: Film-, Serien- und Hörspieldaten aktualisieren
 
 on:
   schedule:
@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  issues: write      # Grenzfälle der Hörspiel-Erkennung als Issue (vom Bot → Benachrichtigung)
 
 concurrency:
   group: update
@@ -70,6 +71,56 @@ jobs:
         continue-on-error: true
         run: python3 scripts/feed_series.py
 
+      # Hörspiele (ARD Sounds): eigener Schritt, ein Fehler hier lässt Filme/Serien unberührt
+      - name: Hörspieldaten bauen
+        id: hoerspiele
+        continue-on-error: true
+        timeout-minutes: 20
+        run: python3 scripts/build_hoerspiele.py
+
+      - name: Hörspiel-Feed bauen
+        if: steps.hoerspiele.outcome == 'success'
+        continue-on-error: true
+        run: python3 scripts/feed_hoerspiele.py
+
+      # Details pro Reihe (data/hoerspiel/, ~18 MB) sind nicht im Git → direkt auf den Server;
+      # die Übersicht data/hoerspiele.json kommt mit dem Commit über deploy.yml nach
+      - name: Hörspiel-Details hochladen
+        if: steps.hoerspiele.outcome == 'success'
+        continue-on-error: true
+        env:
+          SSH_KEY:     ${{ secrets.SSH_PRIVATE_KEY }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -H -p 22 "$DEPLOY_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          rsync -az --delete -e "ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=yes" \
+            data/hoerspiel/ "$DEPLOY_USER@$DEPLOY_HOST:${DEPLOY_PATH%/}/data/hoerspiel/"
+
+      # Grenzfälle der Schlagwort-Erkennung (mögliche neue Hörspielreihen) → Issue zum Prüfen
+      - name: Hörspiel-Kandidaten melden
+        if: steps.hoerspiele.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY' > /tmp/kandidaten.md || exit 0
+          import json, sys
+          c = json.load(open("data/hoerspiele-kandidaten.json"))
+          if not c: sys.exit(1)
+          print("Die Schlagwort-Erkennung hat Reihen gefunden, die vielleicht Hörspiele sind, aber nicht automatisch aufgenommen wurden.\n")
+          print("Aufnehmen: ID in `EXTRA_SETS`, ablehnen: in `BLOCK_SETS` (scripts/build_hoerspiele.py). Jede Reihe wird nur einmal gemeldet.\n")
+          for x in c:
+              print(f"- [{x['title']}]({x['url']}) – ID `{x['id']}`, {x['tagged']}/{x['items']} Folgen als Hörspiel verschlagwortet, z. B. „{x['example']}“")
+          PY
+          if [ -s /tmp/kandidaten.md ]; then
+            gh issue create --title "Hörspiele: mögliche neue Reihen ($(date -u +'%Y-%m-%d'))" --body-file /tmp/kandidaten.md
+          fi
+
       # Cache auch nach einem Abbruch (Plausibilitätsprüfung) sichern,
       # sonst finge jeder Lauf wieder bei null an
       - name: Cache sichern
@@ -83,7 +134,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/films.json data/feed.xml data/series.json data/feed-serien.xml data/series-videos.json
+          git add data/films.json data/feed.xml data/series.json data/feed-serien.xml data/series-videos.json \
+            data/hoerspiele.json data/feed-hoerspiele.xml data/hoerspiele-state.json
           if git diff --staged --quiet; then
             echo "Keine Änderungen."
           else

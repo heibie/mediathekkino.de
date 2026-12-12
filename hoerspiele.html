@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hörspiele – Mediathek-Kino 🍿</title>
+<meta name="description" content="Gut bewertete Spielfilme, die gerade in den Mediatheken von ARD, ZDF, ARTE, 3sat & Co. laufen – automatisch aktualisiert, mit IMDb- und TMDB-Wertungen.">
+<meta name="theme-color" content="#0d0d12">
+<link rel="canonical" href="https://mediathekkino.de/hoerspiele.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mediathek-Kino">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Mediathek-Kino 🍿 Sehenswerte Filme aus ARD, ZDF, ARTE &amp; Co.">
+<meta property="og:description" content="Gut bewertete Spielfilme, die gerade in den Mediatheken von ARD, ZDF, ARTE, 3sat &amp; Co. laufen – automatisch aktualisiert, mit IMDb- und TMDB-Wertungen.">
+<meta property="og:url" content="https://mediathekkino.de/">
+<meta property="og:image" content="https://mediathekkino.de/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mediathek-Kino – sehenswerte Spielfilme aus den öffentlich-rechtlichen Mediatheken">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mediathek-Kino 🍿 Sehenswerte Filme aus ARD, ZDF, ARTE &amp; Co.">
+<meta name="twitter:description" content="Gut bewertete Spielfilme, die gerade in den Mediatheken von ARD, ZDF, ARTE, 3sat &amp; Co. laufen – automatisch aktualisiert, mit IMDb- und TMDB-Wertungen.">
+<meta name="twitter:image" content="https://mediathekkino.de/assets/og-image.jpg">
+<link rel="alternate" type="application/rss+xml" title="Mediathek-Kino: neue Hörspiele" href="https://mediathekkino.de/feed-hoerspiele.xml">
+<link rel="alternate" type="application/rss+xml" title="Mediathek-Kino: neue Serienfolgen" href="https://mediathekkino.de/feed-serien.xml">
+<link rel="alternate" type="application/rss+xml" title="Mediathek-Kino: neue Filme" href="https://mediathekkino.de/feed.xml">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<!-- Matomo -->
+<script>
+  var _paq = window._paq = window._paq || [];
+  _paq.push(['disableCookies']);
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u="https://piwik.bielinski.de/";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', '16']);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+<!-- End Matomo Code -->
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"><div class="backdrop-img"></div></div>
+
+<header class="site-header">
+  <a class="home-link" href="./"><h1 class="logo"><span class="logo-mark" aria-hidden="true">🍿</span><span class="logo-text">Mediathek-<em>Kino</em></span></h1></a>
+  <p class="lede">Hörspiele und Hörbücher, die gerade kostenlos bei ARD Sounds stehen – zum Anhören direkt hier oder als MP3.</p>
+  <nav class="tabs" aria-label="Bereiche"><a href="./">Filme</a><a href="serien.html">Serien</a><a href="hoerspiele.html" aria-current="page">Hörspiele <small>neu</small></a></nav>
+</header>
+
+<section class="filters" aria-label="Filter">
+  <div class="search">
+    <input type="search" name="suche" placeholder="Reihe oder Folge suchen …" aria-label="Hörspiele durchsuchen" autocomplete="off" spellcheck="false">
+  </div>
+  <div class="filter-group" role="group" aria-label="Art">
+    <span class="filter-label">Art</span>
+    <button type="button" data-kind="hoerspiel" class="is-active">Hörspiele</button>
+    <button type="button" data-kind="hoerbuch">Hörbücher &amp; Lesungen</button>
+    <button type="button" data-kind="kinder">Für Kinder</button>
+    <button type="button" data-kind="">alle</button>
+  </div>
+  <div class="filter-group" role="group" aria-label="Sortierung">
+    <span class="filter-label">Sortierung</span>
+    <button type="button" data-sort="new" class="is-active">neu online</button>
+    <button type="button" data-sort="expiring">läuft bald ab</button>
+    <button type="button" data-sort="episodes">meiste Folgen</button>
+    <button type="button" data-sort="az">A–Z</button>
+  </div>
+  <details class="more-filters">
+    <summary>Weitere Filter <span class="more-count"></span></summary>
+    <div class="filter-group filter-genres" role="group" aria-label="Genre"></div>
+    <div class="filter-group filter-channels" role="group" aria-label="Sender"></div>
+  </details>
+</section>
+
+<main class="layout">
+  <section class="list-section" aria-label="Hörspielliste">
+    <p class="list-count"></p>
+    <ol class="film-list"></ol>
+  </section>
+
+  <aside class="panel" aria-label="Hörspieldetails">
+    <button type="button" class="panel-close" aria-label="Details schließen">×</button>
+    <div class="cover"></div>
+    <article class="detail" aria-live="polite"></article>
+  </aside>
+</main>
+
+<footer class="site-footer">
+  <nav class="footer-nav" aria-label="Seiten">
+    <a href="./">Filme</a>
+    <a href="serien.html">Serien</a>
+    <a href="hoerspiele.html" aria-current="page">Hörspiele</a>
+    <a href="daten.html">Daten &amp; FAQ</a>
+    <a href="impressum.html">Impressum</a>
+    <a href="impressum.html#datenschutz">Datenschutz</a>
+    <a href="feed.xml" title="Neue Filme per RSS abonnieren">RSS Filme</a>
+    <a href="feed-serien.xml" title="Neue Serienfolgen per RSS abonnieren">RSS Serien</a>
+    <a href="feed-hoerspiele.xml" title="Neue Hörspiele per RSS abonnieren">RSS Hörspiele</a>
+  </nav>
+  <p class="stand"></p>
+  <p>Hörspiele, Texte, Bilder und Audiodateien: <a href="https://www.ardsounds.de">ARD Sounds</a> (ARD und Deutschlandradio). Weitere Angaben zu vielen Hörspielen: <a href="https://hoerspiele.dra.de">ARD Hörspieldatenbank</a>.</p>
+  <p>Zuordnung automatisch, Irrtümer möglich. Ob ein Hörspiel noch verfügbar ist, entscheidet ARD Sounds.</p>
+</footer>
+
+<script src="assets/hoerspiele.js" defer></script>
+</body>
+</html>

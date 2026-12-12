@@ -7,3 +7,5 @@ cron/_cfg.php
 # JSON-Export je Eintrag, baut deploy.yml (scripts/export_entries.py)
 data/film/
 data/serie/
+data/hoerspiel/
+data/hoerspiele-kandidaten.json

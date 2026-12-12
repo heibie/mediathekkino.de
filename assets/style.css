@@ -463,3 +463,29 @@ a { color: var(--accent-2); }
 /* maschinenlesbare Daten zum Eintrag */
 .json-link { font-size: 0.8rem; margin-top: 1rem; }
 .json-link a { color: var(--muted); font-family: ui-monospace, monospace; }
+
+/* Hörspiele */
+.cover.square img, .cover.square .cover-fallback { aspect-ratio: 1; width: 220px; }
+.film-list img.square { aspect-ratio: 1; object-fit: cover; height: auto; }
+.hs-credits { display: flex; flex-direction: column; gap: 0.15rem; }
+.hs-credits b { color: var(--muted); font-weight: 400; margin-right: 0.25rem; }
+.hs-text { white-space: pre-line; }
+.film-list li.no-rating { grid-template-columns: 2.5rem minmax(0, 1fr) auto; }
+@media (max-width: 900px) { .film-list li.no-rating { grid-template-columns: 2.2rem minmax(0, 1fr); } }
+.offers .files { padding-bottom: 0.15rem; }
+.hs-eps { max-height: 26rem; }
+.hs-eps .ep-file { color: var(--muted); font-size: 0.78rem; }
+.offers + .seasons { margin-top: 0.8rem; }
+/* Hörspiele: Badge in der Liste nicht als Block; Folgen zweizeilig (Titel voll lesbar) */
+.l-title span.ep-badge { display: inline-block; color: var(--bg); font-size: 0.65rem; }
+.hs-eps li { display: block; padding: 0.45rem 0; }
+.hs-ep-title { display: block; line-height: 1.35; }
+.hs-ep-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.4rem; margin-top: 0.15rem; font-size: 0.78rem; color: var(--muted); }
+.hs-ep-meta a { color: var(--accent-2); text-decoration: none; white-space: nowrap; }
+.hs-ep-meta a:hover { text-decoration: underline; }
+.hs-ep-meta .ep-file { color: var(--muted); }
+.hs-ep-meta .soon { color: #f87171; font-weight: 600; }
+.hs-ep-meta .dot { opacity: 0.5; }
+.ep-badge.ep-new-ep { background: rgba(74, 222, 128, 0.18); color: #4ade80; text-transform: uppercase; letter-spacing: 0.04em; }
+.l-title span.ep-badge.ep-new-ep { color: #4ade80; }
+.hs-badges { margin: 0.1rem 0 0.4rem; }

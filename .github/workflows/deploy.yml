@@ -34,12 +34,15 @@ jobs:
           python3 scripts/export_entries.py
 
           # Cache-Buster: CSS/JS mit Commit-Hash versionieren
-          sed -i "s#assets/style.css#assets/style.css?v=${GITHUB_SHA::8}#; s#assets/app.js#assets/app.js?v=${GITHUB_SHA::8}#; s#assets/serien.js#assets/serien.js?v=${GITHUB_SHA::8}#" index.html serien.html page.php
+          sed -i "s#assets/style.css#assets/style.css?v=${GITHUB_SHA::8}#; s#assets/app.js#assets/app.js?v=${GITHUB_SHA::8}#; s#assets/serien.js#assets/serien.js?v=${GITHUB_SHA::8}#; s#assets/hoerspiele.js#assets/hoerspiele.js?v=${GITHUB_SHA::8}#" index.html serien.html hoerspiele.html page.php
 
           # nur die statische Seite ausliefern
+          # (data/hoerspiel/ – Details pro Hörspielreihe – lädt update.yml direkt hoch; als nicht
+          #  eingeschlossener Pfad bleibt er hier trotz --delete unangetastet)
           rsync -az --delete -e "ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=yes" \
             --include='index.html' \
             --include='serien.html' \
+            --include='hoerspiele.html' \
             --include='.htaccess' \
             --include='page.php' \
             --include='content/***' \
@@ -54,6 +57,8 @@ jobs:
             --include='data/feed.xml' \
             --include='data/series.json' \
             --include='data/feed-serien.xml' \
+            --include='data/hoerspiele.json' \
+            --include='data/feed-hoerspiele.xml' \
             --include='data/film/***' \
             --include='data/serie/***' \
             --exclude='*' \
