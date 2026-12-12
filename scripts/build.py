@@ -633,6 +633,9 @@ def page_get(url):
     return _Resp(res["status"], res.get("body") or "")
 
 
+ARTE_FIX = 1797078000   # 2026-12-12: ARTE-Geosperre/Jugendschutz galt vorher fälschlich als „weg“
+
+
 def fetch_availability(url):
     """→ {"until": ts|None, "geo": "AT"|None, "gone": bool}
     „gone“: Seite gibt es nicht mehr (404/410) – MVW führt abgelaufene Filme
@@ -646,10 +649,16 @@ def fetch_availability(url):
             return out
         j = r.json()
         attrs = (j.get("data") or {}).get("attributes") or {}
-        if not attrs.get("streams"):          # Rechte abgelaufen: API antwortet, aber ohne Streams
-            out["gone"] = True
-            return out
         end = (attrs.get("rights") or {}).get("end")
+        if not attrs.get("streams"):
+            # ohne Streams heißt nicht immer „weg“: außerhalb DE/FR (GitHub-Runner in den USA) sperrt
+            # die Geosperre, bei Jugendschutz (timeSlot, z. B. 22–6 Uhr) fehlen die Streams tagsüber.
+            # Dann zählt das Rechte-Ende; sonst sind die Rechte abgelaufen.
+            restr = attrs.get("restriction") or {}
+            blocked = (restr.get("geoblocking") or {}).get("restrictedArea") or restr.get("timeSlot")
+            if not (blocked and end and _iso(end) > time.time()):
+                out["gone"] = True
+                return out
         out["until"] = _iso(end) if end else None
         return out
     r = page_get(url)
@@ -701,7 +710,8 @@ def availability(urls):
     # Seiten mit Ablaufdatum 3 Tage cachen, tote Seiten 2 Tage; ohne Datum bei jedem Lauf neu prüfen
     todo = [u for u in urls if u not in exp_cache
             or now - exp_cache[u]["t"] > (3 * 86400 if exp_cache[u].get("until")
-                                          else 2 * 86400 if exp_cache[u].get("gone") else 0)]
+                                          else 2 * 86400 if exp_cache[u].get("gone") else 0)
+            or ("arte.tv" in u and exp_cache[u].get("gone") and exp_cache[u]["t"] < ARTE_FIX)]
 
     def one(u):
         try:
