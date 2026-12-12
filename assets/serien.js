@@ -214,11 +214,11 @@
     detail.innerHTML = `
       <h2>${esc(s.title)}</h2>${original}
       <p class="meta">${esc(meta)}</p>${credits(s.directors, s.cast, 'Idee')}
-      <div class="ratings">${ratings.join('')}</div>${trailer || ytTrailer(s.yt_trailer, s.backdrop)}
+      <div class="ratings">${ratings.join('')}</div>
+      ${s.overview ? `<p class="overview">${esc(s.overview)}</p>` : ''}${trailer || ytTrailer(s.yt_trailer, s.backdrop)}
       ${pages ? `<div class="offers series-pages">${pages}</div>` : ''}
       <p class="ep-count">${eps.length} Folge${eps.length === 1 ? '' : 'n'}${total} in der Mediathek</p>
       <div class="seasons">${seasonsHtml}</div>
-      ${s.overview ? `<p class="overview">${esc(s.overview)}</p>` : ''}
       <p class="json-link"><a href="data/serie/${s.tmdb_id}.json" target="_blank" rel="noopener" title="Alle Angaben zu dieser Serie maschinenlesbar, inkl. Folgen und Links zu den Videodateien">{ } Daten als JSON</a></p>`;
     backdrop.style.backgroundImage = s.backdrop ? `url(${IMG}w780${s.backdrop})` : '';
     cover.style.backgroundImage = s.backdrop ? `url(${IMG}w780${s.backdrop})` : '';

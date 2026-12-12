@@ -178,20 +178,20 @@ a { color: var(--accent-2); }
 .detail h2 { margin: 0; font-size: 1.45rem; line-height: 1.2; }
 .detail .original { color: var(--muted); font-style: italic; margin: 0.15rem 0 0; }
 .meta { color: var(--muted); font-size: 0.85rem; margin: 0.35rem 0 0; }
-.ratings { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.8rem 0; }
+.ratings { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.6rem 0 0.8rem; }
 .rating {
   display: inline-flex;
   align-items: baseline;
   gap: 0.3rem;
-  padding: 0.2rem 0.55rem;
+  padding: 0.12rem 0.45rem;
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.07);
   border: 1px solid var(--line);
   color: var(--text);
   text-decoration: none;
-  font-size: 0.85rem;
+  font-size: 0.75rem;
 }
-.rating b { font-size: 1.05rem; }
+.rating b { font-size: 0.9rem; }
 .rating small { color: var(--muted); }
 .rating.imdb b { color: var(--accent); }
 .offers { display: flex; flex-direction: column; gap: 0.45rem; }
@@ -211,7 +211,7 @@ a { color: var(--accent-2); }
 .offer small { font-weight: 400; font-size: 0.75rem; opacity: 0.75; text-align: right; }
 .offer small.soon { color: #b91c1c; opacity: 1; font-weight: 600; }
 .offer:hover { background: #fff; }
-.overview { color: #dcdad3; margin: 1rem 0 0; font-size: 0.95rem; }
+.overview { color: #dcdad3; margin: 0 0 1rem; font-size: 0.95rem; }
 .empty { color: var(--muted); padding: 2rem 1.25rem; }
 
 .site-footer {

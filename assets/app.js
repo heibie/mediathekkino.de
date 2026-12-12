@@ -211,9 +211,9 @@
     detail.innerHTML = `
       <h2>${esc(f.title)}</h2>${original}
       <p class="meta">${esc(meta)}</p>${credits(f.directors, f.cast, 'Regie')}
-      <div class="ratings">${ratings.join('')}</div>${ytTrailer(f.trailer, f.backdrop)}
+      <div class="ratings">${ratings.join('')}</div>
+      ${f.overview ? `<p class="overview">${esc(f.overview)}</p>` : ''}${ytTrailer(f.trailer, f.backdrop)}
       <div class="offers">${offers}</div>${plexRow(f)}
-      ${f.overview ? `<p class="overview">${esc(f.overview)}</p>` : ''}
       <p class="json-link"><a href="data/film/${f.tmdb_id}.json" target="_blank" rel="noopener" title="Alle Angaben zu diesem Film maschinenlesbar, inkl. Links zu den Videodateien">{ } Daten als JSON</a></p>`;
     backdrop.style.backgroundImage = f.backdrop ? `url(${IMG}w780${f.backdrop})` : '';
     cover.style.backgroundImage = f.backdrop ? `url(${IMG}w780${f.backdrop})` : '';
