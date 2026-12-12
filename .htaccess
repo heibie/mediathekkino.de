@@ -5,6 +5,7 @@
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
   # RSS-Feed unter kurzer Adresse
   RewriteRule ^feed\.xml$ data/feed.xml [L]
+  RewriteRule ^feed-serien\.xml$ data/feed-serien.xml [L]
   # redaktionelle Seiten aus Markdown (content/*.md → page.php)
   RewriteRule ^(daten|impressum)\.html$ page.php?p=$1 [L,QSA]
 </IfModule>
@@ -22,8 +23,8 @@
   ExpiresByType text/css "access plus 1 day"
   ExpiresByType application/javascript "access plus 1 day"
 </IfModule>
-<Files "feed.xml">
+<FilesMatch "^feed(-serien)?\.xml$">
   ForceType "application/rss+xml; charset=utf-8"
   Header set Cache-Control "no-cache"
-</Files>
+</FilesMatch>
 Options -Indexes

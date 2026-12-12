@@ -103,6 +103,7 @@ header('Content-Type: text/html; charset=utf-8');
 <meta name="twitter:description" content="<?= $e($meta['description']) ?>">
 <meta name="twitter:image" content="https://mediathekkino.de/assets/og-image.jpg">
 <link rel="alternate" type="application/rss+xml" title="Mediathek-Kino: neue Filme" href="https://mediathekkino.de/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Mediathek-Kino: neue Serienfolgen" href="https://mediathekkino.de/feed-serien.xml">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 <!-- Matomo -->
@@ -137,7 +138,8 @@ header('Content-Type: text/html; charset=utf-8');
 <footer class="site-footer">
   <nav class="footer-nav" aria-label="Seiten">
 <?= $nav('./', 'Filme', false) . $nav('daten.html', 'Daten &amp; FAQ', $slug === 'daten') . $nav('impressum.html', 'Impressum', $slug === 'impressum') . $nav('impressum.html#datenschutz', 'Datenschutz', false) ?>
-    <a href="feed.xml" title="Neue Filme per RSS abonnieren">RSS-Feed</a>
+    <a href="feed.xml" title="Neue Filme per RSS abonnieren">RSS Filme</a>
+    <a href="feed-serien.xml" title="Neue Serienfolgen per RSS abonnieren">RSS Serien</a>
   </nav>
 </footer>
 <script>

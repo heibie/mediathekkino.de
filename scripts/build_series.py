@@ -652,6 +652,9 @@ def main():
         min_imdb = MIN_IMDB_VOTES_NEW_DACH if dach_new else MIN_IMDB_VOTES
         if not (iv >= min_imdb or tv_votes >= MIN_TMDB_VOTES or g.get("curated")):
             continue
+        # Zweiteiler sind eher Filme als Serien (Aufschneider, Sturm kommt auf, The Miniaturist …)
+        if 0 < (d.get("number_of_episodes") or 0) <= 2:
+            continue
         for x in mvw_query([{"fields": ["topic", "title"], "query": g["name"]}], max_pages=5):
             if x["id"] in g["items"] or is_variant(x):
                 continue

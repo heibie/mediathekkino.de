@@ -66,6 +66,8 @@ Ja, alle Filter stehen in der Adresszeile und lassen sich als Lesezeichen speich
 
 Ja, per RSS-Feed: [mediathekkino.de/feed.xml](feed.xml). Die Adresse in einen Feedreader eintragen. Der Feed enthält die 50 neuesten Filme mit Wertungen, Kurzbeschreibung und Links zu den Sendern und wird mit jedem Datenlauf (einmal am Tag am Abend) aktualisiert. Hidden Gems, die nur noch als Datei abrufbar sind, stehen mit 💎 darin, samt Links zu den Dateien. Für Abgleiche mit der eigenen Filmsammlung (z. B. Plex oder Trakt) hat jeder Eintrag zusätzlich die TMDB- und IMDb-ID und, falls bekannt, die FSK-Freigabe als eigene Felder (`mk:tmdb`, `mk:imdb`, `mk:fsk`).
 
+Für Serien gibt es einen eigenen Feed: [mediathekkino.de/feed-serien.xml](feed-serien.xml). Jeder Eintrag steht für einen Schub neuer Folgen einer Serie (Folgen, die innerhalb weniger Tage online gegangen sind), mit Links zu den einzelnen Folgen und zur Serienübersicht der Mediathek. Kommen später weitere Folgen dazu, gibt es einen neuen Eintrag. Wiederholungen älterer Staffeln sind als „wieder online“ gekennzeichnet.
+
 ### Was zeigt der Filter „🌐 OV“?
 
 Nur Filme, die der Sender auch in der Originalfassung anbietet, mit oder ohne Untertitel. Erkannt wird das am Titel des Beitrags in MediathekViewWeb (z. B. „Originalversion mit Untertitel“, „OmU“, „Englisch“). Deutsche Filme in ihrer Originalsprache zählen nicht dazu. Unter „⬇ Datei“ stehen die einzelnen Sprachfassungen.

@@ -66,6 +66,10 @@ jobs:
           CHECK_TOKEN: ${{ secrets.CHECK_TOKEN }}
         run: python3 scripts/build_series.py
 
+      - name: Serien-Feed bauen
+        continue-on-error: true
+        run: python3 scripts/feed_series.py
+
       # Cache auch nach einem Abbruch (Plausibilitätsprüfung) sichern,
       # sonst finge jeder Lauf wieder bei null an
       - name: Cache sichern
@@ -79,7 +83,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/films.json data/feed.xml data/series.json
+          git add data/films.json data/feed.xml data/series.json data/feed-serien.xml
           if git diff --staged --quiet; then
             echo "Keine Änderungen."
           else
