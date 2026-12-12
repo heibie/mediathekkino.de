@@ -457,3 +457,9 @@ a { color: var(--accent-2); }
 .credits .credit { padding: 0; border: 0; background: none; color: #dcdad3; font: inherit; cursor: pointer; text-decoration: underline dotted rgba(255,255,255,0.3); text-underline-offset: 2px; }
 .credits .credit:hover { color: var(--accent-2); }
 .filters button.is-empty:not(.is-active) { opacity: 0.45; }
+/* Serien: Staffel komplett in der Mediathek (Seite ist immer dunkel) */
+.ep-badge.season-complete { background: #14532d; color: #bbf7d0; }
+.season-complete-hint { color: #4ade80; font-weight: 600; }
+/* maschinenlesbare Daten zum Eintrag */
+.json-link { font-size: 0.8rem; margin-top: 1rem; }
+.json-link a { color: var(--muted); font-family: ui-monospace, monospace; }

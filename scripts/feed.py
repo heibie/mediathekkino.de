@@ -3,7 +3,7 @@
 Mediathek-Kino: baut data/feed.xml (RSS 2.0) aus data/films.json.
 
 Enthält die neuesten Filme, die gerade in einer Mediathek stehen oder als Datei noch abrufbar
-sind (Hidden Gems, im Titel mit 💎), nichts Abgelaufenes, in derselben Reihenfolge wie die
+sind (Seite weg, Datei noch da: „nur als Datei“), nichts Abgelaufenes, in derselben Reihenfolge wie die
 Sortierung „neu“ auf der Seite.
 Öffentlich erreichbar als https://mediathekkino.de/feed.xml (Rewrite in .htaccess).
 """
@@ -56,14 +56,14 @@ def is_hls(url):
 
 def item(f, now):
     offers = [o for o in f["offers"] if live(o, now)]
-    # wie auf der Seite: gibt es ein Mediathek-Angebot, zählen nur die; sonst Hidden Gem (nur Datei)
+    # gibt es ein Mediathek-Angebot, zählen nur die; sonst nur als Datei abrufbar
     gem = all(o.get("page_gone") for o in offers)
     if not gem:
         offers = [o for o in offers if not o.get("page_gone")]
     channels = ", ".join(dict.fromkeys(ch_name(o["channel"]) for o in offers))
     rating = f.get("imdb_rating")
     head = f"{f['title']} ({f['year']})" if f.get("year") else f["title"]
-    title = ("💎 " if gem else "") + f"{head} – {channels}" + (f" · IMDb {num(rating)}" if rating else "")
+    title = f"{head} – {channels}" + (" (nur als Datei)" if gem else "") + (f" · IMDb {num(rating)}" if rating else "")
     link = f"{SITE}#film={f['tmdb_id']}"
 
     meta = [str(f["year"]) if f.get("year") else "", f"{f['runtime']} min" if f.get("runtime") else "",
@@ -91,13 +91,13 @@ def item(f, now):
         if not o.get("page_gone"):
             links.append(f'<a href="{escape(o["url"])}">▶ {escape(ch_name(o["channel"]))}</a>{escape(note)}')
             continue
-        # Hidden Gem: Seite weg, Datei noch da
+        # Seite weg, Datei noch da
         files = [f'<a href="{escape(v["url"])}">{escape(v["label"])}{" (Stream)" if is_hls(v["url"]) else ""}</a>'
                  for v in o.get("videos") or []]
         if any(is_hls(v["url"]) for v in o.get("videos") or []):
             q = quote(f"!{o['channel'].lower()} {f['title']}")
             files.append(f'<a href="https://mediathekviewweb.de/#query={q}">▶ MediathekViewWeb</a>')
-        links.append(f"💎 {escape(ch_name(o['channel']))}: nicht mehr in der Mediathek, Datei noch abrufbar{escape(note)}"
+        links.append(f"{escape(ch_name(o['channel']))}: nicht mehr in der Mediathek, Datei noch abrufbar{escape(note)}"
                      + ("<br>⬇ " + " · ".join(files) if files else ""))
     html.append("<p>" + "<br>".join(links) + "</p>")
     ids = [f'<a href="https://www.themoviedb.org/movie/{f["tmdb_id"]}">TMDB {f["tmdb_id"]}</a>']

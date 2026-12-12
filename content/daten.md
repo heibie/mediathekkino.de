@@ -54,19 +54,23 @@ Einmal täglich, gegen 18:30 Uhr.
 - **Metascore**: gewichteter Durchschnitt von Kritiken bei Metacritic (0–100); grün ab 61, gelb ab 40.
 - **filmdienst**: Sterne-Wertung des Lexikons des internationalen Films (1–5).
 
-### Was sind „💎 Hidden Gems“?
+### Was heißt „nur als Datei“?
 
-Filme, die nicht mehr offiziell auf den Mediathek-Seiten der Sender stehen aber noch über die Suche von MediathekViewWeb mit funktionierendem Direktlink auf eine Videodatei gefunden werden. Normalerweise blendet sie der Schalter „💎 Hidden Gems“ ein; bei einer Suche erscheinen sie immer mit.
+Manche Filme stehen nicht mehr auf den Mediathek-Seiten der Sender, die Videodatei ist über MediathekViewWeb aber noch abrufbar. Sie erscheinen ganz normal in der Liste, mit dem Hinweis „nur als Datei“; statt zur Mediathek-Seite führt der Link dann direkt zur Datei.
 
 ### Kann ich eine Filterauswahl speichern oder teilen?
 
-Ja, alle Filter stehen in der Adresszeile und lassen sich als Lesezeichen speichern oder verschicken. Beispiel: [mediathekkino.de/?imdb=7&sortierung=wertung&sender=ARTE&ov=1](./?imdb=7&sortierung=wertung&sender=ARTE&ov=1). Parameter: `imdb` (6,5 · 7 · 7,5), `sortierung` (neu · wertung · ablauf), `sender` und `genre` (mehrere mit Komma), `fsk` (0 · 6 · 12 · 16), `ov=1`, `gems=1`, `suche`.
+Ja, alle Filter stehen in der Adresszeile und lassen sich als Lesezeichen speichern oder verschicken. Beispiel: [mediathekkino.de/?imdb=7&sortierung=wertung&sender=ARTE&ov=1](./?imdb=7&sortierung=wertung&sender=ARTE&ov=1). Parameter: `imdb` (6,5 · 7 · 7,5), `sortierung` (neu · wertung · ablauf), `sender`, `genre` und `land` (Produktionsland als Ländercode, z. B. `FR`; mehrere mit Komma), `fsk` (0 · 6 · 12 · 16), `ov=1`, `suche`.
 
 ### Kann ich neue Filme abonnieren?
 
-Ja, per RSS-Feed: [mediathekkino.de/feed.xml](feed.xml). Die Adresse in einen Feedreader eintragen. Der Feed enthält die 50 neuesten Filme mit Wertungen, Kurzbeschreibung und Links zu den Sendern und wird mit jedem Datenlauf (einmal am Tag am Abend) aktualisiert. Hidden Gems, die nur noch als Datei abrufbar sind, stehen mit 💎 darin, samt Links zu den Dateien. Für Abgleiche mit der eigenen Filmsammlung (z. B. Plex oder Trakt) hat jeder Eintrag zusätzlich die TMDB- und IMDb-ID und, falls bekannt, die FSK-Freigabe als eigene Felder (`mk:tmdb`, `mk:imdb`, `mk:fsk`).
+Ja, per RSS-Feed: [mediathekkino.de/feed.xml](feed.xml). Die Adresse in einen Feedreader eintragen. Der Feed enthält die 50 neuesten Filme mit Wertungen, Kurzbeschreibung und Links zu den Sendern und wird mit jedem Datenlauf (einmal am Tag am Abend) aktualisiert. Filme, die nur noch als Datei abrufbar sind, stehen mit dem Zusatz „(nur als Datei)“ darin, samt Links zu den Dateien. Für Abgleiche mit der eigenen Filmsammlung (z. B. Plex oder Trakt) hat jeder Eintrag zusätzlich die TMDB- und IMDb-ID und, falls bekannt, die FSK-Freigabe als eigene Felder (`mk:tmdb`, `mk:imdb`, `mk:fsk`).
 
 Für Serien gibt es einen eigenen Feed: [mediathekkino.de/feed-serien.xml](feed-serien.xml). Jeder Eintrag steht für einen Schub neuer Folgen einer Serie (Folgen, die innerhalb weniger Tage online gegangen sind), mit Links zu den einzelnen Folgen und zur Serienübersicht der Mediathek. Kommen später weitere Folgen dazu, gibt es einen neuen Eintrag. Wiederholungen älterer Staffeln sind als „wieder online“ gekennzeichnet.
+
+### Gibt es die Daten zu einem Film oder einer Serie maschinenlesbar?
+
+Ja. Unter jedem Eintrag führt „{ } Daten als JSON“ zu einer Datei mit allen Angaben: Titel, IDs (TMDB, IMDb), Wertungen, Genres, Produktionsländer, Besetzung, Beschreibung, Plakat, Trailer und alle Angebote der Sender mit Verfügbarkeit, Link zur Mediathek-Seite und direkten Links zu den Videodateien. Bei Serien sind die Folgen nach Staffeln gegliedert, mit dem Vermerk, ob eine Staffel komplett in der Mediathek steht. Die Adressen sind fest: `mediathekkino.de/data/film/<TMDB-ID>.json` und `mediathekkino.de/data/serie/<TMDB-ID>.json`, aktualisiert mit jedem Datenlauf. Die Gesamtdaten liegen in [data/films.json](data/films.json) und [data/series.json](data/series.json).
 
 ### Was zeigt der Filter „🌐 OV“?
 

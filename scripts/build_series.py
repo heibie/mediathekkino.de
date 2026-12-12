@@ -32,6 +32,7 @@ from build import (BROWSER_UA, CACHE, CHANNELS, ROOT, S, _iso, availability,  # 
                    imdb_ratings, log, page_get, tmdb, tmdb_extras)
 
 OUT = ROOT / "data" / "series.json"
+VIDEOS_OUT = ROOT / "data" / "series-videos.json"   # Videodateien je Folge/Sender, für die JSON-Exporte
 DAYS = int(os.environ.get("SERIES_DAYS", "365"))  # MVW behält bei Wiederholungen das alte Datum (z. B. The Rookie)
 MIN_DUR, MAX_DUR = 18 * 60, 100 * 60
 MIN_EPISODES = 2
@@ -574,7 +575,12 @@ def build_episodes(g):
         is_ov = bool(OV_HINT.search(x["title"] or ""))
         if o is None:
             o = e["offers"][ch] = {"channel": ch, "url": x["url_website"], "since": x["timestamp"],
-                                   "duration": round((x["duration"] or 0) / 60), "ov": False}
+                                   "duration": round((x["duration"] or 0) / 60), "ov": False, "videos": []}
+        # Videodatei (für die JSON-Exporte, nicht fürs Frontend – landet in series-videos.json)
+        video = x.get("url_video_hd") or x.get("url_video")
+        label = "OV" if is_ov else "Deutsch"
+        if video and not any(v["label"] == label for v in o["videos"]):
+            o["videos"].append({"label": label, "url": video})
         if is_ov:
             o["ov"] = True
         else:
@@ -699,6 +705,15 @@ def main():
     log(f"Trailer: {sum(1 for s in series if s['trailer'])} von {len(series)} Serien")
     add_extras(series)
     series.sort(key=lambda s: -(s["imdb_rating"] or s["tmdb_rating"] - 0.3))
+    # Videodateien in eine eigene Datei auslagern (series.json lädt das Frontend komplett)
+    videos = {}
+    for sr in series:
+        for e in sr["episodes"]:
+            for o in e["offers"]:
+                v = o.pop("videos", None)
+                if v:
+                    videos[f"{sr['tmdb_id']}|{e.get('s') or 0}|{e['e']}|{o['channel']}"] = v
+    VIDEOS_OUT.write_text(json.dumps(videos, ensure_ascii=False, separators=(",", ":")))
     OUT.write_text(json.dumps({"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                                "count": len(series), "series": series}, ensure_ascii=False))
     log(f"Fertig: {len(series)} Serien, {sum(len(s['episodes']) for s in series)} Folgen → {OUT.relative_to(ROOT)}")

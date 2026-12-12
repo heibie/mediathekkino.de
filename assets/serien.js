@@ -18,7 +18,7 @@
   const list = $('.film-list');
   const backdrop = $('.backdrop-img');
 
-  const state = { all: [], items: [], current: 0, min: 0, sort: 'rating', channels: new Set(), genres: new Set(), q: '' };
+  const state = { all: [], items: [], current: 0, min: 0, sort: 'rating', channels: new Set(), genres: new Set(), countries: new Set(), q: '' };
   const score = (s) => s.imdb_rating ?? (s.tmdb_rating - 0.3);
 
   // Folgen bei den gewählten Sendern
@@ -30,6 +30,18 @@
   // „neu“: jüngste Folge, die schon in der Mediathek steht (künftige TV-Termine zählen nicht)
   const latest = (s) => Math.max(0, ...s.episodes.flatMap((e) => e.offers.map((o) => (o.since && o.since <= NOW ? o.since : 0))));
   const years = (s) => s.year ? (s.year_end && s.year_end !== s.year ? `${s.year}–${s.year_end}` : s.year_end ? String(s.year) : `seit ${s.year}`) : '';
+  // Produktionsland: ISO-Code → deutscher Name
+  const LAND = (() => { try { return new Intl.DisplayNames(['de'], { type: 'region' }); } catch { return null; } })();
+  const landName = (c) => { try { return LAND?.of(c) || c; } catch { return c; } };
+  // Staffel komplett in der Mediathek: alle Folgen 1…n laut TMDB online (bei allen Sendern, nicht nur
+  // den gewählten – „komplett“ beschreibt die Staffel, nicht die Filterauswahl)
+  const seasonComplete = (s, k) => {
+    const n = k && ((s.season_dates || {})[k] || {}).episodes;
+    if (!n) return false;
+    const have = new Set(s.episodes.filter((e) => e.s === k && e.offers.some((o) => !(o.until && o.until < NOW))).map((e) => e.e));
+    for (let i = 1; i <= n; i++) if (!have.has(i)) return false;
+    return true;
+  };
   const epLabel = (e) => (e.s ? `S${e.s} ` : '') + `F${e.e}`;
 
   const fold = (x) => (x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -40,11 +52,12 @@
   };
 
   function applyFilters(keepId) {
-    const n = state.channels.size + state.genres.size;
+    const n = state.channels.size + state.genres.size + state.countries.size;
     $('.more-count').textContent = n ? `${n} aktiv` : '';
     const ws = words();
     const items = state.all.filter((s) => (ws.length ? hit(s, ws) : score(s) >= state.min) &&
       (!state.genres.size || (s.genres || []).some((g) => state.genres.has(g))) &&
+      (!state.countries.size || (s.countries || []).some((c) => state.countries.has(c))) &&
       visibleEps(s).length);
     if (state.sort === 'expiring') items.sort((a, b) => nextExpiry(visibleEps(a)) - nextExpiry(visibleEps(b)));
     else if (state.sort === 'new') items.sort((a, b) => latest(b) - latest(a));
@@ -69,7 +82,10 @@
       li.innerHTML = `
         <span class="l-rating">${s.imdb_rating != null ? fmtRating(s.imdb_rating) : `<small>TMDB</small>${fmtRating(s.tmdb_rating)}`}${s.imdb_votes ? `<small>${fmtNum(s.imdb_votes)}</small>` : ''}</span>
         ${s.poster ? `<img src="${IMG}w92${esc(s.poster)}" alt="" loading="lazy">` : '<span class="l-noimg"></span>'}
-        <span class="l-title"><b>${esc(s.title)}</b><span>${esc(meta)}</span></span>
+        <span class="l-title"><b>${esc(s.title)}</b><span>${esc(meta)}${(() => {
+          const comp = Object.keys(s.season_dates || {}).map(Number).filter((k) => seasonComplete(s, k));
+          return comp.length ? ` <small class="season-complete-hint">✓ ${comp.length === 1 ? `Staffel ${comp[0]}` : `${comp.length} Staffeln`} komplett</small>` : '';
+        })()}</span></span>
         <span class="l-channel">${esc(channels)}<small>${eps.length === 1 ? '1 Folge' : eps.length + ' Folgen'}</small>${(() => {
           const u = nextExpiry(eps);
           return u < 9e9 ? `<small class="${u - NOW < SOON ? 'soon' : ''}" title="Dann läuft die erste der Folgen ab">${u - NOW < SOON ? '⏰ ' : ''}erste bis ${fmtDay(u)}</small>` : '';
@@ -180,7 +196,7 @@
     };
     const seasonsHtml = seasonKeys.map((k, i) => [k, bySeason.get(k)]).map(([k, es], i) => `
       <details class="season"${i === 0 ? ' open' : ''}>
-        <summary>${k ? `Staffel ${k}` : 'Folgen'}${seasonDate(s, k)} <small>${es.length} ${es.length === 1 ? 'Folge' : 'Folgen'} online${es.some(isNew) ? ' · <b class="ep-new-text">mit neuen Folgen</b>' : es.some(isBack) ? ' · wieder online' : ''}</small></summary>
+        <summary>${k ? `Staffel ${k}` : 'Folgen'}${seasonDate(s, k)}${seasonComplete(s, k) ? ' <span class="ep-badge season-complete" title="Alle Folgen dieser Staffel sind in der Mediathek">✓ komplett</span>' : ''} <small>${es.length} ${es.length === 1 ? 'Folge' : 'Folgen'} online${es.some(isNew) ? ' · <b class="ep-new-text">mit neuen Folgen</b>' : es.some(isBack) ? ' · wieder online' : ''}</small></summary>
         <ol class="episodes">${es.map((e) => `
           <li><span class="ep-no">${esc(epLabel(e))}</span><span class="ep-title">${badge(e)}${esc(e.title || '')}</span>
             <span class="ep-links">${e.offers.map((o) => `<a href="${esc(o.url)}" target="_blank" rel="noopener" title="${esc(chName(o.channel))}${o.duration ? ', ' + o.duration + ' min' : ''}${o.since ? ', seit ' + fmtDate(o.since) : ''}${o.until ? ', verfügbar bis ' + fmtDay(o.until) : ''}">▶ ${esc(chName(o.channel))}${o.ov ? ' <small>+OV</small>' : ''}</a>`).join('')}</span>${epUntil(e)}</li>`).join('')}
@@ -202,7 +218,8 @@
       ${pages ? `<div class="offers series-pages">${pages}</div>` : ''}
       <p class="ep-count">${eps.length} Folge${eps.length === 1 ? '' : 'n'}${total} in der Mediathek</p>
       <div class="seasons">${seasonsHtml}</div>
-      ${s.overview ? `<p class="overview">${esc(s.overview)}</p>` : ''}`;
+      ${s.overview ? `<p class="overview">${esc(s.overview)}</p>` : ''}
+      <p class="json-link"><a href="data/serie/${s.tmdb_id}.json" target="_blank" rel="noopener" title="Alle Angaben zu dieser Serie maschinenlesbar, inkl. Folgen und Links zu den Videodateien">{ } Daten als JSON</a></p>`;
     backdrop.style.backgroundImage = s.backdrop ? `url(${IMG}w780${s.backdrop})` : '';
     cover.style.backgroundImage = s.backdrop ? `url(${IMG}w780${s.backdrop})` : '';
     cover.innerHTML = s.poster
@@ -236,7 +253,7 @@
     applyFilters();
   }));
 
-  function renderChips(box, label, set, valuesOf) {
+  function renderChips(box, label, set, valuesOf, labelOf = (v) => v) {
     const counts = {};
     state.all.forEach((s) => new Set(valuesOf(s)).forEach((v) => { counts[v] = (counts[v] || 0) + 1; }));
     box.innerHTML = `<span class="filter-label">${label}</span>`;
@@ -248,7 +265,7 @@
       const b = document.createElement('button');
       b.type = 'button';
       b.dataset.value = v;
-      b.innerHTML = `${esc(v)}<small>${counts[v]}</small>`;
+      b.innerHTML = `${esc(labelOf(v))}<small>${counts[v]}</small>`;
       box.appendChild(b);
       return b;
     });
@@ -273,6 +290,7 @@
       $('.stand').textContent = `Stand: ${gen.toLocaleDateString('de-DE')} ${gen.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} · ${data.count} Serien mit Wertung`;
       renderChips($('.filter-channels'), 'Sender', state.channels, (s) => s.channels.map(chName));
       renderChips($('.filter-genres'), 'Genre', state.genres, (s) => s.genres || []);
+      renderChips($('.filter-countries'), 'Land', state.countries, (s) => s.countries || [], landName);
       const m = location.hash.match(/serie=(\d+)/);
       const wanted = m ? +m[1] : null;
       applyFilters(wanted);

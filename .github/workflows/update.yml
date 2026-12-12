@@ -83,7 +83,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/films.json data/feed.xml data/series.json data/feed-serien.xml
+          git add data/films.json data/feed.xml data/series.json data/feed-serien.xml data/series-videos.json
           if git diff --staged --quiet; then
             echo "Keine Änderungen."
           else

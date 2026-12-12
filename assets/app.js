@@ -19,7 +19,7 @@
   const backdrop = $('.backdrop-img');
 
   // channels: leer = alle Sender; sonst nur die ausgewählten
-  const state = { all: [], films: [], current: 0, min: 0, sort: 'new', channels: new Set(), genres: new Set(), gems: false, ov: false, q: '', fsk: null };
+  const state = { all: [], films: [], current: 0, min: 0, sort: 'new', channels: new Set(), genres: new Set(), countries: new Set(), ov: false, q: '', fsk: null };
 
   const score = (f) => f.imdb_rating ?? (f.tmdb_rating - 0.3);
 
@@ -38,6 +38,9 @@
     return [f.title, f.original_title].some((t) => t && f.year &&
       [f.year - 1, f.year, f.year + 1].some((y) => l.titles.has(normT(t) + '|' + y)));
   };
+  // Produktionsland: ISO-Code → deutscher Name
+  const LAND = (() => { try { return new Intl.DisplayNames(['de'], { type: 'region' }); } catch { return null; } })();
+  const landName = (c) => { try { return LAND?.of(c) || c; } catch { return c; } };
   const isHls = (u) => /\.m3u8(\?|$)|\/manifest\//.test(u);
   // was geladen wird: direkte deutsche MP4 > Mediathek-Seite (yt-dlp) > irgendeine Datei
   const dlUrl = (o) => {
@@ -48,15 +51,12 @@
   const dlOffer = (f) => visibleOffers(f).filter(dlUrl)
     .sort((a, b) => (!!a.page_gone - !!b.page_gone) || ((b.until || 9e9) - (a.until || 9e9)))[0];
   // inzwischen abgelaufene Angebote ausblenden (Daten werden nur 2× täglich erneuert)
-  // „Hidden Gems“: Mediathek-Seite weg, Videodatei noch abrufbar – nur auf Wunsch
+  // Angebote, deren Mediathek-Seite weg ist, deren Videodatei aber noch abrufbar ist (page_gone),
+  // werden ganz normal mit angezeigt (Hinweis „nur als Datei“)
   // OV: Angebot hat eine Originalfassung (laut MVW-Titel: OV, OmU, Englisch, Französisch …)
   const OV_LABELS = new Set(['OV', 'OV mit UT', 'Englisch', 'Französisch']);
   const isOv = (o) => (o.videos || []).some((v) => OV_LABELS.has(v.label));
-  // bei einer Suche immer auch Hidden Gems zeigen (gesuchte Filme sollen auftauchen; in der Liste
-  // stehen sie mit „💎 nur als Datei“)
-  const searching = () => !!(state.q && state.q.trim());
   const baseOffers = (f) => f.offers.filter((o) => !(o.until && o.until < NOW) &&
-    (state.gems || searching() || !o.page_gone) &&
     (!state.channels.size || state.channels.has(chName(o.channel))));
   const visibleOffers = (f) => baseOffers(f).filter((o) => !state.ov || isOv(o));
   // bis wann der Film (bei den gewählten Sendern) noch läuft – spätestes Ablaufdatum
@@ -83,36 +83,35 @@
   };
 
   function applyFilters(keepId) {
-    const n = state.channels.size + state.genres.size + (state.fsk != null ? 1 : 0);
+    const n = state.channels.size + state.genres.size + state.countries.size + (state.fsk != null ? 1 : 0);
     $('.more-count').textContent = n ? `${n} aktiv` : '';
     const ws = words();
     // bei einer Suche gilt die IMDb-Schwelle nicht – gesuchte Filme sollen auftauchen
-    const base = (f) => (ws.length ? hit(f, ws) : score(f) >= state.min) &&
-      (!state.genres.size || (f.genres || []).some((g) => state.genres.has(g))) &&
+    // skip: diesen Filter auslassen (für die Zahlen an den Chips derselben Gruppe)
+    const pass = (f, skip) => (ws.length ? hit(f, ws) : score(f) >= state.min) &&
+      (skip === 'genre' || !state.genres.size || (f.genres || []).some((g) => state.genres.has(g))) &&
+      (skip === 'land' || !state.countries.size || (f.countries || []).some((c) => state.countries.has(c))) &&
       (state.fsk == null || (f.fsk != null && f.fsk <= state.fsk));
+    const base = (f) => pass(f);
     const plexOk = (f) => !state.notPlex || inPlex(f) === false;
     const films = state.all.filter((f) => base(f) && visibleOffers(f).length && plexOk(f));
     // Zahlen an den Sender-/Genre-Chips: so viele Filme stünden in der Liste, wenn man den Chip
-    // (zusätzlich) wählt – mit allen übrigen Filtern inkl. Hidden-Gems-Schalter, Suche, OV
-    const offerOk = (o) => !(o.until && o.until < NOW) && (state.gems || searching() || !o.page_gone) &&
-      (!state.ov || isOv(o));
-    const baseNoGenre = (f) => (ws.length ? hit(f, ws) : score(f) >= state.min) &&
-      (state.fsk == null || (f.fsk != null && f.fsk <= state.fsk));
-    const gc = {}, cc = {};
+    // (zusätzlich) wählt – mit allen übrigen Filtern inkl. Suche, OV
+    const offerOk = (o) => !(o.until && o.until < NOW) && (!state.ov || isOv(o));
+    const gc = {}, cc = {}, lc = {};
     state.all.forEach((f) => {
       if (!plexOk(f)) return;
-      if (baseNoGenre(f) && visibleOffers(f).length) (f.genres || []).forEach((g) => { gc[g] = (gc[g] || 0) + 1; });
+      const vis = visibleOffers(f).length;
+      if (vis && pass(f, 'genre')) (f.genres || []).forEach((g) => { gc[g] = (gc[g] || 0) + 1; });
+      if (vis && pass(f, 'land')) (f.countries || []).forEach((c) => { lc[c] = (lc[c] || 0) + 1; });
       if (base(f)) new Set(f.offers.filter(offerOk).map((o) => chName(o.channel))).forEach((c) => { cc[c] = (cc[c] || 0) + 1; });
     });
     $('.filter-genres')._counts?.(gc);
     $('.filter-channels')._counts?.(cc);
+    $('.filter-countries')._counts?.(lc);
     // Zähler am OV-Knopf: wie viele der aktuell passenden Filme es in OV gibt
     ovBtn.querySelector('small').textContent =
       state.all.filter((f) => base(f) && baseOffers(f).some(isOv)).length;
-    state.hiddenGemHits = ws.length && !state.gems
-      ? state.all.filter((f) => base(f) && !visibleOffers(f).length &&
-          f.offers.some((o) => o.page_gone && !(o.until && o.until < NOW))).length
-      : 0;
     // „neu“: wann der Film bei uns aufgetaucht ist (first_seen). Filme aus dem Startbestand
     // haben keins – dort zählt das Mediathek-Datum, höchstens aber der Start der Seite
     // (sonst kleben Filme mit TV-Termin in der Zukunft wochenlang oben).
@@ -132,9 +131,7 @@
     const cnt = state.films.length === 1 ? '1 Film' : `${state.films.length} Filme`;
     const lc = $('.list-count');
     if (words().length) {
-      lc.innerHTML = `${cnt} für „${esc(state.q.trim())}“ <small>(alle Wertungen)</small>` +
-        (state.hiddenGemHits ? ` · <button type="button" class="link-btn" data-show-gems>+ ${state.hiddenGemHits} als 💎 Hidden Gem</button>` : '');
-      lc.querySelector('[data-show-gems]')?.addEventListener('click', () => gemsBtn.click());
+      lc.innerHTML = `${cnt} für „${esc(state.q.trim())}“ <small>(alle Wertungen)</small>`;
     } else lc.textContent = cnt;
     list.replaceChildren(...state.films.map((f, i) => {
       const li = document.createElement('li');
@@ -148,7 +145,7 @@
         <span class="l-rating">${f.imdb_rating != null ? fmtRating(f.imdb_rating) : `<small>TMDB</small>${fmtRating(f.tmdb_rating)}`}${f.imdb_votes ? `<small>${fmtNum(f.imdb_votes)}</small>` : ''}</span>
         ${f.poster ? `<img src="${IMG}w92${esc(f.poster)}" alt="" loading="lazy">` : '<span class="l-noimg"></span>'}
         <span class="l-title"><b>${esc(f.title)}</b><span>${esc(meta)}${inPlex(f) ? ' <small class="plex-have" title="Schon in Plex">✓ Plex</small>' : ''}</span></span>
-        <span class="l-channel">${esc(channels)}${onlyFile ? '<small>💎 nur als Datei</small>' : ''}${u ? `<small class="${u - NOW < SOON ? 'soon' : ''}">bis ${fmtDay(u)}</small>` : ''}</span>`;
+        <span class="l-channel">${esc(channels)}${onlyFile ? '<small>nur als Datei</small>' : ''}${u ? `<small class="${u - NOW < SOON ? 'soon' : ''}">bis ${fmtDay(u)}</small>` : ''}</span>`;
       li.addEventListener('click', () => select(i, { open: true, scroll: false }));
       li.addEventListener('keydown', (e) => { if (e.key === 'Enter') select(i, { open: true, scroll: false }); });
       return li;
@@ -216,7 +213,8 @@
       <p class="meta">${esc(meta)}</p>${credits(f.directors, f.cast, 'Regie')}
       <div class="ratings">${ratings.join('')}</div>${ytTrailer(f.trailer, f.backdrop)}
       <div class="offers">${offers}</div>${plexRow(f)}
-      ${f.overview ? `<p class="overview">${esc(f.overview)}</p>` : ''}`;
+      ${f.overview ? `<p class="overview">${esc(f.overview)}</p>` : ''}
+      <p class="json-link"><a href="data/film/${f.tmdb_id}.json" target="_blank" rel="noopener" title="Alle Angaben zu diesem Film maschinenlesbar, inkl. Links zu den Videodateien">{ } Daten als JSON</a></p>`;
     backdrop.style.backgroundImage = f.backdrop ? `url(${IMG}w780${f.backdrop})` : '';
     cover.style.backgroundImage = f.backdrop ? `url(${IMG}w780${f.backdrop})` : '';
     cover.innerHTML = f.poster
@@ -332,13 +330,12 @@
 
   // Filter
   const currentId = () => state.films[state.current]?.tmdb_id;
-  const gemsBtn = $('[data-gems]');
   const ovBtn = $('[data-ov]');
   const search = $('.search input');
-  if (LOCAL) { gemsBtn.after(notPlexBtn); state.refreshPlex(); }
+  if (LOCAL) { ovBtn.after(notPlexBtn); state.refreshPlex(); }
   // Filter als URL-Parameter (teilbar, Lesezeichen): nur was vom Standard abweicht.
   //   ?imdb=7  &sortierung=wertung|neu|ablauf  &sender=ZDF,ARTE  &genre=Drama,Komödie
-  //   &fsk=12  &ov=1  &gems=1  &suche=…   (#film=<tmdb-id> bleibt wie gehabt im Hash)
+  //   &land=FR,IT  &fsk=12  &ov=1  &suche=…   (#film=<tmdb-id> bleibt wie gehabt im Hash)
   const SORT_PARAM = { rating: 'wertung', new: 'neu', expiring: 'ablauf' };
   const DEFAULTS = { min: 0, sort: 'new' };
   const syncUrl = () => {
@@ -350,7 +347,7 @@
     set('genre', [...state.genres].join(','));
     set('fsk', state.fsk != null ? String(state.fsk) : '');
     set('ov', state.ov ? '1' : '');
-    set('gems', state.gems ? '1' : '');
+    set('land', [...state.countries].join(','));
     set('suche', state.q.trim());
     if (u.href !== location.href) history.replaceState(null, '', u);
   };
@@ -372,11 +369,12 @@
     state.fsk = fsk !== null && [0, 6, 12, 16].includes(+fsk) && fsk !== '' ? +fsk : null;
     document.querySelectorAll('[data-fsk]').forEach((x) => x.classList.toggle('is-active', x.dataset.fsk === (state.fsk == null ? '' : String(state.fsk))));
     state.ov = p.get('ov') === '1';
-    state.gems = p.get('gems') === '1';
+    const lands = [...new Set(state.all.flatMap((f) => f.countries || []))];
+    known(list('land'), lands).forEach((v) => state.countries.add(v));
     state.q = search.value = p.get('suche') || '';
     document.querySelectorAll('[data-min]').forEach((x) => x.classList.toggle('is-active', parseFloat(x.dataset.min) === state.min));
     document.querySelectorAll('[data-sort]').forEach((x) => x.classList.toggle('is-active', x.dataset.sort === state.sort));
-    [[ovBtn, state.ov], [gemsBtn, state.gems]].forEach(([b, on]) => { b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on); });
+    [[ovBtn, state.ov]].forEach(([b, on]) => { b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on); });
   };
   let searchTimer;
   search.addEventListener('input', () => {
@@ -405,12 +403,6 @@
     ovBtn.setAttribute('aria-pressed', state.ov);
     applyFilters(currentId());
   });
-  gemsBtn.addEventListener('click', () => {
-    state.gems = !state.gems;
-    gemsBtn.classList.toggle('is-active', state.gems);
-    gemsBtn.setAttribute('aria-pressed', state.gems);
-    applyFilters(currentId());
-  });
   document.querySelectorAll('[data-min]').forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll('[data-min]').forEach((x) => x.classList.toggle('is-active', x === b));
     state.min = parseFloat(b.dataset.min);
@@ -428,7 +420,7 @@
   }));
 
   // Auswahl-Chips (Sender, Genres): „alle“ oder gezielt einzelne anwählen (Mehrfachauswahl)
-  function renderChips(box, label, set, valuesOf) {
+  function renderChips(box, label, set, valuesOf, labelOf = (v) => v) {
     const counts = {};
     state.all.forEach((f) => new Set(valuesOf(f)).forEach((v) => { counts[v] = (counts[v] || 0) + 1; }));
     box.innerHTML = `<span class="filter-label">${label}</span>`;
@@ -440,7 +432,7 @@
       const b = document.createElement('button');
       b.type = 'button';
       b.dataset.value = v;
-      b.innerHTML = `${esc(v)}<small>${counts[v]}</small>`;
+      b.innerHTML = `${esc(labelOf(v))}<small>${counts[v]}</small>`;
       box.appendChild(b);
       return b;
     });
@@ -477,25 +469,17 @@
       state.all = data.films;
       const gen = new Date(data.generated);
       $('.stand').textContent = `Stand: ${gen.toLocaleDateString('de-DE')} ${gen.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} · ${data.count} Filme mit Wertung${dataSrc}`;
-      const gems = state.all.filter((f) => f.offers.every((o) => o.page_gone)).length;
-      gemsBtn.querySelector('small').textContent = gems;
       // FSK-Filter erst zeigen, wenn die Daten Freigaben enthalten
       $('.filter-fsk').hidden = !state.all.some((f) => f.fsk != null);
       readUrl();
       renderChips($('.filter-channels'), 'Sender', state.channels, (f) => f.offers.map((o) => chName(o.channel)));
       renderChips($('.filter-genres'), 'Genre', state.genres, (f) => f.genres || []);
+      renderChips($('.filter-countries'), 'Land', state.countries, (f) => f.countries || [], landName);
       const m = location.hash.match(/film=(\d+)/);
       const wanted = m ? +m[1] : null;
       if (wanted && !state.all.some((f) => f.tmdb_id === wanted && score(f) >= state.min)) {
         state.min = 0;
         document.querySelectorAll('[data-min]').forEach((x) => x.classList.toggle('is-active', x.dataset.min === '0'));
-      }
-      // Deep-Link auf einen Hidden Gem: Schalter automatisch an, sonst wäre der Film nicht in der Liste
-      const wf = wanted && state.all.find((f) => f.tmdb_id === wanted);
-      if (wf && !state.gems && !visibleOffers(wf).length) {
-        state.gems = true;
-        gemsBtn.classList.add('is-active');
-        gemsBtn.setAttribute('aria-pressed', true);
       }
       applyFilters(wanted);
       if (wanted) {
