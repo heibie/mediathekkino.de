@@ -414,11 +414,13 @@ a { color: var(--accent-2); }
 .seasons { display: flex; flex-direction: column; gap: 0.4rem; }
 .season { border: 1px solid var(--line); border-radius: 8px; background: rgba(255, 255, 255, 0.03); }
 .season summary { cursor: pointer; padding: 0.5rem 0.75rem; font-weight: 600; list-style: none; }
+/* Staffelkopf bleibt beim Scrollen durch lange Folgenlisten oben stehen */
+.season[open] summary { position: sticky; top: 0; z-index: 2; background: var(--panel-solid, #16161e); border-radius: 8px 8px 0 0; border-bottom: 1px solid var(--line); }
 .season summary::-webkit-details-marker { display: none; }
 .season summary::before { content: "▸ "; color: var(--muted); }
 .season[open] summary::before { content: "▾ "; }
 .season summary small { font-weight: 400; color: var(--muted); margin-left: 0.3rem; }
-.episodes { list-style: none; margin: 0; padding: 0 0.75rem 0.5rem; max-height: 22rem; overflow-y: auto; }
+.episodes { list-style: none; margin: 0; padding: 0 0.75rem 0.5rem; }  /* kein eigener Scrollbereich: es scrollt nur die Detailspalte */
 .episodes li { display: grid; grid-template-columns: 4.2rem 1fr auto; gap: 0.5rem; align-items: baseline; padding: 0.3rem 0; border-top: 1px solid var(--line); font-size: 0.85rem; }
 .ep-no { color: var(--muted); font-variant-numeric: tabular-nums; }
 .ep-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -473,7 +475,6 @@ a { color: var(--accent-2); }
 .film-list li.no-rating { grid-template-columns: 2.5rem minmax(0, 1fr) auto; }
 @media (max-width: 900px) { .film-list li.no-rating { grid-template-columns: 2.2rem minmax(0, 1fr); } }
 .offers .files { padding-bottom: 0.15rem; }
-.hs-eps { max-height: 26rem; }
 .hs-eps .ep-file { color: var(--muted); font-size: 0.78rem; }
 .offers + .seasons { margin-top: 0.8rem; }
 /* Hörspiele: Badge in der Liste nicht als Block; Folgen zweizeilig (Titel voll lesbar) */
