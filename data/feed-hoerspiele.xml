@@ -6,8 +6,17 @@
   <atom:link href="https://mediathekkino.de/feed-hoerspiele.xml" rel="self" type="application/rss+xml"/>
   <description>Neue Hörspiel-, Hörbuch- und Kinderreihen und neue Folgen bei ARD Sounds.</description>
   <language>de-de</language>
-  <lastBuildDate>Sun, 13 Dec 2026 08:08:27 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 13 Dec 2026 17:41:36 GMT</lastBuildDate>
   <ttl>360</ttl>
+  <item>
+    <title>Die Maus zum Hören – 1 neue Folge: Freunde · Die Maus</title>
+    <link>https://mediathekkino.de/hoerspiele.html#reihe=r69106028</link>
+    <guid isPermaLink="false">mediathekkino-hoerspiel-r69106028-20261213</guid>
+    <pubDate>Sun, 13 Dec 2026 17:00:00 GMT</pubDate>
+    <category>Für Kinder</category>
+    <enclosure url="https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/03/8b5303bd-3c69-4e6c-b40f-4a2850195127/8b5303bd-3c69-4e6c-b40f-4a2850195127_MP3-128.mp3" type="audio/mpeg" length="0"/>
+    <description>&lt;p&gt;&lt;img src="https://api.ardmediathek.de/image-service/images/urn:ard:image:e24f3bfe04125c29?w=400&amp;amp;ch=b710cc19a9544f5f" alt="" width="400"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Für Kinder · Die Maus zum Hören · Die Maus&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Lach- und Sachgeschichten eine Stunde lang zum Hören&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Freunde – 60 min · bis 13.12.2026 – &lt;a href="https://www.ardsounds.de/episode/urn:ard:episode:4c99a23332721131/"&gt;ARD Sounds&lt;/a&gt; · &lt;a href="https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/03/8b5303bd-3c69-4e6c-b40f-4a2850195127/8b5303bd-3c69-4e6c-b40f-4a2850195127_MP3-128.mp3"&gt;MP3&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/hoerspiele.html#reihe=r69106028"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.ardsounds.de/sendung/die-maus-zum-hoeren/urn:ard:show:b4a27641ebfcb11b/"&gt;Reihe bei ARD Sounds&lt;/a&gt;&lt;/p&gt;</description>
+  </item>
   <item>
     <title>Krümelgeschichten – 1 neue Folge: Krümel: Die Plätzchen-Schnellbäcker aus dem Krümel-Studio · MDR SACHSEN</title>
     <link>https://mediathekkino.de/hoerspiele.html#reihe=r50259718</link>
@@ -151,15 +160,6 @@
     <category>Für Kinder</category>
     <enclosure url="https://cdn-storage.br.de/86/1a/861aac8d-6b71-4c83-abe8-4f03ee59540f/861aac8d-6b71-4c83-abe8-4f03ee59540f_2.mp3" type="audio/mpeg" length="0"/>
     <description>&lt;p&gt;&lt;img src="https://api.ardmediathek.de/image-service/images/urn:ard:image:97cbe9b6498a4918?w=400&amp;amp;ch=2f8a223e9e8e93dd" alt="" width="400"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Für Kinder · Geschichten für Kinder · BR&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Hier findet ihr eine große Auswahl an Geschichten und Hörspielen für Kinder. Egal für welche Stimmung, hier werdet ihr fündig! Unsere Sammlung umfasst Geschichten über Abenteuer, Detektive, Tiere, Väter, Mütter und Familien. Es gibt sowohl gruselige ...&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Das Flüstern der Wälder | Detektivgeschichte ab 8 Jahren – 53 min – &lt;a href="https://www.ardsounds.de/episode/urn:ard:episode:bad4151acbaeb121/"&gt;ARD Sounds&lt;/a&gt; · &lt;a href="https://cdn-storage.br.de/86/1a/861aac8d-6b71-4c83-abe8-4f03ee59540f/861aac8d-6b71-4c83-abe8-4f03ee59540f_2.mp3"&gt;MP3&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/hoerspiele.html#reihe=r58715068"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.ardsounds.de/sendung/geschichten-fuer-kinder/urn:ard:show:c6039abe316d4045/"&gt;Reihe bei ARD Sounds&lt;/a&gt;&lt;/p&gt;</description>
-  </item>
-  <item>
-    <title>Die Maus zum Hören – 3 neue Folgen · Die Maus</title>
-    <link>https://mediathekkino.de/hoerspiele.html#reihe=r69106028</link>
-    <guid isPermaLink="false">mediathekkino-hoerspiel-r69106028-20261210</guid>
-    <pubDate>Thu, 10 Dec 2026 05:00:32 GMT</pubDate>
-    <category>Für Kinder</category>
-    <enclosure url="https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/01/0052893b-58d2-4e86-996f-f0858a8ddbff/0052893b-58d2-4e86-996f-f0858a8ddbff_MP3-128.mp3" type="audio/mpeg" length="0"/>
-    <description>&lt;p&gt;&lt;img src="https://api.ardmediathek.de/image-service/images/urn:ard:image:e24f3bfe04125c29?w=400&amp;amp;ch=b710cc19a9544f5f" alt="" width="400"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Für Kinder · Die Maus zum Hören · Die Maus&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Lach- und Sachgeschichten eine Stunde lang zum Hören&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Abgemacht! – 60 min – &lt;a href="https://www.ardsounds.de/episode/urn:ard:episode:fbbe71d18ced7f4d/"&gt;ARD Sounds&lt;/a&gt; · &lt;a href="https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/01/0052893b-58d2-4e86-996f-f0858a8ddbff/0052893b-58d2-4e86-996f-f0858a8ddbff_MP3-128.mp3"&gt;MP3&lt;/a&gt;&lt;/li&gt;&lt;li&gt;Zeitung – 60 min – &lt;a href="https://www.ardsounds.de/episode/urn:ard:episode:fd40347517889adf/"&gt;ARD Sounds&lt;/a&gt; · &lt;a href="https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/01/8ef8033e-f1b1-4ac5-abb9-b41062c5d17c/8ef8033e-f1b1-4ac5-abb9-b41062c5d17c_MP3-128.mp3"&gt;MP3&lt;/a&gt;&lt;/li&gt;&lt;li&gt;Das kann ich ohne Eltern – 60 min – &lt;a href="https://www.ardsounds.de/episode/urn:ard:episode:9c065629cc5bffb2/"&gt;ARD Sounds&lt;/a&gt; · &lt;a href="https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/11/27/a3e18ab5-bed6-424b-bb1c-92c1c2dfbdbd/a3e18ab5-bed6-424b-bb1c-92c1c2dfbdbd_MP3-128.mp3"&gt;MP3&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/hoerspiele.html#reihe=r69106028"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.ardsounds.de/sendung/die-maus-zum-hoeren/urn:ard:show:b4a27641ebfcb11b/"&gt;Reihe bei ARD Sounds&lt;/a&gt;&lt;/p&gt;</description>
   </item>
   <item>
     <title>Kult! – 8 neue Folgen · ARD</title>
