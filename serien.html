@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Serien – Mediathek-Kino 🍿</title>
-<meta name="description" content="Gut bewertete Spielfilme, die gerade in den Mediatheken von ARD, ZDF, ARTE, 3sat & Co. laufen – automatisch aktualisiert, mit IMDb- und TMDB-Wertungen.">
+<meta name="description" content="Gut bewertete Serien, die gerade in den Mediatheken von ARD, ZDF, ARTE & Co. laufen – mit Staffelübersicht, IMDb-Wertungen und Hinweis auf komplette Staffeln.">
 <meta name="theme-color" content="#0d0d12">
 <link rel="canonical" href="https://mediathekkino.de/serien.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mediathek-Kino">
 <meta property="og:locale" content="de_DE">
-<meta property="og:title" content="Mediathek-Kino 🍿 Sehenswerte Filme aus ARD, ZDF, ARTE &amp; Co.">
-<meta property="og:description" content="Gut bewertete Spielfilme, die gerade in den Mediatheken von ARD, ZDF, ARTE, 3sat &amp; Co. laufen – automatisch aktualisiert, mit IMDb- und TMDB-Wertungen.">
-<meta property="og:url" content="https://mediathekkino.de/">
+<meta property="og:title" content="Mediathek-Kino 🍿 Sehenswerte Serien aus ARD, ZDF, ARTE &amp; Co.">
+<meta property="og:description" content="">
+<meta property="og:url" content="https://mediathekkino.de/serien.html">
 <meta property="og:image" content="https://mediathekkino.de/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Mediathek-Kino – sehenswerte Spielfilme aus den öffentlich-rechtlichen Mediatheken">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mediathek-Kino 🍿 Sehenswerte Filme aus ARD, ZDF, ARTE &amp; Co.">
-<meta name="twitter:description" content="Gut bewertete Spielfilme, die gerade in den Mediatheken von ARD, ZDF, ARTE, 3sat &amp; Co. laufen – automatisch aktualisiert, mit IMDb- und TMDB-Wertungen.">
+<meta name="twitter:title" content="Mediathek-Kino 🍿 Sehenswerte Serien aus ARD, ZDF, ARTE &amp; Co.">
+<meta name="twitter:description" content="">
 <meta name="twitter:image" content="https://mediathekkino.de/assets/og-image.jpg">
 <link rel="alternate" type="application/rss+xml" title="Mediathek-Kino: neue Serienfolgen" href="https://mediathekkino.de/feed-serien.xml">
 <link rel="alternate" type="application/rss+xml" title="Mediathek-Kino: neue Filme" href="https://mediathekkino.de/feed.xml">
@@ -47,7 +47,7 @@
 <header class="site-header">
   <a class="home-link" href="./"><h1 class="logo"><span class="logo-mark" aria-hidden="true">🍿</span><span class="logo-text">Mediathek-<em>Kino</em></span></h1></a>
   <p class="lede">Gut bewertete Serien, deren Folgen gerade kostenlos in den öffentlich-rechtlichen Mediatheken stehen.</p>
-  <nav class="tabs" aria-label="Bereiche"><a href="./">Filme</a><a href="serien.html" aria-current="page">Serien</a><a href="hoerspiele.html">Hörspiele <small>neu</small></a></nav>
+  <nav class="tabs" aria-label="Bereiche"><a href="./">Filme</a><a href="serien.html" aria-current="page">Serien</a><a href="hoerspiele.html">Hörspiele <small>neu</small></a><a href="statistik.html">Statistik</a></nav>
 </header>
 
 <section class="filters" aria-label="Filter">
@@ -63,8 +63,8 @@
   </div>
   <div class="filter-group" role="group" aria-label="Sortierung">
     <span class="filter-label">Sortierung</span>
-    <button type="button" data-sort="rating" class="is-active">Wertung</button>
-    <button type="button" data-sort="new">neu</button>
+    <button type="button" data-sort="rating">Wertung</button>
+    <button type="button" data-sort="new" class="is-active">neu</button>
     <button type="button" data-sort="episodes">meiste Folgen</button>
     <button type="button" data-sort="expiring">läuft bald ab</button>
   </div>
@@ -97,6 +97,7 @@
   <nav class="footer-nav" aria-label="Seiten">
     <a href="./">Filme</a>
     <a href="serien.html" aria-current="page">Serien</a>
+    <a href="statistik.html">Statistik</a>
     <a href="daten.html">Daten &amp; FAQ</a>
     <a href="impressum.html">Impressum</a>
     <a href="impressum.html#datenschutz">Datenschutz</a>

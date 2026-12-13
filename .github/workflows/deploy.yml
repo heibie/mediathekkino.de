@@ -34,7 +34,7 @@ jobs:
           python3 scripts/export_entries.py
 
           # Cache-Buster: CSS/JS mit Commit-Hash versionieren
-          sed -i "s#assets/style.css#assets/style.css?v=${GITHUB_SHA::8}#; s#assets/app.js#assets/app.js?v=${GITHUB_SHA::8}#; s#assets/serien.js#assets/serien.js?v=${GITHUB_SHA::8}#; s#assets/hoerspiele.js#assets/hoerspiele.js?v=${GITHUB_SHA::8}#" index.html serien.html hoerspiele.html page.php
+          sed -i "s#assets/style.css#assets/style.css?v=${GITHUB_SHA::8}#; s#assets/app.js#assets/app.js?v=${GITHUB_SHA::8}#; s#assets/serien.js#assets/serien.js?v=${GITHUB_SHA::8}#; s#assets/hoerspiele.js#assets/hoerspiele.js?v=${GITHUB_SHA::8}#; s#assets/statistik.js#assets/statistik.js?v=${GITHUB_SHA::8}#" index.html serien.html hoerspiele.html statistik.html page.php
 
           # nur die statische Seite ausliefern
           # (data/hoerspiel/ – Details pro Hörspielreihe – lädt update.yml direkt hoch; als nicht
@@ -43,6 +43,7 @@ jobs:
             --include='index.html' \
             --include='serien.html' \
             --include='hoerspiele.html' \
+            --include='statistik.html' \
             --include='.htaccess' \
             --include='page.php' \
             --include='content/***' \
@@ -59,6 +60,7 @@ jobs:
             --include='data/feed-serien.xml' \
             --include='data/hoerspiele.json' \
             --include='data/feed-hoerspiele.xml' \
+            --include='data/stats.json' \
             --include='data/film/***' \
             --include='data/serie/***' \
             --exclude='*' \

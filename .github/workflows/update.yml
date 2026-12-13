@@ -83,6 +83,12 @@ jobs:
         continue-on-error: true
         run: python3 scripts/feed_hoerspiele.py
 
+      # Kennzahlen für statistik.html (braucht die Hörspiel-Details aus diesem Lauf)
+      - name: Statistik bauen
+        if: steps.hoerspiele.outcome == 'success'
+        continue-on-error: true
+        run: python3 scripts/build_stats.py
+
       # Details pro Reihe (data/hoerspiel/, ~18 MB) sind nicht im Git → direkt auf den Server;
       # die Übersicht data/hoerspiele.json kommt mit dem Commit über deploy.yml nach
       - name: Hörspiel-Details hochladen
@@ -135,7 +141,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/films.json data/feed.xml data/series.json data/feed-serien.xml data/series-videos.json \
-            data/hoerspiele.json data/feed-hoerspiele.xml data/hoerspiele-state.json
+            data/hoerspiele.json data/feed-hoerspiele.xml data/hoerspiele-state.json data/stats.json
           if git diff --staged --quiet; then
             echo "Keine Änderungen."
           else

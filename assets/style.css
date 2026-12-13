@@ -527,16 +527,42 @@ a { color: var(--accent-2); }
 .col-track { display: flex; align-items: flex-end; }
 .col-bar { display: block; width: 100%; min-height: 2px; background: var(--accent); border-radius: 4px 4px 0 0; opacity: 0.85; }
 .col-label { font-size: 0.7rem; color: var(--muted); margin-top: 0.3rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ranking { margin: 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.88rem; }
-.ranking li { display: flex; justify-content: space-between; gap: 0.75rem; }
-.ranking a { color: var(--text); text-decoration: none; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ranking { margin: 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.88rem; }
+.ranking li { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+.ranking a { color: var(--text); text-decoration: none; min-width: 0; display: flex; align-items: center; gap: 0.6rem; }
+.ranking img, .ranking .pick-noimg { width: 1.9rem; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 3px; flex: none; background: var(--line); }
+.ranking.is-square img, .ranking.is-square .pick-noimg { aspect-ratio: 1; }
+.rk-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ranking a:hover { color: var(--accent); }
-.ranking span { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ranking .rk-val { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .stat-fact { margin: 0; font-size: 0.92rem; }
 .stat-fact b { color: var(--accent); }
 .stat-fact a { color: var(--text); }
+/* Kacheln mit Cover (bester/schlechtester/ältester/längster Titel) */
+.stat-picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0.75rem; margin-bottom: 1.25rem; }
+.stat-pick { display: grid; grid-template-columns: 4.2rem 1fr; gap: 0.85rem; align-items: center; background: var(--bg-2); border: 1px solid var(--line);
+  border-radius: 10px; padding: 0.65rem; color: var(--text); text-decoration: none; min-width: 0; transition: border-color 0.15s; }
+.chart .stat-pick { background: none; border: 0; padding: 0; }
+.stat-pick:hover { border-color: var(--accent); }
+.stat-pick:hover .pick-title { color: var(--accent); }
+.stat-pick img, .pick-noimg { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 6px; background: var(--line); display: block; }
+.stat-pick.is-square { grid-template-columns: 6rem 1fr; }
+.stat-pick.is-square img { aspect-ratio: 1; }
+.pick-body { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+.pick-label { color: var(--muted); font-size: 0.78rem; }
+.pick-value { font-size: 1.3rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.pick-title { font-weight: 600; font-size: 0.92rem; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.pick-body small { color: var(--muted); font-size: 0.76rem; }
+/* Icons vor Balken: Sender-Kürzel, Genre-Emoji, Flagge */
+.hbars.has-ico li { grid-template-columns: 2.4rem minmax(4.5rem, 8rem) 1fr auto; }
+.ico { font-style: normal; justify-self: center; line-height: 1; }
+.ico-emoji { font-size: 1.05rem; }
+.ico-ch { background: var(--c); color: #fff; font-size: 0.6rem; font-weight: 800; letter-spacing: -0.01em; padding: 0.22rem 0.3rem; border-radius: 4px;
+  min-width: 2.1rem; text-align: center; white-space: nowrap; overflow: hidden; max-width: 2.4rem; }
+.ico-rest { color: var(--muted); }
 .stat-tip { position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none; background: var(--text); color: var(--bg); font-size: 0.8rem; font-weight: 600; padding: 0.3rem 0.55rem; border-radius: 6px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5); }
 @media (max-width: 600px) {
   .stats { padding: 0 1rem 2rem; }
   .hbars li { grid-template-columns: minmax(4rem, 7rem) 1fr auto; }
+  .hbars.has-ico li { grid-template-columns: 2.4rem minmax(4rem, 6.5rem) 1fr auto; }
 }

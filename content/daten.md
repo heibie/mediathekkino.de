@@ -73,7 +73,11 @@ Für Serien gibt es einen eigenen Feed: [mediathekkino.de/feed-serien.xml](feed-
 
 Hörspiel-, Hörbuch- und Kinderreihen, die gerade bei [ARD Sounds](https://www.ardsounds.de) (früher ARD Audiothek) kostenlos stehen – ein Eintrag pro Reihe, so wie ARD Sounds selbst gruppiert, also auch Sammelreihen wie der „ARD Hörspiel-Speicher“ oder der „ARD Radio Tatort“. Die Suche durchsucht auch alle Folgentitel; ein einzelnes Hörspiel findet man so in seiner Reihe, die Treffer stehen dann oben in der Folgenliste. Wertungen gibt es hier keine.
 
-Aufgenommen werden die Reihen der ARD-Sounds-Rubriken „Hörspiel“, „Hörbuch“ und „Für Kinder“ (dort nur erzählende Reihen, keine Quiz- oder Wissenspodcasts) sowie Reihen ohne Rubrik, die sich selbst „Hörspiel“ nennen. Neue Reihen ohne Rubrik erkennt der Datenlauf an den Schlagwörtern ihrer Folgen. „Neue Reihe“ heißt: in den letzten 14 Tagen erstmals aufgetaucht; „Neue Folge“: in den letzten 14 Tagen veröffentlicht. Neue Reihen und Folgen gibt es auch als Feed: [mediathekkino.de/feed-hoerspiele.xml](feed-hoerspiele.xml).
+Aufgenommen werden die Reihen der ARD-Sounds-Rubriken „Hörspiel“, „Hörbuch“ und „Für Kinder“ (dort nur erzählende Reihen, keine Quiz- oder Wissenspodcasts) sowie Reihen ohne Rubrik, die sich selbst „Hörspiel“ oder „Hörbuch“ nennen oder als Lesung erkennbar sind („… liest …“). Neue Reihen ohne Rubrik erkennt der Datenlauf an den Schlagwörtern ihrer Folgen. „Neue Reihe“ heißt: in den letzten 14 Tagen erstmals aufgetaucht; „Neue Folge“: in den letzten 14 Tagen veröffentlicht. Neue Reihen und Folgen gibt es auch als Feed: [mediathekkino.de/feed-hoerspiele.xml](feed-hoerspiele.xml).
+
+### Was zeigt die Statistik?
+
+Die Seite [Statistik](statistik.html) fasst den aktuellen Bestand zusammen: wie viele Stunden Filme, Serien und Hörspiele gerade online sind, verteilt nach Sender, Genre und Produktionsland, dazu einige Spitzenreiter (best- und schlechtestbewertet, ältester, längster Titel). Die Zahlen werden mit jedem Datenlauf neu berechnet und beziehen sich nur auf das, was hier gelistet ist – nicht auf das gesamte Mediathek-Angebot. Bei „schlechtestbewertet“ zählen unter den Filmen nur solche mit mindestens 1.000 IMDb-Stimmen. Die Kennzahlen gibt es auch als [data/stats.json](data/stats.json).
 
 ### Gibt es die Daten zu einem Film oder einer Serie maschinenlesbar?
 

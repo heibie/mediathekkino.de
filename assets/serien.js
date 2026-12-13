@@ -18,7 +18,7 @@
   const list = $('.film-list');
   const backdrop = $('.backdrop-img');
 
-  const state = { all: [], items: [], current: 0, min: 0, sort: 'rating', channels: new Set(), genres: new Set(), countries: new Set(), q: '', ivo: false };
+  const state = { all: [], items: [], current: 0, min: 0, sort: 'new', channels: new Set(), genres: new Set(), countries: new Set(), q: '', ivo: false };
   const score = (s) => s.imdb_rating ?? (s.tmdb_rating - 0.3);
 
   // Folgen bei den gewählten Sendern

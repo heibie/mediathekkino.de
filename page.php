@@ -137,7 +137,7 @@ header('Content-Type: text/html; charset=utf-8');
 
 <footer class="site-footer">
   <nav class="footer-nav" aria-label="Seiten">
-<?= $nav('./', 'Filme', false) . $nav('daten.html', 'Daten &amp; FAQ', $slug === 'daten') . $nav('impressum.html', 'Impressum', $slug === 'impressum') . $nav('impressum.html#datenschutz', 'Datenschutz', false) ?>
+<?= $nav('./', 'Filme', false) . $nav('serien.html', 'Serien', false) . $nav('hoerspiele.html', 'Hörspiele', false) . $nav('statistik.html', 'Statistik', false) . $nav('daten.html', 'Daten &amp; FAQ', $slug === 'daten') . $nav('impressum.html', 'Impressum', $slug === 'impressum') . $nav('impressum.html#datenschutz', 'Datenschutz', false) ?>
     <a href="feed.xml" title="Neue Filme per RSS abonnieren">RSS Filme</a>
     <a href="feed-serien.xml" title="Neue Serienfolgen per RSS abonnieren">RSS Serien</a>
     <a href="feed-hoerspiele.xml" title="Neue Hörspiele per RSS abonnieren">RSS Hörspiele</a>
