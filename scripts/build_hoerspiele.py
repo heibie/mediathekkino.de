@@ -35,6 +35,7 @@ FRESH = 14 * 86400        # „Neue Reihe“ / „Neue Folge“
 HEAD_RECHECK = 3 * 86400  # überfällige MP3s höchstens alle 3 Tage erneut prüfen
 # Schlagwörter an Folgen, die auf Hörspiel/Hörbuch deuten (Erkennung neuer, nicht einsortierter Reihen)
 KW = re.compile(r"hörspiel|hörbuch|lesung|hörspielserie", re.I)
+LIEST = re.compile(r"\S \bliest\b \S", re.I)   # Folgentitel „X liest „Y“ …“ (Lesungen ohne Schlagwort)
 # automatisch aufnehmen nur bei echtem Hörspiel-Schlagwort („Hörbuch“ steht auch an Buchkritiken)
 KW_AUTO = re.compile(r"^(die )?hörspiel(e|serie)?$", re.I)
 AUTO_SHARE = 0.5          # Anteil so verschlagworteter Folgen, ab dem eine Reihe automatisch aufgenommen wird
@@ -110,7 +111,8 @@ def sets(state):
     """Alle Reihen aus mehreren Quellen, je mit Herkunft (bestimmt später die Art):
     1. Spalte editorialCategoryId = Hörspiel (so war es im ersten Wurf – erfasst nur einen Teil),
     2. Kategorie-Zuordnung über die Verknüpfungstabelle (Hörspiel, Hörbuch, Für Kinder),
-    3. Reihen ganz ohne Kategorie, die im Titel/Teaser „Hörspiel“ sagen (z. B. Babylon Berlin, Erdsee),
+    3. Reihen ganz ohne Kategorie, die im Titel/Teaser „Hörspiel“ sagen (z. B. Babylon Berlin, Erdsee)
+       oder im Titel „… liest …“/„Hörbuch“ (MDR-Lesungen wie „Katharina Thalbach liest …“),
     4. EXTRA_SETS."""
     out = {}
 
@@ -136,7 +138,8 @@ def sets(state):
     off = 0
     while True:
         d = gql("""query($o: Int) { programSets(filter: {editorialCategoryId: {isNull: true}, numberOfElements: {greaterThan: 0},
-            or: [{title: {includesInsensitive: "hörspiel"}}, {synopsis: {includesInsensitive: "hörspiel"}}]},
+            or: [{title: {includesInsensitive: "hörspiel"}}, {synopsis: {includesInsensitive: "hörspiel"}},
+                {title: {includesInsensitive: " liest "}}, {title: {includesInsensitive: "hörbuch"}}]},
             first: 100, offset: $o) { nodes { %s } } }""" % SET_FIELDS, {"o": off})
         n = d["programSets"]["nodes"]
         add(n, "ohne")
@@ -167,7 +170,7 @@ def discover(state, known):
         for i in n:
             ps = i.get("programSet") or {}
             kws = [k for k in (i.get("keywords") or []) if isinstance(k, str)]
-            if ps.get("id") and ps["id"] not in known and ps["id"] not in BLOCK_SETS and any(KW.search(k) for k in kws):
+            if ps.get("id") and ps["id"] not in known and ps["id"] not in BLOCK_SETS and (any(KW.search(k) for k in kws) or LIEST.search(i["title"] or "")):
                 hits.setdefault(ps["id"], {"title": ps["title"], "example": i["title"]})
         if len(n) < 100 or off > 5000:
             break
