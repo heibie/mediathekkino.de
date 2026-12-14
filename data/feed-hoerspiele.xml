@@ -6,8 +6,17 @@
   <atom:link href="https://mediathekkino.de/feed-hoerspiele.xml" rel="self" type="application/rss+xml"/>
   <description>Neue Hörspiel-, Hörbuch- und Kinderreihen und neue Folgen bei ARD Sounds.</description>
   <language>de-de</language>
-  <lastBuildDate>Mon, 14 Dec 2026 15:51:28 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 17:39:30 GMT</lastBuildDate>
   <ttl>360</ttl>
+  <item>
+    <title>Neue Reihe: Junk – 1 Folge · NDR Kultur</title>
+    <link>https://mediathekkino.de/hoerspiele.html#reihe=r11669167</link>
+    <guid isPermaLink="false">mediathekkino-hoerspiel-reihe-r11669167</guid>
+    <pubDate>Mon, 14 Dec 2026 07:30:00 GMT</pubDate>
+    <category>Hörbuch/Lesung</category>
+    <enclosure url="https://ndr-podcast.ard-mcdn.de/progressive/2026/1205/AU-20261205-1057-0700.mp3" type="audio/mpeg" length="0"/>
+    <description>&lt;p&gt;&lt;img src="https://api.ardmediathek.de/image-service/images/urn:ard:image:854edcff25dcd5b4?w=400&amp;amp;ch=f66a92ccb9842b6e" alt="" width="400"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Hörbuch/Lesung · Junk · NDR Kultur&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Ein medizinischer Verdacht, sieben Tage Wartezeit, ein voller Keller: Eine Frau steigt hinab, um Ballast loszuwerden. Zwischen Gerümpel und Erinnerungen macht sie eine Expedition durch ihr ganzes Leben. Chantal Busse liest den Roman von Ilona Hartmann.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Ilona Hartmann: Junk – 4 h 13 min · bis 13.03.2027 – &lt;a href="https://www.ardsounds.de/episode/urn:ard:episode:c1fedea4dbfc331b/"&gt;ARD Sounds&lt;/a&gt; · &lt;a href="https://ndr-podcast.ard-mcdn.de/progressive/2026/1205/AU-20261205-1057-0700.mp3"&gt;MP3&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/hoerspiele.html#reihe=r11669167"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.ardsounds.de/sendung/junk/urn:ard:show:5800098841b284ea/"&gt;Reihe bei ARD Sounds&lt;/a&gt;&lt;/p&gt;</description>
+  </item>
   <item>
     <title>Die Kur-Oase – 2 neue Folgen · NDR 2</title>
     <link>https://mediathekkino.de/hoerspiele.html#reihe=r94764946</link>

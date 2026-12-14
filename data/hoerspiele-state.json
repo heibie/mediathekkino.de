@@ -60,6 +60,12 @@
 "title": "Nach der Sonne schauen",
 "via": "/rubrik/hoerbuch-108/"
 },
+"11669167": {
+"force": "hoerbuch",
+"found": 1797269810,
+"title": "Junk",
+"via": "/rubrik/hoerbuch-108/"
+},
 "12678039": {
 "force": "hoerbuch",
 "found": 1797263269,
@@ -9421,7 +9427,7 @@ true
 true
 ]
 },
-"last_scan": 1797263307,
+"last_scan": 1797269812,
 "page_targets": {
 "urn:ard:episode:02e2c3207e8a1ab4": "15623793",
 "urn:ard:episode:03cf4d7dab9bc58c": "15623793",
@@ -9514,6 +9520,7 @@ true
 "urn:ard:show:5577e5b310ffa490": "15643483",
 "urn:ard:show:5700e6081dd07c1f": "95422134",
 "urn:ard:show:570e67b2b6bd7284": "12180991",
+"urn:ard:show:5800098841b284ea": "11669167",
 "urn:ard:show:5957e5e5eb2270e7": "83904916",
 "urn:ard:show:599a05a8ad2e312a": "13556565",
 "urn:ard:show:5a79c3170c20c2f5": "10691043",
@@ -9681,6 +9688,7 @@ true
 "11589119": 1796180400,
 "11618833": 1796023800,
 "11657653": 1797145440,
+"11669167": 1797233400,
 "12025219": 1666834582,
 "12094761": 1668726110,
 "12111619": 1609435800,
