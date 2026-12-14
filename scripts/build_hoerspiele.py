@@ -8,8 +8,9 @@ Quelle: inoffizielle, offene GraphQL-Schnittstelle https://api.ardaudiothek.de/g
 - Reihen aus den Kategorien Hörspiel, Hörbuch und Für Kinder (erzählende Reihen), Reihen ohne
   Kategorie mit „Hörspiel“ im Titel/Teaser und EXTRA_SETS – siehe sets(). Reine Podcasts über
   Hörspiele/Fernsehen (NON_FICTION) bleiben draußen.
-- Dazu die Reihen aus den kuratierten ARD-Sounds-Sammlungen (COLLECTIONS, z. B. „Unsere besten
-  Hörbücher“) – fängt Lesungen ohne Kategorie und ohne Schlagwort ab (z. B. MDR-KULTUR-Romanlesungen).
+- Dazu die Reihen von redaktionellen Seiten auf ardsounds.de (PAGES): Rubriken Hörspiel/Hörbuch (Block
+  „Alle Podcasts dieser Rubrik“) und kuratierte Sammlungen – fängt Lesungen und Serien ohne Kategorie und
+  ohne Schlagwort ab (z. B. MDR-KULTUR-Romanlesungen).
 - Ein Eintrag pro Reihe (wie ARD Sounds selbst gruppiert), Folgen ggf. nach Staffel; Trailer u. ä. raus.
   Die Folgentitel landen in der Liste („eps“), damit die Suche einzelne Hörspiele findet.
 - Art: Hörspiel, Hörbuch/Lesung oder Für Kinder (classify), Genre aus dem Reihentitel (GENRES).
@@ -97,7 +98,8 @@ def gql(query, variables=None):
 
 # Reihen ohne passende Kategorie, die trotzdem dazugehören (von Hand gepflegt)
 EXTRA_SETS = {"16621741": "hoerspiel",   # Hologrammatica (Deutschlandfunk)
-              "16623977": "hoerbuch"}    # Die Odyssee erzählt von Meike Rötzer
+              "16623977": "hoerbuch",    # Die Odyssee erzählt von Meike Rötzer
+              "11370393": "hoerbuch"}    # Christine Wunnicke: „Selig & Boggs“ (MDR KULTUR, in keiner Rubrik)
 # aus „Für Kinder“ nur erzählende Reihen (keine Quiz-, Nachrichten-, Wissens- oder Musik-Podcasts)
 KIDS_FICTION = re.compile(r"hörspiel|geschichte|märchen|ohrenbär|betthupferl|pumuckl|krümel|sandmännchen|"
                           r"gute nacht mit der maus|maus zum hören|magisches tagebuch|camp in der wildnis|"
@@ -105,11 +107,17 @@ KIDS_FICTION = re.compile(r"hörspiel|geschichte|märchen|ohrenbär|betthupferl|
 SET_FIELDS = "id title synopsis sharingUrl image { url1X1 } numberOfElements publicationService { title }"
 
 
-# Kuratierte Sammlungen auf ardsounds.de (je ~10 Folgen-Teaser, wechseln laufend) → Art. Jede Reihe, die dort
-# einmal auftaucht, wird dauerhaft aufgenommen (state["discovered"], via collections()). Die API kennt die
-# Sammlungen nicht, daher Webseite (Next.js-JSON) → Folgenseite (Sendungs-URN) → programSets.coreId.
-COLLECTIONS = {"hoerbuecher-entdecken-102": "hoerbuch",
-               "premium-hoerspiele-102": "hoerspiel"}
+# Redaktionelle Seiten auf ardsounds.de → (nur dieser Block | None = alle Blöcke, Art | None = classify).
+# Jede Reihe, die dort einmal auftaucht, wird dauerhaft aufgenommen (state["discovered"], via pages()).
+# Die GraphQL-API kennt diese Seiten nicht: Webseite (Next.js-JSON) → weitere Teaser-Seiten über die
+# Playout-API → Sendungs-URN (bei Folgen-Teasern von der Folgenseite) → programSets.coreId.
+# Bei den Rubriken nur „Alle Podcasts dieser Rubrik“: die übrigen Blöcke mischen Buch-Talks, Dokus u. ä. bei.
+PAGES = {"/rubrik/hoerspiel-112/": ("Alle Podcasts dieser Rubrik", None),
+         "/rubrik/hoerbuch-108/": ("Alle Podcasts dieser Rubrik", "hoerbuch"),
+         "/sammlung/hoerbuecher-entdecken-102/": (None, "hoerbuch"),
+         "/sammlung/premium-hoerspiele-102/": (None, "hoerspiel"),
+         "/sammlung/hoerspielklassiker-fuer-kinder-114/": (None, "kinder")}
+PLAYOUT = "https://api.ard.de/playout-api/v2/widgets/"
 # Reihen, die die Schlagwort-Erkennung nie aufnehmen soll (von Hand gepflegt, z. B. nach Issue-Prüfung)
 BLOCK_SETS = {"13325511"}   # Tigerenten Club – Die Hör-Spiel-Show (Quizshow, als Hörspiel verschlagwortet)
 
@@ -161,49 +169,66 @@ def sets(state):
     return [x for x in out.values() if x["id"] not in BLOCK_SETS]
 
 
-def collections(state, known):
-    """Reihen aus den kuratierten Sammlungen (COLLECTIONS) in state["discovered"] übernehmen.
-    Folge → Reihe wird in state["collection_eps"] gemerkt, damit jede Folgenseite nur einmal geladen wird."""
+def pages(state, known):
+    """Reihen von den redaktionellen Seiten (PAGES) in state["discovered"] übernehmen.
+    Teaser-Ziel → Reihen-ID wird in state["page_targets"] gemerkt (jede Folgenseite nur einmal laden)."""
     disc = state.setdefault("discovered", {})
-    eps = state.setdefault("collection_eps", {})
-    for slug, kind in COLLECTIONS.items():
+    targets = state.setdefault("page_targets", {})
+    state.pop("collection_eps", None)
+    for path, (only, kind) in PAGES.items():
         try:
-            h = S.get(f"https://www.ardsounds.de/sammlung/{slug}/", timeout=60).text
+            h = S.get("https://www.ardsounds.de" + path, timeout=60).text
             data = json.loads(re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', h, re.S).group(1))
             widgets = data["props"]["pageProps"]["initialData"]["widgets"]
         except Exception as e:      # Seite umgebaut o. ä. – kein Grund, den ganzen Lauf abzubrechen
-            log(f"Sammlung {slug} nicht lesbar:", e)
+            log(f"Seite {path} nicht lesbar:", e)
             continue
-        new = 0
+        seen, new = 0, 0
         for w in widgets:
-            tz = w.get("teasers") or []
-            if (w.get("teaserPaging") or {}).get("count", 0) > len(tz):
-                log(f"Sammlung {slug}: nur {len(tz)} von {w['teaserPaging']['count']} Einträgen gelesen")
+            if only and w.get("title") != only:
+                continue
+            tz, paging, n = list(w.get("teasers") or []), w.get("teaserPaging") or {}, 1
+            try:
+                while paging and n * paging.get("pageSize", 24) < paging.get("count", 0) and n < 20:
+                    d = S.get(f"{PLAYOUT}{w['id']}?embedded=all&teaserPageNumber={n}", timeout=60,
+                              headers={"X-ARD-User-Agent": "AS Web/4.8.4"}).json()
+                    tz += d.get("teasers") or []
+                    n += 1
+            except (requests.RequestException, ValueError) as e:
+                log(f"Seite {path}: Blättern abgebrochen:", e)
             for t in tz:
-                url = (t.get("target") or {}).get("url") or ""
-                if not url:
+                tg = t.get("target") or {}
+                pid, url = tg.get("pageId") or "", tg.get("url") or ""
+                if t.get("teaserType") not in ("showTeaser", "episodeTeaser") or not pid:
                     continue
-                if url not in eps:
-                    try:
-                        page = S.get("https://www.ardsounds.de" + url, timeout=60).text
-                    except requests.RequestException as e:
-                        log(f"Sammlung {slug}: {url} nicht ladbar:", e)
-                        continue
+                seen += 1
+                if pid not in targets:
+                    urns = [pid] if pid.startswith("urn:ard:show:") else []
+                    if not urns:
+                        try:
+                            urns = list(dict.fromkeys(re.findall(r"urn:ard:show:[0-9a-f]+",
+                                                                 S.get("https://www.ardsounds.de" + url, timeout=60).text)))
+                        except requests.RequestException as e:
+                            log(f"Seite {path}: {url} nicht ladbar:", e)
+                            continue
                     sid = None
-                    for urn in dict.fromkeys(re.findall(r"urn:ard:show:[0-9a-f]+", page)):
-                        n = gql("""query($u: String!) { programSets(filter: {coreId: {equalTo: $u}}, first: 1) {
+                    for urn in urns:
+                        nodes = gql("""query($u: String!) { programSets(filter: {coreId: {equalTo: $u}}, first: 1) {
                             nodes { id } } }""", {"u": urn})["programSets"]["nodes"]
-                        if n:
-                            sid = n[0]["id"]
+                        if nodes:
+                            sid = nodes[0]["id"]
                             break
-                    eps[url] = sid
-                sid = eps[url]
+                    targets[pid] = sid
+                sid = targets[pid]
                 if sid and sid not in known and sid not in disc and sid not in BLOCK_SETS:
-                    disc[sid] = {"title": (t.get("show") or {}).get("title") or t.get("title"),
-                                 "found": int(time.time()), "via": slug, "force": kind}
+                    title = (t.get("show") or {}).get("title") or t.get("title") or ""
+                    if title in NON_FICTION:
+                        continue
+                    k = kind if not (kind == "hoerbuch" and "hörspiel" in title.lower()) else None
+                    disc[sid] = {"title": title, "found": int(time.time()), "via": path, "force": k}
                     new += 1
-                    log(f"Neue Reihe aus Sammlung {slug}: {disc[sid]['title']}")
-        log(f"Sammlung {slug}: {sum(len(w.get('teasers') or []) for w in widgets)} Einträge, {new} neue Reihen")
+                    log(f"Neue Reihe von {path}: {title}")
+        log(f"Seite {path}: {seen} Einträge, {new} neue Reihen")
 
 
 def discover(state, known):
@@ -465,7 +490,7 @@ def finish(w):
 def main():
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
     ss = sets(state)
-    collections(state, {x["id"] for x in ss})
+    pages(state, {x["id"] for x in ss})
     discover(state, {x["id"] for x in ss} | set(state.get("discovered", {})))
     if any(k not in {x["id"] for x in ss} for k in state.get("discovered", {})):
         ss = sets(state)      # frisch entdeckte Reihen gleich mitnehmen
