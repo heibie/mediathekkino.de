@@ -8,6 +8,8 @@ Quelle: inoffizielle, offene GraphQL-Schnittstelle https://api.ardaudiothek.de/g
 - Reihen aus den Kategorien Hörspiel, Hörbuch und Für Kinder (erzählende Reihen), Reihen ohne
   Kategorie mit „Hörspiel“ im Titel/Teaser und EXTRA_SETS – siehe sets(). Reine Podcasts über
   Hörspiele/Fernsehen (NON_FICTION) bleiben draußen.
+- Dazu die Reihen aus den kuratierten ARD-Sounds-Sammlungen (COLLECTIONS, z. B. „Unsere besten
+  Hörbücher“) – fängt Lesungen ohne Kategorie und ohne Schlagwort ab (z. B. MDR-KULTUR-Romanlesungen).
 - Ein Eintrag pro Reihe (wie ARD Sounds selbst gruppiert), Folgen ggf. nach Staffel; Trailer u. ä. raus.
   Die Folgentitel landen in der Liste („eps“), damit die Suche einzelne Hörspiele findet.
 - Art: Hörspiel, Hörbuch/Lesung oder Für Kinder (classify), Genre aus dem Reihentitel (GENRES).
@@ -103,6 +105,11 @@ KIDS_FICTION = re.compile(r"hörspiel|geschichte|märchen|ohrenbär|betthupferl|
 SET_FIELDS = "id title synopsis sharingUrl image { url1X1 } numberOfElements publicationService { title }"
 
 
+# Kuratierte Sammlungen auf ardsounds.de (je ~10 Folgen-Teaser, wechseln laufend) → Art. Jede Reihe, die dort
+# einmal auftaucht, wird dauerhaft aufgenommen (state["discovered"], via collections()). Die API kennt die
+# Sammlungen nicht, daher Webseite (Next.js-JSON) → Folgenseite (Sendungs-URN) → programSets.coreId.
+COLLECTIONS = {"hoerbuecher-entdecken-102": "hoerbuch",
+               "premium-hoerspiele-102": "hoerspiel"}
 # Reihen, die die Schlagwort-Erkennung nie aufnehmen soll (von Hand gepflegt, z. B. nach Issue-Prüfung)
 BLOCK_SETS = {"13325511"}   # Tigerenten Club – Die Hör-Spiel-Show (Quizshow, als Hörspiel verschlagwortet)
 
@@ -146,12 +153,57 @@ def sets(state):
         if len(n) < 100:
             break
         off += 100
-    extra = {**{k: None for k in state.get("discovered", {})}, **EXTRA_SETS}
+    extra = {**{k: (v or {}).get("force") for k, v in state.get("discovered", {}).items()}, **EXTRA_SETS}
     d = gql("query($ids: [String!]!) { programSetsByIdsList(ids: $ids) { %s } }" % SET_FIELDS, {"ids": list(extra)})
     for n in d.get("programSetsByIdsList") or []:
         add([n], "extra" if n["id"] in EXTRA_SETS else "auto")
-        out[n["id"]]["force"] = EXTRA_SETS.get(n["id"])
+        out[n["id"]]["force"] = extra.get(n["id"])
     return [x for x in out.values() if x["id"] not in BLOCK_SETS]
+
+
+def collections(state, known):
+    """Reihen aus den kuratierten Sammlungen (COLLECTIONS) in state["discovered"] übernehmen.
+    Folge → Reihe wird in state["collection_eps"] gemerkt, damit jede Folgenseite nur einmal geladen wird."""
+    disc = state.setdefault("discovered", {})
+    eps = state.setdefault("collection_eps", {})
+    for slug, kind in COLLECTIONS.items():
+        try:
+            h = S.get(f"https://www.ardsounds.de/sammlung/{slug}/", timeout=60).text
+            data = json.loads(re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', h, re.S).group(1))
+            widgets = data["props"]["pageProps"]["initialData"]["widgets"]
+        except Exception as e:      # Seite umgebaut o. ä. – kein Grund, den ganzen Lauf abzubrechen
+            log(f"Sammlung {slug} nicht lesbar:", e)
+            continue
+        new = 0
+        for w in widgets:
+            tz = w.get("teasers") or []
+            if (w.get("teaserPaging") or {}).get("count", 0) > len(tz):
+                log(f"Sammlung {slug}: nur {len(tz)} von {w['teaserPaging']['count']} Einträgen gelesen")
+            for t in tz:
+                url = (t.get("target") or {}).get("url") or ""
+                if not url:
+                    continue
+                if url not in eps:
+                    try:
+                        page = S.get("https://www.ardsounds.de" + url, timeout=60).text
+                    except requests.RequestException as e:
+                        log(f"Sammlung {slug}: {url} nicht ladbar:", e)
+                        continue
+                    sid = None
+                    for urn in dict.fromkeys(re.findall(r"urn:ard:show:[0-9a-f]+", page)):
+                        n = gql("""query($u: String!) { programSets(filter: {coreId: {equalTo: $u}}, first: 1) {
+                            nodes { id } } }""", {"u": urn})["programSets"]["nodes"]
+                        if n:
+                            sid = n[0]["id"]
+                            break
+                    eps[url] = sid
+                sid = eps[url]
+                if sid and sid not in known and sid not in disc and sid not in BLOCK_SETS:
+                    disc[sid] = {"title": (t.get("show") or {}).get("title") or t.get("title"),
+                                 "found": int(time.time()), "via": slug, "force": kind}
+                    new += 1
+                    log(f"Neue Reihe aus Sammlung {slug}: {disc[sid]['title']}")
+        log(f"Sammlung {slug}: {sum(len(w.get('teasers') or []) for w in widgets)} Einträge, {new} neue Reihen")
 
 
 def discover(state, known):
@@ -286,6 +338,10 @@ GENERIC = re.compile(r"^(hörspiel|krimi hörspiel|lesungen|hörspielzeit|kurz u
 def series_title(t):
     """„Kein Mucks! – Der Krimi-Podcast mit …“ → „Kein Mucks!“; „Jane Eyre - WDR 5 Hörbuch“ → „Jane Eyre“."""
     short = re.split(r"\s+[-–|]\s+", t)[0].strip()
+    # Untertitel stand innerhalb der Anführungszeichen (Anja Rützel: "Schlafende Hunde – Berühmte …") → schließen
+    for o, c in (('"', '"'), ("„", "“"), ("»", "«")):
+        if (short.count(o) - short.count(c) == 1) if o != c else short.count(o) % 2:
+            short += c
     return short if len(short) >= 3 else t
 
 
@@ -409,7 +465,8 @@ def finish(w):
 def main():
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
     ss = sets(state)
-    discover(state, {x["id"] for x in ss})
+    collections(state, {x["id"] for x in ss})
+    discover(state, {x["id"] for x in ss} | set(state.get("discovered", {})))
     if any(k not in {x["id"] for x in ss} for k in state.get("discovered", {})):
         ss = sets(state)      # frisch entdeckte Reihen gleich mitnehmen
     log(f"Reihen: {len(ss)} (" + ", ".join(f"{k}: {sum(1 for x in ss if k in x['src'])}" for k in ("hoerspiel", "hoerbuch", "kinder", "ohne", "extra")) + ")")
