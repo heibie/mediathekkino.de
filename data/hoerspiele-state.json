@@ -2678,10 +2678,6 @@ true
 1797103079,
 true
 ],
-"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/11/11/60083b32-9ac0-441b-a608-8ff3b9b49c46/60083b32-9ac0-441b-a608-8ff3b9b49c46_MP3-128.mp3": [
-1797103079,
-true
-],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/11/12/18914456-6856-43aa-a17f-79e569b72114/18914456-6856-43aa-a17f-79e569b72114_MP3-128.mp3": [
 1797103079,
 true
@@ -3046,12 +3042,20 @@ true
 1797103079,
 true
 ],
+"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/02/25b73023-e544-4b56-a6b0-ee5ec0fa5a03/25b73023-e544-4b56-a6b0-ee5ec0fa5a03_MP3-128.mp3": [
+1797356480,
+true
+],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/03/89cdd9a6-8064-4591-b751-19b2d898b42e/89cdd9a6-8064-4591-b751-19b2d898b42e_MP3-128.mp3": [
 1797263486,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/03/8b5303bd-3c69-4e6c-b40f-4a2850195127/8b5303bd-3c69-4e6c-b40f-4a2850195127_MP3-128.mp3": [
 1797192631,
+true
+],
+"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/08/c7eb643c-351e-4e9b-8077-4a5fdaf8b3b4/c7eb643c-351e-4e9b-8077-4a5fdaf8b3b4_MP3-128.mp3": [
+1797356480,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/10/4311e3fa-3358-423a-b018-c913a4ce9f16/4311e3fa-3358-423a-b018-c913a4ce9f16_MP3-160.mp3": [
@@ -3062,8 +3066,20 @@ true
 1797103079,
 true
 ],
+"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/14/11be28ac-7687-44e5-aa2d-2c5a0d1da721/11be28ac-7687-44e5-aa2d-2c5a0d1da721_MP3-160.mp3": [
+1797356480,
+true
+],
+"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/14/33dee11c-e02c-4fc1-8f26-f1ff25b92a17/33dee11c-e02c-4fc1-8f26-f1ff25b92a17_MP3-160.mp3": [
+1797356480,
+true
+],
 "https://wdrmedien-a.akamaihd.net/medp/ondemand/weltweit/fsk0/280/2802720/2802720_48398238.mp3": [
 1797103079,
+true
+],
+"https://wdrmedien-a.akamaihd.net/medp/ondemand/weltweit/fsk0/303/3032873/3032873_55131063.mp3": [
+1797356480,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/ondemand/weltweit/fsk0/335/3354090/3354090_63824926.mp3": [
@@ -6182,12 +6198,12 @@ false
 1797103079,
 false
 ],
-"https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/303/3032873/maushoerspielkurz_2023-12-13_lukaunddasmagischetheatersowaswiefreunde_diemaus.mp3": [
-1797149302,
-false
+"https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/303/3032874/maushoerspielkurz_2023-12-14_lukaunddasmagischetheaterwennallestraurigist1424_diemaus.mp3": [
+1797356480,
+true
 ],
-"https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/303/3032874/maushoerspielkurz_2023-12-14_lukaunddasmagischetheaterwennallestraurigist_diemaus.mp3": [
-1797263486,
+"https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/303/3032877/maushoerspielkurz_2023-12-15_lukaunddasmagischetheaterhausarrest_diemaus.mp3": [
+1797356480,
 false
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/303/3034033/wdrhoerspiel_2023-12-02_primaladonnaopernminiaturuebervierdiven_wdronline.mp3": [
@@ -8866,10 +8882,6 @@ true
 1797103079,
 true
 ],
-"https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/340/3407454/3407454_65228206.mp3": [
-1797103079,
-true
-],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/340/3408242/3408242_65248001.mp3": [
 1797103079,
 true
@@ -9423,7 +9435,7 @@ true
 true
 ]
 },
-"last_scan": 1797289253,
+"last_scan": 1797356316,
 "page_targets": {
 "urn:ard:episode:02e2c3207e8a1ab4": "15623793",
 "urn:ard:episode:03cf4d7dab9bc58c": "15623793",
@@ -9641,7 +9653,8 @@ true
 "11669167",
 "16745007",
 "24758936",
-"43851996"
+"43851996",
+"70745940"
 ],
 "sets": {
 "10004765": 1326484980,
