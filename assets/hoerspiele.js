@@ -185,17 +185,23 @@
       search.value = c.dataset.q;
       search.dispatchEvent(new Event('input'));
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      document.body.classList.remove('panel-open');
+      closePanel();
       return;
     }
   });
 
   // Steuerung
   const currentId = () => state.items[state.current]?.id;
-  $('.panel-close').addEventListener('click', () => document.body.classList.remove('panel-open'));
+  // Detail-Overlay (mobil) schliessen: auch den #-Anker der Detailansicht aus der URL nehmen
+  function closePanel() {
+    if (!document.body.classList.contains('panel-open')) return;
+    document.body.classList.remove('panel-open');
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  }
+  $('.panel-close').addEventListener('click', () => closePanel());
   document.addEventListener('keydown', (e) => {
     if (e.target.closest('input, textarea')) return;
-    if (e.key === 'Escape') document.body.classList.remove('panel-open');
+    if (e.key === 'Escape') closePanel();
     const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
     if (step && (e.target === document.body || e.target.closest('.film-list'))) {
       e.preventDefault();
