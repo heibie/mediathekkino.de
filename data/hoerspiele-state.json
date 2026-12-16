@@ -143,6 +143,11 @@
 "found": 1797263284,
 "title": "„Die Summe aller Dinge“ von Oliver Bottini",
 "via": "/rubrik/hoerbuch-108/"
+},
+"71960296": {
+"found": 1797437530,
+"share": 1.0,
+"title": "Unter Büchern mit Katrin Schumacher"
 }
 },
 "heads": {
@@ -310,12 +315,24 @@ true
 1797384700,
 true
 ],
+"https://hr-progressive.ard-mcdn.de/odinson/grosse-geschichten-ard-literatur-hoerspiele/20de442b-ab5d-4a75-8984-4b7d07303cff/0d66b960-9ea3-45da-b251-222f4c62ea28/20de442b-ab5d-4a75-8984-4b7d07303cff_107186863_1796728035059.mp3": [
+1797437718,
+true
+],
 "https://hr-progressive.ard-mcdn.de/odinson/grosse-geschichten-ard-literatur-hoerspiele/21b59fa8-0556-4b18-aee2-4dcd824791b6/58547074-761e-4c54-9e73-c5cb0cd24ab4/21b59fa8-0556-4b18-aee2-4dcd824791b6_106029828_1785766757091.mp3": [
 1797384700,
 true
 ],
+"https://hr-progressive.ard-mcdn.de/odinson/grosse-geschichten-ard-literatur-hoerspiele/8d01066a-4687-4fa6-b38b-f5fbb2e7eb57/18f6b5c4-5736-434b-b23d-adea3fb7c6ca/8d01066a-4687-4fa6-b38b-f5fbb2e7eb57_107186535_1796728018621.mp3": [
+1797437718,
+true
+],
 "https://hr-progressive.ard-mcdn.de/odinson/grosse-geschichten-ard-literatur-hoerspiele/d17ca4c1-4959-41b1-b2c9-65aebcd5fa96/49e2798f-ad33-465a-8696-6cdeaab6ee9b/d17ca4c1-4959-41b1-b2c9-65aebcd5fa96_106029602_1785766717044.mp3": [
 1797384700,
+true
+],
+"https://hr-progressive.ard-mcdn.de/odinson/grosse-geschichten-ard-literatur-hoerspiele/e1e3a0bc-309e-4b5f-97bc-516cb302c387/f2c8e364-9f5c-46d8-878b-fc6be6186c45/e1e3a0bc-309e-4b5f-97bc-516cb302c387_107186921_1796728057386.mp3": [
+1797437718,
 true
 ],
 "https://hr-progressive.ard-mcdn.de/odinson/hr2-hoerspiel/44a20fce-0874-433a-81d6-3ca19d7bd01b/438df3a5-9279-44c9-9421-80a181b39f26/44a20fce-0874-433a-81d6-3ca19d7bd01b_105867187_1778685973344.mp3": [
@@ -835,10 +852,6 @@ true
 true
 ],
 "https://mediandr-a.akamaihd.net/progressive/2024/1204/AU-20241204-1424-3500.mp3": [
-1797384700,
-true
-],
-"https://mediandr-a.akamaihd.net/progressive/2024/1216/AU-20241216-0919-0800.mp3": [
 1797384700,
 true
 ],
@@ -1372,6 +1385,10 @@ true
 ],
 "https://ondemand.unified.mdr.de/mdr/audio/weltweit/2017/09/29/mdrde-ed173a9f-92be-4aec-b600-e50e2379f8f0.mp3128.mp3": [
 1797384700,
+true
+],
+"https://ondemand.unified.mdr.de/mdr/audio/weltweit/2025/07/31/mdrde-c7233cfd-0276-4d28-af69-cbbb5259ae08.mp3128.mp3": [
+1797437718,
 true
 ],
 "https://swr-dl.ard-mcdn.de/swr/swrkultur/hoerspiel/podcast/ismael-und-seine-freunde-teil-1-nennt-mich-nicht-ismael.mp3": [
@@ -2694,10 +2711,6 @@ true
 1797384700,
 true
 ],
-"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/11/12/f6031e7c-9bc2-4eb3-afd7-538b4671e0df/f6031e7c-9bc2-4eb3-afd7-538b4671e0df_MP3-128.mp3": [
-1797384700,
-true
-],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/11/13/176edb0a-00bb-4b65-baeb-d0dd43f96e5f/176edb0a-00bb-4b65-baeb-d0dd43f96e5f_MP3-160.mp3": [
 1797384700,
 true
@@ -3054,12 +3067,16 @@ true
 1797192631,
 true
 ],
+"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/08/70c49524-0a17-4635-9e25-8f7b342fa1c2/70c49524-0a17-4635-9e25-8f7b342fa1c2_MP3-128.mp3": [
+1797437718,
+true
+],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/08/c7eb643c-351e-4e9b-8077-4a5fdaf8b3b4/c7eb643c-351e-4e9b-8077-4a5fdaf8b3b4_MP3-128.mp3": [
 1797356480,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/10/4311e3fa-3358-423a-b018-c913a4ce9f16/4311e3fa-3358-423a-b018-c913a4ce9f16_MP3-160.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/10/f452b9b1-6aeb-4ff1-a178-a339c23ef991/f452b9b1-6aeb-4ff1-a178-a339c23ef991_MP3-160.mp3": [
@@ -3084,6 +3101,10 @@ true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/ondemand/weltweit/fsk0/303/3032873/3032873_55131063.mp3": [
 1797356480,
+true
+],
+"https://wdrmedien-a.akamaihd.net/medp/ondemand/weltweit/fsk0/303/3032878/3032878_55131116.mp3": [
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/ondemand/weltweit/fsk0/335/3354090/3354090_63824926.mp3": [
@@ -4863,199 +4884,199 @@ true
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2733565/wdr5adambedehoerbuch_2022-05-31_adambedetrailer_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2734484/wdr5adambedehoerbuch_2022-06-06_adambedefolge2_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2734485/wdr5adambedehoerbuch_2022-06-06_adambedefolge1_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2734486/wdr5adambedehoerbuch_2022-06-06_adambedefolge3_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2734487/wdr5adambedehoerbuch_2022-06-06_adambedefolge4_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2734492/wdr5adambedehoerbuch_2022-06-06_adambedefolge5_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2734493/wdr5adambedehoerbuch_2022-06-06_adambedefolge6_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2734494/wdr5adambedehoerbuch_2022-06-06_adambedefolge7_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2734495/wdr5adambedehoerbuch_2022-06-06_adambedefolge8_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2734496/wdr5adambedehoerbuch_2022-06-06_adambedefolge9_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2734498/wdr5adambedehoerbuch_2022-06-06_adambedefolge10_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735267/wdr5adambedehoerbuch_2022-06-06_adambedefolge11_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735268/wdr5adambedehoerbuch_2022-06-06_adambedefolge13_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735269/wdr5adambedehoerbuch_2022-06-06_adambedefolge12_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735273/wdr5adambedehoerbuch_2022-06-06_adambedefolge15_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735274/wdr5adambedehoerbuch_2022-06-06_adambedefolge14_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735276/wdr5adambedehoerbuch_2022-06-06_adambedefolge16_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735277/wdr5adambedehoerbuch_2022-06-06_adambedefolge17_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735279/2735279_46234413.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735280/wdr5adambedehoerbuch_2022-06-06_adambedefolge19_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735283/wdr5adambedehoerbuch_2022-06-06_adambedefolge20_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735287/wdr5adambedehoerbuch_2022-06-06_adambedefolge21_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735288/wdr5adambedehoerbuch_2022-06-06_adambedefolge23_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735289/wdr5adambedehoerbuch_2022-06-06_adambedefolge22_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735291/wdr5adambedehoerbuch_2022-06-06_adambedefolge25_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735292/wdr5adambedehoerbuch_2022-06-06_adambedefolge24_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735293/wdr5adambedehoerbuch_2022-06-06_adambedefolge26_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735296/wdr5adambedehoerbuch_2022-06-06_adambedefolge28_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735297/wdr5adambedehoerbuch_2022-06-06_adambedefolge29_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735298/wdr5adambedehoerbuch_2022-06-06_adambedefolge27_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735300/wdr5adambedehoerbuch_2022-06-06_adambedefolge30_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735307/wdr5adambedehoerbuch_2022-06-06_adambedefolge31_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735308/wdr5adambedehoerbuch_2022-06-06_adambedefolge33_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735309/wdr5adambedehoerbuch_2022-06-06_adambedefolge32_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735311/wdr5adambedehoerbuch_2022-06-06_adambedefolge34_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735312/wdr5adambedehoerbuch_2022-06-06_adambedefolge35_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735313/wdr5adambedehoerbuch_2022-06-06_adambedefolge36_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735314/wdr5adambedehoerbuch_2022-06-06_adambedefolge37_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735315/wdr5adambedehoerbuch_2022-06-06_adambedefolge38_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735317/wdr5adambedehoerbuch_2022-06-06_adambedefolge40_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735318/wdr5adambedehoerbuch_2022-06-06_adambedefolge39_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735319/wdr5adambedehoerbuch_2022-06-06_adambedefolge41_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735320/wdr5adambedehoerbuch_2022-06-06_adambedefolge43_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735321/wdr5adambedehoerbuch_2022-06-06_adambedefolge42_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735322/wdr5adambedehoerbuch_2022-06-06_adambedefolge44_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735325/wdr5adambedehoerbuch_2022-06-06_adambedefolge46_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735326/wdr5adambedehoerbuch_2022-06-06_adambedefolge45_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2735327/wdr5adambedehoerbuch_2022-06-06_adambedefolge47_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/273/2736239/wdr5adambedehoerbuch_2022-06-06_adambedetalk_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/274/2740864/wdrhoerspiel_2022-06-12_dreiahabsneutralmeutereidelargejonathanmeeseaufsee_wdronline.mp3": [
@@ -5495,175 +5516,175 @@ true
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2922904/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzenstrailer_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929613/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge1_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929615/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge2_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929617/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge3_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929619/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge4_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929620/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge5_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929623/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge6_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929624/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge7_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929625/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge8_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929627/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge9_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929628/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge10_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929630/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge11_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929632/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge12_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929633/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge14_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929634/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge13_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929635/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge15_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929637/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge16_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929639/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge17_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929641/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge19_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929642/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge18_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929644/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge20_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929658/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge21_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929666/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge22_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929669/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge23_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929670/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge24_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929675/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge25_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929676/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge26_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929677/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge27_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929678/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge28_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929679/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge29_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929684/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge30_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929690/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge31_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929692/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge32_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929700/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge33_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929701/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge34_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929709/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge35_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929714/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge36_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929718/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge37_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929722/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge38_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929726/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge39_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929731/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge41_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929732/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzensfolge40_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/292/2929733/wdr5ungedulddesherzenshoerbuch_2023-05-29_ungedulddesherzenstalk_wdr5.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/293/2932730/wdrhoerspiel_2023-06-01_auriculaohrwurmdesschreckenshorrorbestieinostwestfalen_wdronline.mp3": [
@@ -6194,8 +6215,8 @@ false
 1797384700,
 false
 ],
-"https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/303/3032864/maushoerspielkurz_2023-12-11_lukaunddasmagischetheaterichbinfuerdichda_diemaus.mp3": [
-1797384700,
+"https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/303/3032864/maushoerspielkurz_2023-12-11_lukaunddasmagischetheaterichbinfuerdichda1124_diemaus.mp3": [
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/303/3032871/maushoerspielkurz_2023-12-12_lukaunddasmagischetheatertannenzapfenoderblumen_diemaus.mp3": [
@@ -6206,13 +6227,9 @@ true
 1797356480,
 true
 ],
-"https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/303/3032877/maushoerspielkurz_2023-12-15_lukaunddasmagischetheaterhausarrest_diemaus.mp3": [
-1797356480,
-false
-],
-"https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/303/3032878/maushoerspielkurz_2023-12-16_lukaunddasmagischetheaterdamenbesuch_diemaus.mp3": [
-1797384700,
-false
+"https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/303/3032877/maushoerspielkurz_2023-12-15_lukaunddasmagischetheaterhausarrest1524_diemaus.mp3": [
+1797437718,
+true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/303/3034033/wdrhoerspiel_2023-12-02_primaladonnaopernminiaturuebervierdiven_wdronline.mp3": [
 1797384700,
@@ -7435,195 +7452,195 @@ true
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227278/3227278_60514866.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227290/3227290_60514956.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227291/3227291_60514997.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227292/3227292_60515025.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227294/3227294_60515108.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227295/3227295_60515116.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227297/3227297_60515224.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227298/3227298_60515225.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227300/3227300_60515254.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227302/3227302_60515257.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227313/3227313_60515404.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227314/3227314_60515405.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227315/3227315_60515406.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227317/3227317_60515408.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227318/3227318_60515409.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227319/3227319_60515427.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227321/3227321_60515455.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227323/3227323_60515476.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227325/3227325_60515503.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227326/3227326_60515504.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227327/3227327_60515532.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227328/3227328_60518158.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227329/3227329_60515534.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227330/3227330_60515557.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227331/3227331_60515558.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227332/3227332_60515576.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227333/3227333_60515609.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227335/3227335_60515610.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227336/3227336_60515611.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227337/3227337_60515640.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227341/3227341_60515643.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227342/3227342_60515645.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227343/3227343_60515728.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227345/3227345_60515742.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227347/3227347_60515744.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227348/3227348_60515743.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227349/3227349_60515782.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227352/3227352_60515783.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227355/3227355_60515785.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227358/3227358_60515786.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227361/3227361_60515789.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227364/3227364_60515801.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227380/3227380_60515970.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227411/3227411_60516572.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227620/3227620_60518127.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227621/3227621_60518128.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227623/3227623_60518157.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/322/3227624/3227624_60518159.mp3": [
-1797149302,
+1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/323/3230390/3230390_60618739.mp3": [
@@ -9443,7 +9460,7 @@ true
 true
 ]
 },
-"last_scan": 1797384537,
+"last_scan": 1797437530,
 "page_targets": {
 "urn:ard:episode:02e2c3207e8a1ab4": "15623793",
 "urn:ard:episode:03cf4d7dab9bc58c": "15623793",
@@ -9827,6 +9844,7 @@ true
 "69773030": 1575878700,
 "69859582": 1576105200,
 "71780208": 1581030000,
+"71960296": 1657863751,
 "72249258": 1743476400,
 "7244594": 1646132400,
 "7258744": 1529415068,
