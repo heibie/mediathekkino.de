@@ -6,8 +6,17 @@
   <atom:link href="https://mediathekkino.de/feed-hoerspiele.xml" rel="self" type="application/rss+xml"/>
   <description>Neue Hörspiel-, Hörbuch- und Kinderreihen und neue Folgen bei ARD Sounds.</description>
   <language>de-de</language>
-  <lastBuildDate>Wed, 16 Dec 2026 16:15:23 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 16 Dec 2026 17:41:04 GMT</lastBuildDate>
   <ttl>360</ttl>
+  <item>
+    <title>Unter Büchern mit Katrin Schumacher – 1 neue Folge: Literarisches Roulette – Lieblingsbücher · MDR KULTUR</title>
+    <link>https://mediathekkino.de/hoerspiele.html#reihe=r71960296</link>
+    <guid isPermaLink="false">mediathekkino-hoerspiel-r71960296-20261216</guid>
+    <pubDate>Wed, 16 Dec 2026 17:00:00 GMT</pubDate>
+    <category>Hörbuch/Lesung</category>
+    <enclosure url="https://ondemand.unified.mdr.de/mdr/audio/weltweit/2026/12/15/mdrde-c1fa128b-8182-4f72-a078-a82a8d800f0c.mp3128.mp3" type="audio/mpeg" length="0"/>
+    <description>&lt;p&gt;&lt;img src="https://api.ardmediathek.de/image-service/images/urn:ard:image:39190a19cdd30cb9?w=400&amp;amp;ch=c9dd12eae177ccfb" alt="" width="400"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Hörbuch/Lesung · Unter Büchern mit Katrin Schumacher · MDR KULTUR&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Buchbesprechungen, Interviews mit Autoren, Neues vom Buchmarkt und von Büchermenschen aus Sachsen, Sachsen-Anhalt und Thüringen … Literaturkritikerin Katrin Schumacher taucht jede Woche in die Welt der Bücher ein.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Literarisches Roulette – Lieblingsbücher – 52 min · bis 16.12.2027 – &lt;a href="https://www.ardsounds.de/episode/urn:ard:episode:31873d2a64210a1c/"&gt;ARD Sounds&lt;/a&gt; · &lt;a href="https://ondemand.unified.mdr.de/mdr/audio/weltweit/2026/12/15/mdrde-c1fa128b-8182-4f72-a078-a82a8d800f0c.mp3128.mp3"&gt;MP3&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/hoerspiele.html#reihe=r71960296"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.ardsounds.de/sendung/unter-buechern-mit-katrin-schumacher/urn:ard:show:170222a71e331d9b/"&gt;Reihe bei ARD Sounds&lt;/a&gt;&lt;/p&gt;</description>
+  </item>
   <item>
     <title>Große Geschichten – 3 neue Folgen · ARD</title>
     <link>https://mediathekkino.de/hoerspiele.html#reihe=r7263856</link>
@@ -286,15 +295,6 @@
     <category>Hörspiel</category><category>Krimi</category>
     <enclosure url="https://rbprogressivedl-a.akamaihd.net/clips/zt/welt/lw/lWIjnGOInC/lWIjnGOInC_audio_128k_stereo.mp3" type="audio/mpeg" length="0"/>
     <description>&lt;p&gt;&lt;img src="https://api.ardmediathek.de/image-service/images/urn:ard:image:269f246a036c2700?w=400&amp;amp;ch=1ef68895e8f3c3c1" alt="" width="400"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Hörspiel · Krimi · Kein Mucks! – Der Krimi-Podcast mit Bastian Pastewka · ARD&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Bastian Pastewka, der Kenner der anspruchsvollen Krimi-Unterhaltung, präsentiert spannende Kriminalhörspiele aus den Archiven der ARD.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Spuren im Sand. Krimi-Podcast mit Bastian Pastewka – 61 min – &lt;a href="https://www.ardsounds.de/episode/urn:ard:episode:040e7d0a50ef6f28/"&gt;ARD Sounds&lt;/a&gt; · &lt;a href="https://rbprogressivedl-a.akamaihd.net/clips/zt/welt/lw/lWIjnGOInC/lWIjnGOInC_audio_128k_stereo.mp3"&gt;MP3&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/hoerspiele.html#reihe=r77021218"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.ardsounds.de/sendung/kein-mucks-der-krimi-podcast-mit-bastian-pastewka/urn:ard:show:e01e22ff9344b2a4/"&gt;Reihe bei ARD Sounds&lt;/a&gt;&lt;/p&gt;</description>
-  </item>
-  <item>
-    <title>Unter Büchern mit Katrin Schumacher – 1 neue Folge: Leseempfehlungen zur Weihnachtszeit · MDR KULTUR</title>
-    <link>https://mediathekkino.de/hoerspiele.html#reihe=r71960296</link>
-    <guid isPermaLink="false">mediathekkino-hoerspiel-r71960296-20261209</guid>
-    <pubDate>Wed, 09 Dec 2026 17:05:00 GMT</pubDate>
-    <category>Hörbuch/Lesung</category>
-    <enclosure url="https://ondemand.unified.mdr.de/mdr/audio/weltweit/2026/12/09/mdrde-a2f6a451-a5aa-414a-abfd-594daa6e5454.mp3128.mp3" type="audio/mpeg" length="0"/>
-    <description>&lt;p&gt;&lt;img src="https://api.ardmediathek.de/image-service/images/urn:ard:image:39190a19cdd30cb9?w=400&amp;amp;ch=c9dd12eae177ccfb" alt="" width="400"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Hörbuch/Lesung · Unter Büchern mit Katrin Schumacher · MDR KULTUR&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Buchbesprechungen, Interviews mit Autoren, Neues vom Buchmarkt und von Büchermenschen aus Sachsen, Sachsen-Anhalt und Thüringen … Literaturkritikerin Katrin Schumacher taucht jede Woche in die Welt der Bücher ein.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Leseempfehlungen zur Weihnachtszeit – 53 min · bis 09.12.2027 – &lt;a href="https://www.ardsounds.de/episode/urn:ard:episode:a2631f7050de8e30/"&gt;ARD Sounds&lt;/a&gt; · &lt;a href="https://ondemand.unified.mdr.de/mdr/audio/weltweit/2026/12/09/mdrde-a2f6a451-a5aa-414a-abfd-594daa6e5454.mp3128.mp3"&gt;MP3&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/hoerspiele.html#reihe=r71960296"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.ardsounds.de/sendung/unter-buechern-mit-katrin-schumacher/urn:ard:show:170222a71e331d9b/"&gt;Reihe bei ARD Sounds&lt;/a&gt;&lt;/p&gt;</description>
   </item>
   <item>
     <title>Neue Reihe: Die hr3 Weihnachtsgeschichte – 1 Folge · hr3</title>
