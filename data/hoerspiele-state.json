@@ -66,6 +66,12 @@
 "title": "Junk",
 "via": "/rubrik/hoerbuch-108/"
 },
+"11680505": {
+"force": "hoerbuch",
+"found": 1797508321,
+"title": "Christiane Rösinger - The Joy of Ageing",
+"via": "/rubrik/hoerbuch-108/"
+},
 "12678039": {
 "force": "hoerbuch",
 "found": 1797263269,
@@ -319,16 +325,8 @@ true
 1797437718,
 true
 ],
-"https://hr-progressive.ard-mcdn.de/odinson/grosse-geschichten-ard-literatur-hoerspiele/21b59fa8-0556-4b18-aee2-4dcd824791b6/58547074-761e-4c54-9e73-c5cb0cd24ab4/21b59fa8-0556-4b18-aee2-4dcd824791b6_106029828_1785766757091.mp3": [
-1797384700,
-true
-],
 "https://hr-progressive.ard-mcdn.de/odinson/grosse-geschichten-ard-literatur-hoerspiele/8d01066a-4687-4fa6-b38b-f5fbb2e7eb57/18f6b5c4-5736-434b-b23d-adea3fb7c6ca/8d01066a-4687-4fa6-b38b-f5fbb2e7eb57_107186535_1796728018621.mp3": [
 1797437718,
-true
-],
-"https://hr-progressive.ard-mcdn.de/odinson/grosse-geschichten-ard-literatur-hoerspiele/d17ca4c1-4959-41b1-b2c9-65aebcd5fa96/49e2798f-ad33-465a-8696-6cdeaab6ee9b/d17ca4c1-4959-41b1-b2c9-65aebcd5fa96_106029602_1785766717044.mp3": [
-1797384700,
 true
 ],
 "https://hr-progressive.ard-mcdn.de/odinson/grosse-geschichten-ard-literatur-hoerspiele/e1e3a0bc-309e-4b5f-97bc-516cb302c387/f2c8e364-9f5c-46d8-878b-fc6be6186c45/e1e3a0bc-309e-4b5f-97bc-516cb302c387_107186921_1796728057386.mp3": [
@@ -692,10 +690,6 @@ true
 true
 ],
 "https://mediandr-a.akamaihd.net/download/podcasts/podcast5816/AU-20240729-1114-0300.mp3": [
-1797384700,
-true
-],
-"https://mediandr-a.akamaihd.net/download/podcasts/podcast5816/AU-20241217-0722-2400.mp3": [
 1797384700,
 true
 ],
@@ -2699,10 +2693,6 @@ true
 1797384700,
 true
 ],
-"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/11/12/359b9585-2b05-4eb2-83ca-6c02dcdc352c/359b9585-2b05-4eb2-83ca-6c02dcdc352c_MP3-128.mp3": [
-1797384700,
-true
-],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/11/12/895d3a8b-25ea-4e51-81a3-611d04d8ebda/895d3a8b-25ea-4e51-81a3-611d04d8ebda_MP3-128.mp3": [
 1797384700,
 true
@@ -3075,6 +3065,10 @@ true
 1797356480,
 true
 ],
+"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/08/f7aef9a9-b921-4bcd-90de-2699bdf0270b/f7aef9a9-b921-4bcd-90de-2699bdf0270b_MP3-128.mp3": [
+1797508533,
+true
+],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/10/4311e3fa-3358-423a-b018-c913a4ce9f16/4311e3fa-3358-423a-b018-c913a4ce9f16_MP3-160.mp3": [
 1797437718,
 true
@@ -3095,16 +3089,16 @@ true
 1797384700,
 true
 ],
+"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/14/c4e548f7-46f3-4a22-a6be-3b5e7ca6f6a0/c4e548f7-46f3-4a22-a6be-3b5e7ca6f6a0_MP3-160.mp3": [
+1797508533,
+true
+],
 "https://wdrmedien-a.akamaihd.net/medp/ondemand/weltweit/fsk0/280/2802720/2802720_48398238.mp3": [
 1797384700,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/ondemand/weltweit/fsk0/303/3032873/3032873_55131063.mp3": [
 1797356480,
-true
-],
-"https://wdrmedien-a.akamaihd.net/medp/ondemand/weltweit/fsk0/303/3032878/3032878_55131116.mp3": [
-1797437718,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/ondemand/weltweit/fsk0/335/3354090/3354090_63824926.mp3": [
@@ -6230,6 +6224,14 @@ true
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/303/3032877/maushoerspielkurz_2023-12-15_lukaunddasmagischetheaterhausarrest1524_diemaus.mp3": [
 1797437718,
 true
+],
+"https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/303/3032878/maushoerspielkurz_2023-12-16_lukaunddasmagischetheaterdamenbesuch1624_diemaus.mp3": [
+1797508533,
+true
+],
+"https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/303/3033896/maushoerspielkurz_2023-12-17_lukaunddasmagischetheaterschachmatt_diemaus.mp3": [
+1797508533,
+false
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/303/3034033/wdrhoerspiel_2023-12-02_primaladonnaopernminiaturuebervierdiven_wdronline.mp3": [
 1797384700,
@@ -9460,7 +9462,7 @@ true
 true
 ]
 },
-"last_scan": 1797464023,
+"last_scan": 1797508325,
 "page_targets": {
 "urn:ard:episode:02e2c3207e8a1ab4": "15623793",
 "urn:ard:episode:03cf4d7dab9bc58c": "15623793",
@@ -9585,6 +9587,7 @@ true
 "urn:ard:show:8341683bd79f4c67": "16135867",
 "urn:ard:show:83a4edb16ea6690d": "13363757",
 "urn:ard:show:873c2c8f6d3e0fa5": "10461369",
+"urn:ard:show:873cf95072001881": "11680505",
 "urn:ard:show:897e087cc71f4299": "13287113",
 "urn:ard:show:8b4d11930627c713": "96482554",
 "urn:ard:show:8cd8d6a55c95ff23": "33514844",
@@ -9680,6 +9683,7 @@ true
 "16745007",
 "24758936",
 "43851996",
+"52596590",
 "70745940"
 ],
 "sets": {
