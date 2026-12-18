@@ -6,8 +6,17 @@
   <atom:link href="https://mediathekkino.de/feed-hoerspiele.xml" rel="self" type="application/rss+xml"/>
   <description>Neue Hörspiel-, Hörbuch- und Kinderreihen und neue Folgen bei ARD Sounds.</description>
   <language>de-de</language>
-  <lastBuildDate>Fri, 18 Dec 2026 11:36:31 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 18 Dec 2026 17:40:19 GMT</lastBuildDate>
   <ttl>360</ttl>
+  <item>
+    <title>Buchgefühl – 1 neue Folge: Buchgefühl: Revue · Bayern 2</title>
+    <link>https://mediathekkino.de/hoerspiele.html#reihe=r7258744</link>
+    <guid isPermaLink="false">mediathekkino-hoerspiel-r7258744-20261218</guid>
+    <pubDate>Fri, 18 Dec 2026 14:15:00 GMT</pubDate>
+    <category>Hörbuch/Lesung</category>
+    <enclosure url="https://cdn-storage.br.de/6c/5a/6c5a7c92-46ac-42c6-9e68-ae6ac105f555/6c5a7c92-46ac-42c6-9e68-ae6ac105f555_2.mp3" type="audio/mpeg" length="0"/>
+    <description>&lt;p&gt;&lt;img src="https://api.ardmediathek.de/image-service/images/urn:ard:image:445f4a6f92e67d60?w=400&amp;amp;ch=43dc7364d8eeaab8" alt="" width="400"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Hörbuch/Lesung · Buchgefühl - Lesung und Gespräch · Bayern 2&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Zum Lächeln, zum Weinen, zum Nachdenken, zum Aktivwerden? - Dieser Podcast zieht ins Buch: mit O-Tönen und Gespräch mit dem Autor und der Autorin, mit einem Ausschnitt aus dem Text, gelesen von Schauspielern und Schauspielerinnen. Und mit ein ...&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Buchgefühl: Revue – 53 min – &lt;a href="https://www.ardsounds.de/episode/urn:ard:section:73298e8a8e3df155/"&gt;ARD Sounds&lt;/a&gt; · &lt;a href="https://cdn-storage.br.de/6c/5a/6c5a7c92-46ac-42c6-9e68-ae6ac105f555/6c5a7c92-46ac-42c6-9e68-ae6ac105f555_2.mp3"&gt;MP3&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/hoerspiele.html#reihe=r7258744"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.ardsounds.de/sendung/buchgefuehl-lesung-und-gespraech/urn:ard:show:35ac3473ddd03266/"&gt;Reihe bei ARD Sounds&lt;/a&gt;&lt;/p&gt;</description>
+  </item>
   <item>
     <title>Die Kur-Oase – 4 neue Folgen · NDR 2</title>
     <link>https://mediathekkino.de/hoerspiele.html#reihe=r94764946</link>
@@ -277,15 +286,6 @@
     <category>Für Kinder</category><category>Krimi</category>
     <enclosure url="https://cdn-storage.br.de/4c/7e/4c7edfac-4fa6-4311-9498-a7d321e5cbdb/4c7edfac-4fa6-4311-9498-a7d321e5cbdb_2.mp3" type="audio/mpeg" length="0"/>
     <description>&lt;p&gt;&lt;img src="https://api.ardmediathek.de/image-service/images/urn:ard:image:d27f0672fc88304d?w=400&amp;amp;ch=e02fb34111123925" alt="" width="400"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Für Kinder · Krimi · Das Geheimnis – Musikalische Rätsel und Krimis zum Mitraten · BR Klassik&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Rätselkrimis für Kinder: Welche unbekannte Macht hat die Zauberflöte gestohlen? Wozu braucht ein Werwolf die Mondscheinsonate? Und wo kommt eigentlich diese gruselige Stimme her? Bei uns wird jede Woche ein neuer, spannender Rätselfall gelöst. Musik ...&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Zimmer 1-1-0: der Fluch – 32 min – &lt;a href="https://www.ardsounds.de/episode/urn:ard:episode:51e910a95f613972/"&gt;ARD Sounds&lt;/a&gt; · &lt;a href="https://cdn-storage.br.de/4c/7e/4c7edfac-4fa6-4311-9498-a7d321e5cbdb/4c7edfac-4fa6-4311-9498-a7d321e5cbdb_2.mp3"&gt;MP3&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/hoerspiele.html#reihe=r5959908"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.ardsounds.de/sendung/das-geheimnis-musikalische-raetsel-und-krimis-zum-mitraten/urn:ard:show:2f55dd7fdf9023b3/"&gt;Reihe bei ARD Sounds&lt;/a&gt;&lt;/p&gt;</description>
-  </item>
-  <item>
-    <title>Buchgefühl – 1 neue Folge: Thomas von Steinaecker: Schwestern · Bayern 2</title>
-    <link>https://mediathekkino.de/hoerspiele.html#reihe=r7258744</link>
-    <guid isPermaLink="false">mediathekkino-hoerspiel-r7258744-20261211</guid>
-    <pubDate>Fri, 11 Dec 2026 12:20:00 GMT</pubDate>
-    <category>Hörbuch/Lesung</category>
-    <enclosure url="https://cdn-storage.br.de/78/ca/78cacaba-2f25-470e-940a-9c6d5888d578/78cacaba-2f25-470e-940a-9c6d5888d578_2.mp3" type="audio/mpeg" length="0"/>
-    <description>&lt;p&gt;&lt;img src="https://api.ardmediathek.de/image-service/images/urn:ard:image:445f4a6f92e67d60?w=400&amp;amp;ch=43dc7364d8eeaab8" alt="" width="400"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Hörbuch/Lesung · Buchgefühl - Lesung und Gespräch · Bayern 2&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Zum Lächeln, zum Weinen, zum Nachdenken, zum Aktivwerden? - Dieser Podcast zieht ins Buch: mit O-Tönen und Gespräch mit dem Autor und der Autorin, mit einem Ausschnitt aus dem Text, gelesen von Schauspielern und Schauspielerinnen. Und mit ein ...&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Thomas von Steinaecker: Schwestern – 61 min – &lt;a href="https://www.ardsounds.de/episode/urn:ard:episode:c4101c5efda91d40/"&gt;ARD Sounds&lt;/a&gt; · &lt;a href="https://cdn-storage.br.de/78/ca/78cacaba-2f25-470e-940a-9c6d5888d578/78cacaba-2f25-470e-940a-9c6d5888d578_2.mp3"&gt;MP3&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/hoerspiele.html#reihe=r7258744"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.ardsounds.de/sendung/buchgefuehl-lesung-und-gespraech/urn:ard:show:35ac3473ddd03266/"&gt;Reihe bei ARD Sounds&lt;/a&gt;&lt;/p&gt;</description>
   </item>
   <item>
     <title>Hörspiel (Deutschlandfunk Kultur) – 1 neue Folge: Ein guter Mensch – Hörspiel über einen Gewissenskonflikt · Deutschlandfunk Kultur</title>
