@@ -854,10 +854,6 @@ true
 1797384700,
 true
 ],
-"https://mediandr-a.akamaihd.net/progressive/2024/1218/AU-20241218-0723-3000.mp3": [
-1797384700,
-true
-],
 "https://mediandr-a.akamaihd.net/progressive/2024/1219/AU-20241219-0723-1300.mp3": [
 1797384700,
 true
@@ -2746,10 +2742,6 @@ true
 1797384700,
 true
 ],
-"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/11/12/a450682e-fd8a-497e-8be0-1d13384433e6/a450682e-fd8a-497e-8be0-1d13384433e6_MP3-128.mp3": [
-1797384700,
-true
-],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/11/13/176edb0a-00bb-4b65-baeb-d0dd43f96e5f/176edb0a-00bb-4b65-baeb-d0dd43f96e5f_MP3-160.mp3": [
 1797384700,
 true
@@ -3116,6 +3108,10 @@ true
 ],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/08/f7aef9a9-b921-4bcd-90de-2699bdf0270b/f7aef9a9-b921-4bcd-90de-2699bdf0270b_MP3-128.mp3": [
 1797508533,
+true
+],
+"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/09/d9d16acc-68d0-43c7-8f7c-3f6aeea9504c/d9d16acc-68d0-43c7-8f7c-3f6aeea9504c_MP3-128.mp3": [
+1797593790,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/10/4311e3fa-3358-423a-b018-c913a4ce9f16/4311e3fa-3358-423a-b018-c913a4ce9f16_MP3-160.mp3": [
@@ -7694,6 +7690,10 @@ true
 1797437718,
 true
 ],
+"https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/323/3230025/3230025_60612166.mp3": [
+1797593790,
+true
+],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/323/3230390/3230390_60618739.mp3": [
 1797384700,
 true
@@ -9511,11 +9511,12 @@ true
 true
 ]
 },
-"last_scan": 1797542879,
+"last_scan": 1797593622,
 "page_targets": {
 "urn:ard:episode:02e2c3207e8a1ab4": "15623793",
 "urn:ard:episode:03cf4d7dab9bc58c": "15623793",
 "urn:ard:episode:11395c269f234fe8": "73820112",
+"urn:ard:episode:153f07a383f30091": "15623793",
 "urn:ard:episode:18aa253b5bdf11d2": "11527819",
 "urn:ard:episode:1dae0252cdb89bfb": "15623793",
 "urn:ard:episode:31d660851b2e63f1": "11480337",
@@ -9729,6 +9730,7 @@ true
 "10766603",
 "11351747",
 "11669167",
+"11735917",
 "16745007",
 "24758936",
 "43851996",
