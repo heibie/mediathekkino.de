@@ -6,8 +6,26 @@
   <atom:link href="https://mediathekkino.de/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Spielfilme, die neu in den Mediatheken von ARD, ZDF, ARTE, 3sat &amp; Co. stehen – mit IMDb- und TMDB-Wertungen.</description>
   <language>de-de</language>
-  <lastBuildDate>Sat, 19 Dec 2026 10:53:39 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 19 Dec 2026 17:31:26 GMT</lastBuildDate>
   <ttl>360</ttl>
+  <item>
+    <title>Parasite (2019) – 3sat (nur als Datei) · IMDb 8,5</title>
+    <link>https://mediathekkino.de/#film=496243</link>
+    <guid isPermaLink="false">mediathekkino-496243-1797701486</guid>
+    <pubDate>Sat, 19 Dec 2026 17:31:26 GMT</pubDate>
+    <category>Komödie</category><category>Thriller</category><category>Drama</category>
+    <mk:tmdb>496243</mk:tmdb><mk:imdb>tt6751668</mk:imdb><mk:fsk>16</mk:fsk>
+    <description>&lt;p&gt;&lt;img src="https://image.tmdb.org/t/p/w342/hoqe3leVhHBgboB6G1bv1kB8K4p.jpg" alt="Filmplakat Parasite" width="342"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;2019 · 132 min · Komödie, Thriller, Drama · KR · FSK 16&lt;/b&gt;&lt;br&gt;IMDb 8,5 · TMDB 8,5 · Rotten Tomatoes 99 % · Metascore 97&lt;/p&gt;&lt;p&gt;Familie Kim ist ganz unten angekommen: Vater, Mutter, Sohn und Tochter hausen in einem grünlich-schummrigen Keller und sind sich für keinen Aushilfsjob zu schade. Erst als der Jüngste eine Anstellung als Nachhilfelehrer in der todschicken Villa der Familie Park antritt, steigen die Kims ein ins Karussell der Klassenkämpfe. Mit findigen Tricksereien, bemerkenswertem Talent und großem Mannschaftsgeist gelingt es ihnen, die bisherigen Bediensteten der Familie Park nach und nach loszuwerden. Bald schon sind die Kims unverzichtbar für ihre neuen Herrschaften. Doch dann löst ein unerwarteter Zwischenfall eine Kette von Ereignissen aus, die so unvorhersehbar wie unfassbar sind.&lt;/p&gt;&lt;p&gt;3sat: nicht mehr in der Mediathek, Datei noch abrufbar&lt;br&gt;⬇ &lt;a href="https://nrodlzdf-a.akamaihd.net/dach/3sat/24/03/240309_parasite_mit_ad_spielfilm/1/240309_parasite_mit_ad_spielfilm_a1a2_6660k_p37v17.mp4"&gt;Deutsch&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/#film=496243"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.themoviedb.org/movie/496243"&gt;TMDB 496243&lt;/a&gt; · &lt;a href="https://www.imdb.com/title/tt6751668/"&gt;IMDb tt6751668&lt;/a&gt;&lt;/p&gt;</description>
+  </item>
+  <item>
+    <title>Die Feuerzangenbowle (1944) – ZDFneo · IMDb 7,7</title>
+    <link>https://mediathekkino.de/#film=878</link>
+    <guid isPermaLink="false">mediathekkino-878-1797701486</guid>
+    <pubDate>Sat, 19 Dec 2026 17:31:26 GMT</pubDate>
+    <category>Komödie</category><category>Familie</category>
+    <mk:tmdb>878</mk:tmdb><mk:imdb>tt0036818</mk:imdb><mk:fsk>12</mk:fsk>
+    <description>&lt;p&gt;&lt;img src="https://image.tmdb.org/t/p/w342/yPklnEcziGaLCetKtLSwEJrecBe.jpg" alt="Filmplakat Die Feuerzangenbowle" width="342"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;1944 · 98 min · Komödie, Familie · DE · FSK 12&lt;/b&gt;&lt;br&gt;IMDb 7,7 · TMDB 7,2&lt;/p&gt;&lt;p&gt;Als in einer angeheiterten Herrenrunde Anekdoten über die Schulzeit ausgetauscht werden, muss der junge und erfolgreiche Schriftsteller Dr. Johannes Pfeiffer feststellen, dass er während seines Privatunterrichts nie in den Genuss der köstlichen Pennälerstreiche seiner Freunde kam. Kurzerhand entschließt er sich, die nie gemachten Erlebnisse nachzuholen und tarnt sich als Gymnasiast. In der Schule treibt er mit seinen geistreichen Witzen die Lehrer auf die Palme und erhält die Gelegenheit einer kleinen Liebesaffäre.&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.zdf.de/video/filme/die-feuerzangenbowle-movie-100/die-feuerzangenbowle-100"&gt;▶ ZDFneo&lt;/a&gt; (bis 18.01.2027)&lt;/p&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/#film=878"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.themoviedb.org/movie/878"&gt;TMDB 878&lt;/a&gt; · &lt;a href="https://www.imdb.com/title/tt0036818/"&gt;IMDb tt0036818&lt;/a&gt;&lt;/p&gt;</description>
+  </item>
   <item>
     <title>The Father (2020) – ARD · IMDb 8,2</title>
     <link>https://mediathekkino.de/#film=600354</link>
@@ -126,13 +144,13 @@
     <description>&lt;p&gt;&lt;img src="https://image.tmdb.org/t/p/w342/mdbQi5Q1lTq9Ltg1SxGQofr2zfN.jpg" alt="Filmplakat Quarantäne" width="342"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;2008 · 86 min · Horror, Science Fiction, Thriller · ES/US · FSK 16&lt;/b&gt;&lt;br&gt;IMDb 6,0 · TMDB 5,8 · Rotten Tomatoes 56 % · Metascore 53&lt;/p&gt;&lt;p&gt;Ein Einsatzteam der Feuerwehr wird in ein Mietshaus gerufen - für Reporterin Angela und ihren Kameramann die Gelegenheit, für das TV-Format "The Night Shift" Feuerwehrmann Jake und seine Kollegen im nächtlichen Routine-Einsatz zu filmen. Ein Polizist führt den Trupp zu einer alten und sehr verwirrten Dame, die ihn zum Dank niederbeißt. Als sie den Schwerverletzten notversorgen wollen, sind die Ausgänge verrammelt, denn die Polizei hat das mehrstöckige Gebäude abgeriegelt und unter Quarantäne gestellt.&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.zdf.de/video/filme/quarantaene-movie-100/quarantaene-156"&gt;▶ ZDFneo&lt;/a&gt; (bis 23.12.2026)&lt;/p&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/#film=13812"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.themoviedb.org/movie/13812"&gt;TMDB 13812&lt;/a&gt; · &lt;a href="https://www.imdb.com/title/tt1082868/"&gt;IMDb tt1082868&lt;/a&gt;&lt;/p&gt;</description>
   </item>
   <item>
-    <title>Peterchens Mondfahrt (2021) – ZDF-tivi · IMDb 4,9</title>
+    <title>Peterchens Mondfahrt (2021) – KiKA, ZDF-tivi · IMDb 4,9</title>
     <link>https://mediathekkino.de/#film=809717</link>
     <guid isPermaLink="false">mediathekkino-809717-1797507963</guid>
     <pubDate>Thu, 17 Dec 2026 11:46:03 GMT</pubDate>
     <category>Animation</category><category>Familie</category>
     <mk:tmdb>809717</mk:tmdb><mk:imdb>tt14534992</mk:imdb><mk:fsk>0</mk:fsk>
-    <description>&lt;p&gt;&lt;img src="https://image.tmdb.org/t/p/w342/AgeS0Jy3a8atOABG523WVA7S6yv.jpg" alt="Filmplakat Peterchens Mondfahrt" width="342"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;2021 · 84 min · Animation, Familie · AT/DE · FSK 0&lt;/b&gt;&lt;br&gt;IMDb 4,9 · TMDB 6,4 · Rotten Tomatoes 17 %&lt;/p&gt;&lt;p&gt;Die Geschwister Peterchen und Anneliese treffen auf den Maikäfer Sumsemann, dessen sechstes Beinchen auf den Mond verbannt worden ist. Er kann es nur zurückbekommen, wenn er zwei mutige Menschenkinder findet, die ihn auf eine Reise zum Mond begleiten.&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.zdf.de/animation/peterchens-mondfahrt-movie-100"&gt;▶ ZDF-tivi&lt;/a&gt; (bis 18.01.2027)&lt;/p&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/#film=809717"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.themoviedb.org/movie/809717"&gt;TMDB 809717&lt;/a&gt; · &lt;a href="https://www.imdb.com/title/tt14534992/"&gt;IMDb tt14534992&lt;/a&gt;&lt;/p&gt;</description>
+    <description>&lt;p&gt;&lt;img src="https://image.tmdb.org/t/p/w342/AgeS0Jy3a8atOABG523WVA7S6yv.jpg" alt="Filmplakat Peterchens Mondfahrt" width="342"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;2021 · 84 min · Animation, Familie · AT/DE · FSK 0&lt;/b&gt;&lt;br&gt;IMDb 4,9 · TMDB 6,4 · Rotten Tomatoes 17 %&lt;/p&gt;&lt;p&gt;Die Geschwister Peterchen und Anneliese treffen auf den Maikäfer Sumsemann, dessen sechstes Beinchen auf den Mond verbannt worden ist. Er kann es nur zurückbekommen, wenn er zwei mutige Menschenkinder findet, die ihn auf eine Reise zum Mond begleiten.&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.kika.de/filme/videos/peterchens-mondfahrt-106"&gt;▶ KiKA&lt;/a&gt; (bis 18.01.2027)&lt;br&gt;&lt;a href="https://www.zdf.de/animation/peterchens-mondfahrt-movie-100"&gt;▶ ZDF-tivi&lt;/a&gt; (bis 18.01.2027)&lt;/p&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/#film=809717"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.themoviedb.org/movie/809717"&gt;TMDB 809717&lt;/a&gt; · &lt;a href="https://www.imdb.com/title/tt14534992/"&gt;IMDb tt14534992&lt;/a&gt;&lt;/p&gt;</description>
   </item>
   <item>
     <title>Madame (2017) – 3sat (nur als Datei) · IMDb 6,1</title>
@@ -439,24 +457,6 @@
     <category>Drama</category><category>Thriller</category><category>TV-Film</category>
     <mk:tmdb>782719</mk:tmdb><mk:imdb>tt13576640</mk:imdb>
     <description>&lt;p&gt;&lt;img src="https://image.tmdb.org/t/p/w342/dq1LARPa8YJo9m2euUG6mQToZkc.jpg" alt="Filmplakat Ferdinand von Schirach: Feinde – Gegen die Zeit" width="342"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;2021 · 90 min · Drama, Thriller, TV-Film · DE&lt;/b&gt;&lt;br&gt;IMDb 6,6 · TMDB 6,5&lt;/p&gt;&lt;p&gt;Als ein junges Mädchen entführt wird, beginnt der skrupellose Polizeiinspektor Peter Nadler einen Wettlauf mit der Zeit, um sie zu retten.&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.ardmediathek.de/video/Y3JpZDovL2FyZC5kZS9wbGFuQVJEX2IxZTA4Y2NmLTk2NTctNDU1Ny1iMmRlLTcwYTM1N2MxZjUyYl9nYW56ZVNlbmR1bmc"&gt;▶ ARD&lt;/a&gt; (bis 10.12.2027)&lt;/p&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/#film=782719"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.themoviedb.org/movie/782719"&gt;TMDB 782719&lt;/a&gt; · &lt;a href="https://www.imdb.com/title/tt13576640/"&gt;IMDb tt13576640&lt;/a&gt;&lt;/p&gt;</description>
-  </item>
-  <item>
-    <title>Marie Curie - Elemente des Lebens (2020) – ARTE · IMDb 6,3</title>
-    <link>https://mediathekkino.de/#film=480857</link>
-    <guid isPermaLink="false">mediathekkino-480857-1797010261</guid>
-    <pubDate>Fri, 11 Dec 2026 17:31:01 GMT</pubDate>
-    <category>Drama</category><category>Liebesfilm</category><category>Historie</category>
-    <mk:tmdb>480857</mk:tmdb><mk:imdb>tt6017756</mk:imdb><mk:fsk>12</mk:fsk>
-    <description>&lt;p&gt;&lt;img src="https://image.tmdb.org/t/p/w342/llKvflR7sA4pKNZDf3nuGmrGJjy.jpg" alt="Filmplakat Marie Curie - Elemente des Lebens" width="342"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;2020 · 109 min · Drama, Liebesfilm, Historie · FR/GB · FSK 12&lt;/b&gt;&lt;br&gt;IMDb 6,3 · TMDB 6,6 · Rotten Tomatoes 63 % · Metascore 56&lt;/p&gt;&lt;p&gt;Die Entdeckungen und Forschungen der polnischen Chemikerin und Physikerin Marie Curie in Frankreich haben bis heute unweigerliche Auswirkungen auf den Alltag der Menschen. Die visionäre Pionierin und zweifache Nobelpreisträgerin hatte aufgrund ihres Geschlechts zeit ihres Lebens mit Widerständen in der männlich dominierten Wissenschaftswelt zu kämpfen. Ihre ausländische Herkunft machte sie derweil zur Zielscheibe der französischen Presse. Eine wichtige Stütze fand sie nur in ihrem Ehemann und Forschungspartner Pierre, der Liebe ihres Lebens. Neben dem Sexismus ihrer Zeit kämpft Curie dabei auch mit dem Wissen darum, was ihre Entdeckung von Polonium und Radium für die Zukunft der Menschheit bedeuten könnte – neben Fortschritt lauert in der von ihr selbst so benannten Radioaktivität auch Gefahr, denn auch die Gesundheit von Curie ist bereits angeschlagen …&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.arte.tv/de/videos/123824-000-A/marie-curie-elemente-des-lebens/"&gt;▶ ARTE&lt;/a&gt; (bis 10.01.2027)&lt;/p&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/#film=480857"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.themoviedb.org/movie/480857"&gt;TMDB 480857&lt;/a&gt; · &lt;a href="https://www.imdb.com/title/tt6017756/"&gt;IMDb tt6017756&lt;/a&gt;&lt;/p&gt;</description>
-  </item>
-  <item>
-    <title>Das Beste kommt noch (2019) – ONE · IMDb 6,7</title>
-    <link>https://mediathekkino.de/#film=582206</link>
-    <guid isPermaLink="false">mediathekkino-582206-1796936479</guid>
-    <pubDate>Thu, 10 Dec 2026 21:01:19 GMT</pubDate>
-    <category>Komödie</category><category>Drama</category>
-    <mk:tmdb>582206</mk:tmdb><mk:imdb>tt9284430</mk:imdb><mk:fsk>12</mk:fsk>
-    <description>&lt;p&gt;&lt;img src="https://image.tmdb.org/t/p/w342/kVqNctuwnp6vwj1kGX6YZO8OPMU.jpg" alt="Filmplakat Das Beste kommt noch" width="342"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;2019 · 117 min · Komödie, Drama · BE/FR · FSK 12&lt;/b&gt;&lt;br&gt;IMDb 6,7 · TMDB 6,8&lt;/p&gt;&lt;p&gt;Aufgrund eines Missverständnisses, das durch den Tausch der Krankenversicherungskarten verursacht wurde, denken die beiden Freunde Arthur und César vom jeweils anderen, dass dieser unheilbar krank ist und nur noch wenige Monate zu leben hat. Da die beiden seit Schulzeiten eng verbunden sind, beschließen sie, die ihnen noch verbleibende Zeit bestmöglich zu genießen - und lernen dabei, was es heißt, zu leben. Das französische Feel-Good-Movie erzählt charmant und mit ganz viel Herz von Liebe, Freundschaft und der Lust am Leben. Ein Film, der uns lehrt, jeden Moment zu genießen – ganz nach dem Motto: Das Beste kommt noch!&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.ardmediathek.de/video/Y3JpZDovL3dkci5kZS9CZWl0cmFnLXNvcGhvcmEtOGIyMWZmNTMtYzA5OS00NzU1LWEyN2ItZGU0MjQwM2Y2MWFk"&gt;▶ ONE&lt;/a&gt; (bis 09.01.2027)&lt;/p&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/#film=582206"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.themoviedb.org/movie/582206"&gt;TMDB 582206&lt;/a&gt; · &lt;a href="https://www.imdb.com/title/tt9284430/"&gt;IMDb tt9284430&lt;/a&gt;&lt;/p&gt;</description>
   </item>
 </channel>
 </rss>
