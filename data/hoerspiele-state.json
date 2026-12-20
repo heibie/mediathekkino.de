@@ -3115,6 +3115,10 @@ true
 1797678214,
 true
 ],
+"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/11/38040c88-20f3-46c3-be7b-36dca6195bc6/38040c88-20f3-46c3-be7b-36dca6195bc6_MP3-128.mp3": [
+1797799526,
+true
+],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/14/07f9a893-9828-41c8-9731-a770baf8f063/07f9a893-9828-41c8-9731-a770baf8f063_MP3-160.mp3": [
 1797765089,
 true
@@ -9476,7 +9480,7 @@ true
 true
 ]
 },
-"last_scan": 1797788358,
+"last_scan": 1797799329,
 "page_targets": {
 "urn:ard:episode:02e2c3207e8a1ab4": "15623793",
 "urn:ard:episode:03cf4d7dab9bc58c": "15623793",
