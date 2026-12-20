@@ -859,10 +859,6 @@ true
 1797678214,
 true
 ],
-"https://mediandr-a.akamaihd.net/progressive/2024/1220/AU-20241220-0724-5900.mp3": [
-1797678214,
-true
-],
 "https://mediandr-a.akamaihd.net/progressive/2024/1223/AU-20241223-0726-0000.mp3": [
 1797678214,
 true
@@ -2735,10 +2731,6 @@ true
 1797678214,
 true
 ],
-"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/11/12/18914456-6856-43aa-a17f-79e569b72114/18914456-6856-43aa-a17f-79e569b72114_MP3-128.mp3": [
-1797678214,
-true
-],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/11/13/176edb0a-00bb-4b65-baeb-d0dd43f96e5f/176edb0a-00bb-4b65-baeb-d0dd43f96e5f_MP3-160.mp3": [
 1797678214,
 true
@@ -3092,7 +3084,7 @@ true
 true
 ],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/03/8b5303bd-3c69-4e6c-b40f-4a2850195127/8b5303bd-3c69-4e6c-b40f-4a2850195127_MP3-128.mp3": [
-1797464173,
+1797765089,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/08/70c49524-0a17-4635-9e25-8f7b342fa1c2/70c49524-0a17-4635-9e25-8f7b342fa1c2_MP3-128.mp3": [
@@ -3121,6 +3113,10 @@ true
 ],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/10/f452b9b1-6aeb-4ff1-a178-a339c23ef991/f452b9b1-6aeb-4ff1-a178-a339c23ef991_MP3-160.mp3": [
 1797678214,
+true
+],
+"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/14/07f9a893-9828-41c8-9731-a770baf8f063/07f9a893-9828-41c8-9731-a770baf8f063_MP3-160.mp3": [
+1797765089,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/14/11be28ac-7687-44e5-aa2d-2c5a0d1da721/11be28ac-7687-44e5-aa2d-2c5a0d1da721_MP3-160.mp3": [
@@ -7699,6 +7695,10 @@ true
 1797593790,
 true
 ],
+"https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/323/3230038/3230038_60612222.mp3": [
+1797765089,
+true
+],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/323/3230390/3230390_60618739.mp3": [
 1797678214,
 true
@@ -8963,46 +8963,6 @@ true
 1797678214,
 true
 ],
-"https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/340/3408242/3408242_65248001.mp3": [
-1797678214,
-true
-],
-"https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/340/3408244/3408244_65248074.mp3": [
-1797678214,
-true
-],
-"https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/340/3408245/3408245_65248157.mp3": [
-1797678214,
-true
-],
-"https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/340/3408247/3408247_65248228.mp3": [
-1797678214,
-true
-],
-"https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/340/3408248/3408248_65248229.mp3": [
-1797678214,
-true
-],
-"https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/340/3408249/3408249_65248271.mp3": [
-1797678214,
-true
-],
-"https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/340/3408250/3408250_65248250.mp3": [
-1797678214,
-true
-],
-"https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/340/3408253/3408253_65248272.mp3": [
-1797678214,
-true
-],
-"https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/340/3408255/3408255_65248337.mp3": [
-1797678214,
-true
-],
-"https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/340/3408259/3408259_65248338.mp3": [
-1797678214,
-true
-],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/340/3408275/3408275_65248793.mp3": [
 1797678214,
 true
@@ -9516,7 +9476,7 @@ true
 true
 ]
 },
-"last_scan": 1797711963,
+"last_scan": 1797764892,
 "page_targets": {
 "urn:ard:episode:02e2c3207e8a1ab4": "15623793",
 "urn:ard:episode:03cf4d7dab9bc58c": "15623793",
