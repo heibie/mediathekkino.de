@@ -3168,16 +3168,12 @@ true
 1797788550,
 true
 ],
-"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/22/576477e3-43b2-4f47-a1dc-29468e87ea99/576477e3-43b2-4f47-a1dc-29468e87ea99_MP3-160.mp3": [
-1797944555,
-true
-],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/22/9a805767-f7ca-445c-b0e9-1f79c973cf04/9a805767-f7ca-445c-b0e9-1f79c973cf04_MP3-160.mp3": [
 1797944555,
 true
 ],
-"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/22/e1f0d424-c329-45f5-b147-8704c1864b71/e1f0d424-c329-45f5-b147-8704c1864b71_MP3-128.mp3": [
-1797944555,
+"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/22/acc0e017-c2a4-4280-af5f-641ff2ac5832/acc0e017-c2a4-4280-af5f-641ff2ac5832_MP3-128.mp3": [
+1797961169,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/ondemand/weltweit/fsk0/280/2802720/2802720_48398238.mp3": [
@@ -9521,7 +9517,7 @@ true
 true
 ]
 },
-"last_scan": 1797944312,
+"last_scan": 1797960994,
 "page_targets": {
 "urn:ard:episode:02e2c3207e8a1ab4": "15623793",
 "urn:ard:episode:03cf4d7dab9bc58c": "15623793",
@@ -9740,7 +9736,8 @@ true
 "24758936",
 "43851996",
 "52596590",
-"70745940"
+"70745940",
+"95584386"
 ],
 "sets": {
 "10004765": 1326484980,
