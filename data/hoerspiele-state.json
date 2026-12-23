@@ -77,6 +77,12 @@
 "title": "Christiane Rösinger - The Joy of Ageing",
 "via": "/rubrik/hoerbuch-108/"
 },
+"11735917": {
+"force": "hoerbuch",
+"found": 1798029150,
+"title": "Elena Fischer: \"Paradise Garden\"",
+"via": "/rubrik/hoerbuch-108/"
+},
 "12678039": {
 "force": "hoerbuch",
 "found": 1797263269,
@@ -861,10 +867,6 @@ true
 true
 ],
 "https://mediandr-a.akamaihd.net/progressive/2024/1204/AU-20241204-1424-3500.mp3": [
-1797944555,
-true
-],
-"https://mediandr-a.akamaihd.net/progressive/2024/1223/AU-20241223-0726-0000.mp3": [
 1797944555,
 true
 ],
@@ -2804,10 +2806,6 @@ true
 1797944555,
 true
 ],
-"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/11/19/d483dcfa-c6c3-4cdd-ad06-619f789ffd1f/d483dcfa-c6c3-4cdd-ad06-619f789ffd1f_MP3-128.mp3": [
-1797944555,
-true
-],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/11/20/750e44e2-05e7-413b-ad40-435e797f9c29/750e44e2-05e7-413b-ad40-435e797f9c29_MP3-160.mp3": [
 1797944555,
 true
@@ -3105,7 +3103,7 @@ true
 true
 ],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/03/8b5303bd-3c69-4e6c-b40f-4a2850195127/8b5303bd-3c69-4e6c-b40f-4a2850195127_MP3-128.mp3": [
-1797765089,
+1798029320,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/08/70c49524-0a17-4635-9e25-8f7b342fa1c2/70c49524-0a17-4635-9e25-8f7b342fa1c2_MP3-128.mp3": [
@@ -3149,7 +3147,7 @@ true
 true
 ],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/14/07f9a893-9828-41c8-9731-a770baf8f063/07f9a893-9828-41c8-9731-a770baf8f063_MP3-160.mp3": [
-1797765089,
+1798029320,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/14/11be28ac-7687-44e5-aa2d-2c5a0d1da721/11be28ac-7687-44e5-aa2d-2c5a0d1da721_MP3-160.mp3": [
@@ -3160,12 +3158,20 @@ true
 1797896779,
 true
 ],
+"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/14/3fd5f3c2-0ea9-4aa2-9e97-d0c98a60132c/3fd5f3c2-0ea9-4aa2-9e97-d0c98a60132c_MP3-128.mp3": [
+1798029320,
+true
+],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/14/5d99622e-d1c5-40e1-88bd-47ae7f3a9eaf/5d99622e-d1c5-40e1-88bd-47ae7f3a9eaf_MP3-160.mp3": [
 1797944555,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/14/c4e548f7-46f3-4a22-a6be-3b5e7ca6f6a0/c4e548f7-46f3-4a22-a6be-3b5e7ca6f6a0_MP3-160.mp3": [
 1797788550,
+true
+],
+"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/22/4d897332-bcd5-4b22-9f29-90d50b74b770/4d897332-bcd5-4b22-9f29-90d50b74b770_MP3-128.mp3": [
+1798029320,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/22/9a805767-f7ca-445c-b0e9-1f79c973cf04/9a805767-f7ca-445c-b0e9-1f79c973cf04_MP3-160.mp3": [
@@ -7737,7 +7743,7 @@ true
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/323/3230038/3230038_60612222.mp3": [
-1797765089,
+1798029320,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/323/3230390/3230390_60618739.mp3": [
@@ -9008,10 +9014,6 @@ true
 1797944555,
 true
 ],
-"https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/340/3408292/3408292_65249150.mp3": [
-1797944555,
-true
-],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/340/3408355/3408355_65250478.mp3": [
 1797944555,
 true
@@ -9517,7 +9519,7 @@ true
 true
 ]
 },
-"last_scan": 1797977644,
+"last_scan": 1798029153,
 "page_targets": {
 "urn:ard:episode:02e2c3207e8a1ab4": "15623793",
 "urn:ard:episode:03cf4d7dab9bc58c": "15623793",
@@ -9635,6 +9637,7 @@ true
 "urn:ard:show:7552e9ee9eac9dfd": "13757989",
 "urn:ard:show:75f9f79b2d858366": "93556110",
 "urn:ard:show:76b246fd9075306d": "15175877",
+"urn:ard:show:79e36c22754e7254": "11735917",
 "urn:ard:show:7b5610ec710d6405": "10581413",
 "urn:ard:show:7dadf951935d3f63": "13510447",
 "urn:ard:show:7ee4f9d12e477134": "94764946",
