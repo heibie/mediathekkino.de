@@ -870,10 +870,6 @@ true
 1797944555,
 true
 ],
-"https://mediandr-a.akamaihd.net/progressive/2024/1224/AU-20241224-1037-3500.mp3": [
-1797944555,
-true
-],
 "https://mediandr-a.akamaihd.net/progressive/2025/0103/AU-20250103-1227-2800.mp3": [
 1797944555,
 true
@@ -1428,10 +1424,6 @@ true
 ],
 "https://ondemand.unified.mdr.de/mdr/audio/weltweit/2025/07/31/mdrde-c7233cfd-0276-4d28-af69-cbbb5259ae08.mp3128.mp3": [
 1797977817,
-true
-],
-"https://ondemand.unified.mdr.de/mdr/audio/weltweit/2025/12/22/mdrde-e85be916-28dc-4af3-9f20-5b8a6c61b8da.mp3128.mp3": [
-1797944555,
 true
 ],
 "https://ondemand.unified.mdr.de/mdr/audio/weltweit/2026/01/27/mdrde-90b65fd3-8c9f-4dd2-8018-d9d4fc1f6646.mp3128.mp3": [
@@ -2802,10 +2794,6 @@ true
 1797944555,
 true
 ],
-"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/11/19/1b420045-584b-4319-b314-54054c674e6e/1b420045-584b-4319-b314-54054c674e6e_MP3-128.mp3": [
-1797944555,
-true
-],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/11/20/750e44e2-05e7-413b-ad40-435e797f9c29/750e44e2-05e7-413b-ad40-435e797f9c29_MP3-160.mp3": [
 1797944555,
 true
@@ -3166,8 +3154,52 @@ true
 1797944555,
 true
 ],
+"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/14/8b9cbf8b-390b-4262-ae6c-33a6d0159db7/8b9cbf8b-390b-4262-ae6c-33a6d0159db7_MP3-128.mp3": [
+1798116356,
+true
+],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/14/c4e548f7-46f3-4a22-a6be-3b5e7ca6f6a0/c4e548f7-46f3-4a22-a6be-3b5e7ca6f6a0_MP3-160.mp3": [
 1798063606,
+true
+],
+"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/16/0e29b9ab-956d-4b15-b5df-21bbd8b2abf1/0e29b9ab-956d-4b15-b5df-21bbd8b2abf1_MP3-160.mp3": [
+1798116356,
+true
+],
+"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/16/113f36b9-1e1a-4451-99ce-15ed98aa6749/113f36b9-1e1a-4451-99ce-15ed98aa6749_MP3-160.mp3": [
+1798116356,
+true
+],
+"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/16/14de2dcd-2843-4c4d-bc18-4529d64ef8a8/14de2dcd-2843-4c4d-bc18-4529d64ef8a8_MP3-160.mp3": [
+1798116356,
+true
+],
+"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/16/1dcd9837-4bdb-44f6-bd3e-f3a742c25baf/1dcd9837-4bdb-44f6-bd3e-f3a742c25baf_MP3-160.mp3": [
+1798116356,
+true
+],
+"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/16/5ebf8f2b-a342-4de7-b439-b73012b3678c/5ebf8f2b-a342-4de7-b439-b73012b3678c_MP3-160.mp3": [
+1798116356,
+true
+],
+"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/16/b17093ea-3bd9-41a5-aff5-1f84005a671f/b17093ea-3bd9-41a5-aff5-1f84005a671f_MP3-160.mp3": [
+1798116356,
+true
+],
+"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/16/cb6a40cc-a9f5-4273-8d1d-c8c49c74a326/cb6a40cc-a9f5-4273-8d1d-c8c49c74a326_MP3-160.mp3": [
+1798116356,
+true
+],
+"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/16/d2f01cab-525e-4a1a-bbf4-8325113b4c27/d2f01cab-525e-4a1a-bbf4-8325113b4c27_MP3-160.mp3": [
+1798116356,
+true
+],
+"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/16/d642d205-5fe8-4273-972f-f5473eef6c7f/d642d205-5fe8-4273-972f-f5473eef6c7f_MP3-160.mp3": [
+1798116356,
+true
+],
+"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/16/f363c793-a582-4ba1-8dd8-53e5ad8092f3/f363c793-a582-4ba1-8dd8-53e5ad8092f3_MP3-160.mp3": [
+1798116356,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/22/4d897332-bcd5-4b22-9f29-90d50b74b770/4d897332-bcd5-4b22-9f29-90d50b74b770_MP3-128.mp3": [
@@ -8998,10 +9030,6 @@ true
 1797944555,
 true
 ],
-"https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/340/3404210/3404210_65143506.mp3": [
-1797944555,
-true
-],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/340/3405297/3405297_65167826.mp3": [
 1797944555,
 true
@@ -9519,7 +9547,7 @@ true
 true
 ]
 },
-"last_scan": 1798063440,
+"last_scan": 1798116167,
 "page_targets": {
 "urn:ard:episode:02e2c3207e8a1ab4": "15623793",
 "urn:ard:episode:03cf4d7dab9bc58c": "15623793",
