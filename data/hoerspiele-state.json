@@ -2806,10 +2806,6 @@ true
 1797944555,
 true
 ],
-"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/11/20/80b8d412-6786-4eac-a863-fc9595d56c0e/80b8d412-6786-4eac-a863-fc9595d56c0e_MP3-128.mp3": [
-1797944555,
-true
-],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/11/20/835014fb-bf54-4c63-b118-fcb6e362444a/835014fb-bf54-4c63-b118-fcb6e362444a_MP3-128.mp3": [
 1797944555,
 true
@@ -3087,7 +3083,7 @@ true
 true
 ],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/02/25b73023-e544-4b56-a6b0-ee5ec0fa5a03/25b73023-e544-4b56-a6b0-ee5ec0fa5a03_MP3-128.mp3": [
-1797896779,
+1798201806,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/03/89cdd9a6-8064-4591-b751-19b2d898b42e/89cdd9a6-8064-4591-b751-19b2d898b42e_MP3-128.mp3": [
@@ -3103,7 +3099,7 @@ true
 true
 ],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/08/c7eb643c-351e-4e9b-8077-4a5fdaf8b3b4/c7eb643c-351e-4e9b-8077-4a5fdaf8b3b4_MP3-128.mp3": [
-1797896779,
+1798201806,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/08/f7aef9a9-b921-4bcd-90de-2699bdf0270b/f7aef9a9-b921-4bcd-90de-2699bdf0270b_MP3-128.mp3": [
@@ -3143,11 +3139,11 @@ true
 true
 ],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/14/11be28ac-7687-44e5-aa2d-2c5a0d1da721/11be28ac-7687-44e5-aa2d-2c5a0d1da721_MP3-160.mp3": [
-1797896779,
+1798201806,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/14/33dee11c-e02c-4fc1-8f26-f1ff25b92a17/33dee11c-e02c-4fc1-8f26-f1ff25b92a17_MP3-160.mp3": [
-1797896779,
+1798201806,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/14/3fd5f3c2-0ea9-4aa2-9e97-d0c98a60132c/3fd5f3c2-0ea9-4aa2-9e97-d0c98a60132c_MP3-128.mp3": [
@@ -3164,6 +3160,10 @@ true
 ],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/14/c4e548f7-46f3-4a22-a6be-3b5e7ca6f6a0/c4e548f7-46f3-4a22-a6be-3b5e7ca6f6a0_MP3-160.mp3": [
 1798063606,
+true
+],
+"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/15/8d78a413-041c-4fe4-b9b1-e7d02caafcfa/8d78a413-041c-4fe4-b9b1-e7d02caafcfa_MP3-128.mp3": [
+1798201806,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/16/0e29b9ab-956d-4b15-b5df-21bbd8b2abf1/0e29b9ab-956d-4b15-b5df-21bbd8b2abf1_MP3-160.mp3": [
@@ -3206,6 +3206,10 @@ true
 1798116356,
 true
 ],
+"https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/21/79e187f4-4cb9-44c5-a62e-dfdc4053f159/79e187f4-4cb9-44c5-a62e-dfdc4053f159_MP3-128.mp3": [
+1798201806,
+true
+],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/22/4d897332-bcd5-4b22-9f29-90d50b74b770/4d897332-bcd5-4b22-9f29-90d50b74b770_MP3-128.mp3": [
 1798029320,
 true
@@ -3223,7 +3227,7 @@ true
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/ondemand/weltweit/fsk0/303/3032873/3032873_55131063.mp3": [
-1797896779,
+1798201806,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/ondemand/weltweit/fsk0/335/3354090/3354090_63824926.mp3": [
@@ -6343,7 +6347,7 @@ true
 false
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/303/3032874/maushoerspielkurz_2023-12-14_lukaunddasmagischetheaterwennallestraurigist1424_diemaus.mp3": [
-1797896779,
+1798201806,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/303/3032877/maushoerspielkurz_2023-12-15_lukaunddasmagischetheaterhausarrest1524_diemaus.mp3": [
@@ -8994,10 +8998,6 @@ true
 1797944555,
 true
 ],
-"https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/340/3403342/3403342_65122742.mp3": [
-1797944555,
-true
-],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/340/3403561/3403561_65128243.mp3": [
 1797944555,
 true
@@ -9043,18 +9043,6 @@ true
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/340/3408275/3408275_65248793.mp3": [
-1797944555,
-true
-],
-"https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/340/3408355/3408355_65250478.mp3": [
-1797944555,
-true
-],
-"https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/340/3408386/3408386_65251065.mp3": [
-1797944555,
-true
-],
-"https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/340/3408390/3408390_65251203.mp3": [
 1797944555,
 true
 ],
@@ -9551,7 +9539,7 @@ true
 true
 ]
 },
-"last_scan": 1798150070,
+"last_scan": 1798201657,
 "page_targets": {
 "urn:ard:episode:02e2c3207e8a1ab4": "15623793",
 "urn:ard:episode:03cf4d7dab9bc58c": "15623793",
@@ -9572,6 +9560,7 @@ true
 "urn:ard:episode:9c5f5c80f1cbb694": "10755471",
 "urn:ard:episode:a1ad23c43ff2462c": "15623793",
 "urn:ard:episode:a9595821682948c9": "15623793",
+"urn:ard:episode:af07657343f5b6f4": "15623793",
 "urn:ard:episode:afdb3f3f299dba3a": "94582432",
 "urn:ard:episode:bdbb8068d960f864": "94582432",
 "urn:ard:episode:bfb46ad8e9167e74": "15623793",
