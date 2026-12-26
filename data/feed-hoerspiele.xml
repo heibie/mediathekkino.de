@@ -6,8 +6,26 @@
   <atom:link href="https://mediathekkino.de/feed-hoerspiele.xml" rel="self" type="application/rss+xml"/>
   <description>Neue Hörspiel-, Hörbuch- und Kinderreihen und neue Folgen bei ARD Sounds.</description>
   <language>de-de</language>
-  <lastBuildDate>Sat, 26 Dec 2026 11:54:32 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 26 Dec 2026 17:42:05 GMT</lastBuildDate>
   <ttl>360</ttl>
+  <item>
+    <title>Unter Büchern mit Katrin Schumacher – 1 neue Folge: Von Friedhöfen, Schamanen und Palmen – Unter Büchern An Musik · MDR KULTUR</title>
+    <link>https://mediathekkino.de/hoerspiele.html#reihe=r71960296</link>
+    <guid isPermaLink="false">mediathekkino-hoerspiel-r71960296-20261226</guid>
+    <pubDate>Sat, 26 Dec 2026 16:04:00 GMT</pubDate>
+    <category>Hörbuch/Lesung</category>
+    <enclosure url="https://ondemand.unified.mdr.de/mdr/audio/weltweit/2026/12/18/mdrde-f3609b46-9df6-451f-b2a2-60cde13d0e25.mp3128.mp3" type="audio/mpeg" length="0"/>
+    <description>&lt;p&gt;&lt;img src="https://api.ardmediathek.de/image-service/images/urn:ard:image:39190a19cdd30cb9?w=400&amp;amp;ch=c9dd12eae177ccfb" alt="" width="400"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Hörbuch/Lesung · Unter Büchern mit Katrin Schumacher · MDR KULTUR&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Buchbesprechungen, Interviews mit Autoren, Neues vom Buchmarkt und von Büchermenschen aus Sachsen, Sachsen-Anhalt und Thüringen … Literaturkritikerin Katrin Schumacher taucht jede Woche in die Welt der Bücher ein.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Von Friedhöfen, Schamanen und Palmen – Unter Büchern An Musik – 1 h 54 min · bis 26.12.2027 – &lt;a href="https://www.ardsounds.de/episode/urn:ard:episode:8d2ef89ca964abcf/"&gt;ARD Sounds&lt;/a&gt; · &lt;a href="https://ondemand.unified.mdr.de/mdr/audio/weltweit/2026/12/18/mdrde-f3609b46-9df6-451f-b2a2-60cde13d0e25.mp3128.mp3"&gt;MP3&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/hoerspiele.html#reihe=r71960296"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.ardsounds.de/sendung/unter-buechern-mit-katrin-schumacher/urn:ard:show:170222a71e331d9b/"&gt;Reihe bei ARD Sounds&lt;/a&gt;&lt;/p&gt;</description>
+  </item>
+  <item>
+    <title>Spielraum – 2 neue Folgen · SWR Kultur</title>
+    <link>https://mediathekkino.de/hoerspiele.html#reihe=r8758580</link>
+    <guid isPermaLink="false">mediathekkino-hoerspiel-r8758580-20261226</guid>
+    <pubDate>Sat, 26 Dec 2026 13:04:00 GMT</pubDate>
+    <category>Für Kinder</category>
+    <enclosure url="https://swr-dl.ard-mcdn.de/swr/swrkultur/hoerspiel/podcast/ismael-und-seine-freunde-band-3-bereit-sein-ist-alles.mp3" type="audio/mpeg" length="0"/>
+    <description>&lt;p&gt;&lt;img src="https://api.ardmediathek.de/image-service/images/urn:ard:image:c27e1c92938b3c5e?w=400&amp;amp;ch=cf083203525a3380" alt="" width="400"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Für Kinder · Spielraum - Hörspiel · SWR Kultur&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Hörspiele für Jüngere, Junge und Junggebliebene jeder Altersklasse. Kinder- und Jugendbuchklassiker und neue Geschichten.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Ismael und seine Freunde, Band 3: Bereit sein ist alles – 78 min – &lt;a href="https://www.ardsounds.de/episode/urn:ard:episode:9347ed68485a240a/"&gt;ARD Sounds&lt;/a&gt; · &lt;a href="https://swr-dl.ard-mcdn.de/swr/swrkultur/hoerspiel/podcast/ismael-und-seine-freunde-band-3-bereit-sein-ist-alles.mp3"&gt;MP3&lt;/a&gt;&lt;/li&gt;&lt;li&gt;Ismael und seine Freunde, Band 2: Ismael und der Auftritt der Seekühe – 70 min – &lt;a href="https://www.ardsounds.de/episode/urn:ard:episode:b9a304d448009625/"&gt;ARD Sounds&lt;/a&gt; · &lt;a href="https://swr-dl.ard-mcdn.de/swr/swrkultur/hoerspiel/podcast/ismael-und-seine-freunde-band-2-ismael-und-der-auftritt-der-seekuehe.mp3"&gt;MP3&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/hoerspiele.html#reihe=r8758580"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.ardsounds.de/sendung/spielraum-hoerspiel/urn:ard:show:557689927e146ab5/"&gt;Reihe bei ARD Sounds&lt;/a&gt;&lt;/p&gt;</description>
+  </item>
   <item>
     <title>Hörspiele, Geschichten und Märchen für Kinder – 1 neue Folge: Lesung für Kinder: Grimpels superhöchstbestes Weihnachten · NDR Kultur</title>
     <link>https://mediathekkino.de/hoerspiele.html#reihe=r73442282</link>
@@ -97,15 +115,6 @@
     <category>Für Kinder</category>
     <enclosure url="https://cdn-storage.br.de/3b/1c/3b1c2df5-57b2-4e1e-8c88-035814f7cace/3b1c2df5-57b2-4e1e-8c88-035814f7cace_2.mp3" type="audio/mpeg" length="0"/>
     <description>&lt;p&gt;&lt;img src="https://api.ardmediathek.de/image-service/images/urn:ard:image:d261632ba182ee4e?w=400&amp;amp;ch=8fd34c33b7d3a3d4" alt="" width="400"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Für Kinder · Pumuckl - Der Hörspiel-Klassiker · Bayern 2&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Hurra! Der freche kleine Kobold mit dem roten Haar spielt hier seine Streiche! Die alten Folgen der Original-Hörspiel-Serie "Meister Eder und sein Pumuckl" von Ellis Kaut stammen aus dem Radioarchiv des Bayerischen Rundfunks. Hier hört ihr Hans ...&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Pumuckl wartet auf die Bescherung – 36 min – &lt;a href="https://www.ardsounds.de/episode/urn:ard:episode:e14348834c42ada0/"&gt;ARD Sounds&lt;/a&gt; · &lt;a href="https://cdn-storage.br.de/3b/1c/3b1c2df5-57b2-4e1e-8c88-035814f7cace/3b1c2df5-57b2-4e1e-8c88-035814f7cace_2.mp3"&gt;MP3&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/hoerspiele.html#reihe=r72249258"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.ardsounds.de/sendung/pumuckl-der-hoerspiel-klassiker/urn:ard:show:5a926979ff198838/"&gt;Reihe bei ARD Sounds&lt;/a&gt;&lt;/p&gt;</description>
-  </item>
-  <item>
-    <title>Spielraum – 1 neue Folge: Ismael und seine Freunde, Band 2: Ismael und der Auftritt der Seekühe · SWR Kultur</title>
-    <link>https://mediathekkino.de/hoerspiele.html#reihe=r8758580</link>
-    <guid isPermaLink="false">mediathekkino-hoerspiel-r8758580-20261224</guid>
-    <pubDate>Thu, 24 Dec 2026 13:04:00 GMT</pubDate>
-    <category>Für Kinder</category>
-    <enclosure url="https://swr-dl.ard-mcdn.de/swr/swrkultur/hoerspiel/podcast/ismael-und-seine-freunde-band-2-ismael-und-der-auftritt-der-seekuehe.mp3" type="audio/mpeg" length="0"/>
-    <description>&lt;p&gt;&lt;img src="https://api.ardmediathek.de/image-service/images/urn:ard:image:c27e1c92938b3c5e?w=400&amp;amp;ch=cf083203525a3380" alt="" width="400"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Für Kinder · Spielraum - Hörspiel · SWR Kultur&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Hörspiele für Jüngere, Junge und Junggebliebene jeder Altersklasse. Kinder- und Jugendbuchklassiker und neue Geschichten.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Ismael und seine Freunde, Band 2: Ismael und der Auftritt der Seekühe – 70 min – &lt;a href="https://www.ardsounds.de/episode/urn:ard:episode:b9a304d448009625/"&gt;ARD Sounds&lt;/a&gt; · &lt;a href="https://swr-dl.ard-mcdn.de/swr/swrkultur/hoerspiel/podcast/ismael-und-seine-freunde-band-2-ismael-und-der-auftritt-der-seekuehe.mp3"&gt;MP3&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/hoerspiele.html#reihe=r8758580"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.ardsounds.de/sendung/spielraum-hoerspiel/urn:ard:show:557689927e146ab5/"&gt;Reihe bei ARD Sounds&lt;/a&gt;&lt;/p&gt;</description>
   </item>
   <item>
     <title>Kult! – 2 neue Folgen · ARD</title>
@@ -331,15 +340,6 @@
     <category>Hörspiel</category>
     <enclosure url="https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/14/c4e548f7-46f3-4a22-a6be-3b5e7ca6f6a0/c4e548f7-46f3-4a22-a6be-3b5e7ca6f6a0_MP3-160.mp3" type="audio/mpeg" length="0"/>
     <description>&lt;p&gt;&lt;img src="https://api.ardmediathek.de/image-service/images/urn:ard:image:0bc2d9ccfe33fc2e?w=400&amp;amp;ch=c03455a98b533938" alt="" width="400"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Hörspiel · Sound Art - ARD Klangkunst und Ars Acustica-Hörspiele · ARD&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Kunst zum Hören! Das Klanglabor, in dem Musik auf Literatur und Bildende Kunst trifft. Hier experimentieren internationale Sound-Artists mit allem, was klingt: Musik aller Genres, Geräusche, Sprachen, Stimmen. Atmosphärische Soundscapes,...&lt;/p&gt;&lt;ul&gt;&lt;li&gt;burgund t brandt:  "Between Distances" - Ins Jenseits hören – 38 min – &lt;a href="https://www.ardsounds.de/episode/urn:ard:episode:c5cb809f18fce268/"&gt;ARD Sounds&lt;/a&gt; · &lt;a href="https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/14/c4e548f7-46f3-4a22-a6be-3b5e7ca6f6a0/c4e548f7-46f3-4a22-a6be-3b5e7ca6f6a0_MP3-160.mp3"&gt;MP3&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/hoerspiele.html#reihe=r10004765"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.ardsounds.de/sendung/sound-art-ard-klangkunst-und-ars-acustica-hoerspiele/urn:ard:show:fc3367d648904396/"&gt;Reihe bei ARD Sounds&lt;/a&gt;&lt;/p&gt;</description>
-  </item>
-  <item>
-    <title>Unter Büchern mit Katrin Schumacher – 1 neue Folge: Literarisches Roulette – Lieblingsbücher · MDR KULTUR</title>
-    <link>https://mediathekkino.de/hoerspiele.html#reihe=r71960296</link>
-    <guid isPermaLink="false">mediathekkino-hoerspiel-r71960296-20261216</guid>
-    <pubDate>Wed, 16 Dec 2026 17:00:00 GMT</pubDate>
-    <category>Hörbuch/Lesung</category>
-    <enclosure url="https://ondemand.unified.mdr.de/mdr/audio/weltweit/2026/12/15/mdrde-c1fa128b-8182-4f72-a078-a82a8d800f0c.mp3128.mp3" type="audio/mpeg" length="0"/>
-    <description>&lt;p&gt;&lt;img src="https://api.ardmediathek.de/image-service/images/urn:ard:image:39190a19cdd30cb9?w=400&amp;amp;ch=c9dd12eae177ccfb" alt="" width="400"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Hörbuch/Lesung · Unter Büchern mit Katrin Schumacher · MDR KULTUR&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Buchbesprechungen, Interviews mit Autoren, Neues vom Buchmarkt und von Büchermenschen aus Sachsen, Sachsen-Anhalt und Thüringen … Literaturkritikerin Katrin Schumacher taucht jede Woche in die Welt der Bücher ein.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Literarisches Roulette – Lieblingsbücher – 52 min · bis 16.12.2027 – &lt;a href="https://www.ardsounds.de/episode/urn:ard:episode:31873d2a64210a1c/"&gt;ARD Sounds&lt;/a&gt; · &lt;a href="https://ondemand.unified.mdr.de/mdr/audio/weltweit/2026/12/15/mdrde-c1fa128b-8182-4f72-a078-a82a8d800f0c.mp3128.mp3"&gt;MP3&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/hoerspiele.html#reihe=r71960296"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.ardsounds.de/sendung/unter-buechern-mit-katrin-schumacher/urn:ard:show:170222a71e331d9b/"&gt;Reihe bei ARD Sounds&lt;/a&gt;&lt;/p&gt;</description>
   </item>
   <item>
     <title>Schlechte Gesellschaft – 4 neue Folgen · ARD</title>

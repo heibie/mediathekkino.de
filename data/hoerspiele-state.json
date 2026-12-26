@@ -1454,6 +1454,10 @@ true
 1798134089,
 true
 ],
+"https://swr-dl.ard-mcdn.de/swr/swrkultur/hoerspiel/podcast/ismael-und-seine-freunde-band-3-bereit-sein-ist-alles.mp3": [
+1798306924,
+true
+],
 "https://swr-dl.ard-mcdn.de/swr/swrkultur/hoerspiel/podcast/ismael-und-seine-freunde-teil-1-nennt-mich-nicht-ismael.mp3": [
 1798220534,
 true
@@ -3087,7 +3091,7 @@ true
 true
 ],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/03/8b5303bd-3c69-4e6c-b40f-4a2850195127/8b5303bd-3c69-4e6c-b40f-4a2850195127_MP3-128.mp3": [
-1798029320,
+1798306924,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/08/70c49524-0a17-4635-9e25-8f7b342fa1c2/70c49524-0a17-4635-9e25-8f7b342fa1c2_MP3-128.mp3": [
@@ -3131,7 +3135,7 @@ true
 true
 ],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/14/07f9a893-9828-41c8-9731-a770baf8f063/07f9a893-9828-41c8-9731-a770baf8f063_MP3-160.mp3": [
-1798029320,
+1798306924,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/14/11be28ac-7687-44e5-aa2d-2c5a0d1da721/11be28ac-7687-44e5-aa2d-2c5a0d1da721_MP3-160.mp3": [
@@ -3143,7 +3147,7 @@ true
 true
 ],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/14/3fd5f3c2-0ea9-4aa2-9e97-d0c98a60132c/3fd5f3c2-0ea9-4aa2-9e97-d0c98a60132c_MP3-128.mp3": [
-1798029320,
+1798306924,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/14/5d99622e-d1c5-40e1-88bd-47ae7f3a9eaf/5d99622e-d1c5-40e1-88bd-47ae7f3a9eaf_MP3-160.mp3": [
@@ -3211,7 +3215,7 @@ true
 true
 ],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/22/4d897332-bcd5-4b22-9f29-90d50b74b770/4d897332-bcd5-4b22-9f29-90d50b74b770_MP3-128.mp3": [
-1798029320,
+1798306924,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/22/9a805767-f7ca-445c-b0e9-1f79c973cf04/9a805767-f7ca-445c-b0e9-1f79c973cf04_MP3-160.mp3": [
@@ -7783,7 +7787,7 @@ true
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/323/3230038/3230038_60612222.mp3": [
-1798029320,
+1798306924,
 true
 ],
 "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/323/3230390/3230390_60618739.mp3": [
@@ -9539,7 +9543,7 @@ true
 true
 ]
 },
-"last_scan": 1798285921,
+"last_scan": 1798306729,
 "page_targets": {
 "urn:ard:episode:02e2c3207e8a1ab4": "15623793",
 "urn:ard:episode:03cf4d7dab9bc58c": "15623793",
