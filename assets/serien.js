@@ -266,10 +266,10 @@
   }
   // Staffel (auch eingeklappt): was gibt es zu laden?
   function dsSeasonBadge(s, es) {
-    if (!ds.plex) return '';
+    if (!ds.plex && !ds.have[s.tmdb_id]) return '';
     const [have, miss] = dsCount(s, es);
     if (!have && !miss) return '';
-    if (!miss) return ' <span class="ep-badge ds-all" title="Alle Folgen dieser Staffel liegen schon in Plex">✓ in Plex</span>';
+    if (!miss) return ' <span class="ep-badge ds-all" title="Alle Folgen dieser Staffel sind schon da">✓ alle da</span>';
     return ` <span class="ep-badge ds-miss" title="${have ? have + ' schon da, ' : ''}${miss} zu laden">📥 ${miss} zu laden</span>`;
   }
   function dsCell(s, e) {
