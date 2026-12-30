@@ -567,3 +567,14 @@ a { color: var(--accent-2); }
   .hbars li { grid-template-columns: minmax(4rem, 7rem) 1fr auto; }
   .hbars.has-ico li { grid-template-columns: 2.4rem minmax(4rem, 6.5rem) 1fr auto; }
 }
+
+/* Nur lokal: Serienfolgen aufs NAS laden (Downloadstation) */
+.episodes.with-dl li { grid-template-columns: 4.2rem 1fr auto auto 1.8rem; }
+.episodes.with-dl li .ep-dl { order: 5; }
+.ep-dl { justify-self: center; font-size: 0.85rem; white-space: nowrap; color: var(--muted); }
+button.ep-dl { font: inherit; background: none; border: 1px solid var(--line); border-radius: 5px; padding: 0 0.3rem; cursor: pointer; line-height: 1.5; }
+button.ep-dl:hover { border-color: var(--accent); }
+.ep-dl.have, .ep-dl.done { color: #86efac; }
+.ep-dl small { font-size: 0.65rem; margin-left: 0.1rem; }
+.ds-season { margin: 0.2rem 0.75rem 0.5rem; font-size: 0.8rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.4rem 0.8rem; align-items: center; }
+.ds-season .plex-dl { font-size: 0.8rem; }

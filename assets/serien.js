@@ -18,6 +18,14 @@
   const list = $('.film-list');
   const backdrop = $('.backdrop-img');
 
+  // ── Nur lokal (MAMP, z. B. https://mediathekkino:444): Abgleich mit dem Serienordner auf dem NAS und
+  // Download einzelner Folgen bzw. ganzer Staffeln über die Downloadstation (http://127.0.0.1:8420,
+  // ~/Sites/downloadstation). Auf der Live-Seite ist das alles aus.
+  const LOCAL = !location.hostname.includes('.');
+  const DS = 'http://127.0.0.1:8420/api/mediathekkino/';
+  const LIVE = 'https://mediathekkino.de/data/';
+  const ds = { on: false, have: {}, videos: {}, queue: {}, busy: {} };
+
   const state = { all: [], items: [], current: 0, min: 0, sort: 'new', channels: new Set(), genres: new Set(), countries: new Set(), q: '', ivo: false };
   const score = (s) => s.imdb_rating ?? (s.tmdb_rating - 0.3);
 
@@ -167,7 +175,7 @@
     window._paq?.push(['trackEvent', 'Trailer', 'abspielen', b.dataset.title]);
   });
 
-  function renderDetail(s) {
+  function renderDetail(s, rerender) {
     const seasons = s.seasons ? (s.seasons === 1 ? '1 Staffel' : `${s.seasons} Staffeln`) : '';
     const meta = [years(s), seasons, (s.genres || []).slice(0, 3).join(', '), (s.countries || []).join('/')].filter(Boolean).join(' · ');
     const ratings = [];
@@ -200,9 +208,9 @@
     const seasonsHtml = seasonKeys.map((k, i) => [k, bySeason.get(k)]).map(([k, es], i) => `
       <details class="season"${i === 0 ? ' open' : ''}>
         <summary>${k ? `Staffel ${k}` : 'Folgen'}${seasonDate(s, k)}${seasonComplete(s, k) ? ' <span class="ep-badge season-complete" title="Alle Folgen dieser Staffel sind in der Mediathek">✓ komplett</span>' : ''} <small>${es.length} ${es.length === 1 ? 'Folge' : 'Folgen'} online${es.some(isNew) ? ' · <b class="ep-new-text">mit neuen Folgen</b>' : es.some(isBack) ? ' · wieder online' : ''}</small></summary>
-        <ol class="episodes">${es.map((e) => `
+        ${dsSeason(s, k, es)}<ol class="episodes${ds.on ? ' with-dl' : ''}">${es.map((e) => `
           <li><span class="ep-no">${esc(epLabel(e))}</span><span class="ep-title">${badge(e)}${esc(e.title || '')}</span>
-            <span class="ep-links">${e.offers.map((o) => `<a href="${esc(o.url)}" target="_blank" rel="noopener" title="${esc(chName(o.channel))}${o.duration ? ', ' + o.duration + ' min' : ''}${o.since ? ', seit ' + fmtDate(o.since) : ''}${o.until ? ', verfügbar bis ' + fmtDay(o.until) : ''}">▶ ${esc(chName(o.channel))}${o.ov ? ' <small>+OV</small>' : ''}</a>`).join('')}</span>${epUntil(e)}</li>`).join('')}
+            ${dsCell(s, e)}<span class="ep-links">${e.offers.map((o) => `<a href="${esc(o.url)}" target="_blank" rel="noopener" title="${esc(chName(o.channel))}${o.duration ? ', ' + o.duration + ' min' : ''}${o.since ? ', seit ' + fmtDate(o.since) : ''}${o.until ? ', verfügbar bis ' + fmtDay(o.until) : ''}">▶ ${esc(chName(o.channel))}${o.ov ? ' <small>+OV</small>' : ''}</a>`).join('')}</span>${epUntil(e)}</li>`).join('')}
         </ol>
       </details>`).join('');
     const total = s.episodes_total ? ` von ${s.episodes_total}` : '';
@@ -223,11 +231,110 @@
       <p class="ep-count">${eps.length} Folge${eps.length === 1 ? '' : 'n'}${total} in der Mediathek</p>
       <div class="seasons">${seasonsHtml}</div>
       <p class="json-link"><a href="data/serie/${s.tmdb_id}.json" target="_blank" rel="noopener" title="Alle Angaben zu dieser Serie maschinenlesbar, inkl. Folgen und Links zu den Videodateien">{ } Daten als JSON</a></p>`;
+    if (LOCAL && !rerender) dsLoad(s);
     backdrop.style.backgroundImage = s.backdrop ? `url(${IMG}w780${s.backdrop})` : '';
     cover.style.backgroundImage = s.backdrop ? `url(${IMG}w780${s.backdrop})` : '';
     cover.innerHTML = s.poster
       ? `<img src="${IMG}w342${esc(s.poster)}" alt="Plakat ${esc(s.title)}">`
       : `<div class="cover-fallback">${esc(s.title)}</div>`;
+  }
+
+  // ── Downloadstation (nur lokal) ─────────────────────────────────────────────
+  const dsNames = (s) => [s.original_title, s.mvw_name].filter((n) => n && n !== s.title);
+  // was geladen wird: direkte deutsche MP4 (aus dem Live-JSON der Serie) > Mediathek-Seite (yt-dlp)
+  function dsUrl(s, e) {
+    const vids = ds.videos[s.tmdb_id] || {};
+    const offers = e.offers.filter((o) => !(o.until && o.until < NOW));
+    for (const o of offers) { const v = vids[`${e.s}|${e.e}|${o.channel}`]; if (v) return v; }
+    return offers[0]?.url || '';
+  }
+  const dsHave = (s, e) => !!(ds.have[s.tmdb_id] && ds.have[s.tmdb_id].set.has(`${e.s}|${e.e}`));
+  function dsCell(s, e) {
+    if (!ds.on || !e.s) return '';
+    if (dsHave(s, e)) return '<span class="ep-dl have" title="Schon auf dem NAS">✓</span>';
+    const q = ds.queue[dsUrl(s, e)];
+    if (q) {
+      const t = q.status === 'done' ? ['✓', 'Geladen'] : q.status === 'error' ? ['⚠', 'Fehler – in der Downloadstation ansehen']
+        : q.status === 'downloading' ? ['⏳', `Lädt${q.percent != null ? ' ' + q.percent + ' %' : ''}`] : ['⏳', 'In der Warteschlange'];
+      if (q.status !== 'error') return `<span class="ep-dl ${q.status}" title="${t[1]}">${t[0]}${q.status === 'downloading' && q.percent != null ? `<small>${q.percent}%</small>` : ''}</span>`;
+    }
+    return dsUrl(s, e) ? `<button type="button" class="ep-dl" data-dl-ep="${e.s}|${e.e}" title="Folge aufs NAS laden">📥</button>` : '<span class="ep-dl"></span>';
+  }
+  function dsMissing(s, es) {
+    return es.filter((e) => e.s && !dsHave(s, e) && dsUrl(s, e) && !(ds.queue[dsUrl(s, e)] && ds.queue[dsUrl(s, e)].status !== 'error'));
+  }
+  function dsSeason(s, k, es) {
+    if (!ds.on || !k || !ds.have[s.tmdb_id]) return '';
+    const h = ds.have[s.tmdb_id];
+    const have = es.filter((e) => dsHave(s, e)).length;
+    const miss = dsMissing(s, es);
+    const where = h.folder ? `Ordner „${esc(h.folder)}“ · ${have} von ${es.length} schon da` : 'Neue Serie – der Ordner wird beim ersten Download angelegt';
+    const btn = miss.length ? ` <button type="button" class="plex-dl" data-dl-season="${k}">📥 ${miss.length === es.length ? 'Ganze Staffel' : `${miss.length} fehlende ${miss.length === 1 ? 'Folge' : 'Folgen'}`} laden</button>` : '';
+    return `<p class="ds-season">${where}${btn}</p>`;
+  }
+  function dsSend(s, eps, btn) {
+    if (!eps.length) return;
+    if (btn) { btn.disabled = true; btn.textContent = '⏳'; }
+    fetch(DS + 'serie/download', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ tmdb: s.tmdb_id, title: s.title, names: dsNames(s),
+        episodes: eps.map((e) => ({ s: e.s, e: e.e, title: e.title || '', url: dsUrl(s, e) })) }) })
+      .then((r) => r.json()).then(() => dsPoll())
+      .catch(() => { if (btn) btn.textContent = '⚠ Downloadstation nicht erreichbar'; });
+  }
+  let dsTimer;
+  function dsRerender() {
+    const s = state.items[state.current];
+    if (!s) return;
+    const open = [...detail.querySelectorAll('details.season')].map((d) => d.open);
+    const y = detail.scrollTop;
+    renderDetail(s, true);
+    detail.querySelectorAll('details.season').forEach((d, i) => { if (open[i] != null) d.open = open[i]; });
+    detail.scrollTop = y;
+  }
+  function dsPoll() {
+    return fetch(DS + 'status', { cache: 'no-store' }).then((r) => r.json()).then((d) => {
+      const before = Object.values(ds.queue).filter((q) => q.status === 'done').length;
+      ds.queue = d.queue || {};
+      const done = Object.values(ds.queue).filter((q) => q.status === 'done').length;
+      if (done !== before) { const s = state.items[state.current]; if (s) delete ds.have[s.tmdb_id]; dsLoad(s, true); }
+      dsRerender();
+      clearTimeout(dsTimer);
+      if (Object.values(ds.queue).some((q) => q.status === 'pending' || q.status === 'downloading')) dsTimer = setTimeout(dsPoll, 3000);
+    }).catch(() => {});
+  }
+  function dsLoad(s, force) {
+    if (!s || ds.busy[s.tmdb_id] || (!force && ds.have[s.tmdb_id] && ds.videos[s.tmdb_id])) return;
+    ds.busy[s.tmdb_id] = true;
+    const p = new URLSearchParams({ tmdb: s.tmdb_id, title: s.title, names: dsNames(s).join('|') });
+    const have = fetch(DS + 'serie?' + p, { cache: 'no-store' }).then((r) => r.json()).then((d) => {
+      ds.on = true;
+      ds.have[s.tmdb_id] = { folder: d.folder, set: new Set((d.have || []).map(([a, b]) => `${a}|${b}`)) };
+    });
+    const vids = ds.videos[s.tmdb_id] ? Promise.resolve() : fetch(LIVE + 'serie/' + s.tmdb_id + '.json', { cache: 'no-cache' })
+      .then((r) => r.ok ? r.json() : null).then((j) => {
+        const m = {};
+        (j?.seasons || []).forEach((se) => se.episodes.forEach((e) => e.offers.forEach((o) => {
+          const v = (o.videos || []).find((x) => x.label === 'Deutsch' && !/\.m3u8(\?|$)/.test(x.url));
+          if (v) m[`${e.season}|${e.episode}|${o.channel}`] = v.url;
+        })));
+        ds.videos[s.tmdb_id] = m;
+      }).catch(() => { ds.videos[s.tmdb_id] = {}; });
+    Promise.all([have, vids]).then(() => { if (state.items[state.current] === s) dsRerender(); })
+      .catch(() => {}).finally(() => { delete ds.busy[s.tmdb_id]; });
+  }
+  if (LOCAL) {
+    detail.addEventListener('click', (ev) => {
+      const s = state.items[state.current];
+      const b1 = ev.target.closest('[data-dl-ep]');
+      if (b1 && s) {
+        const [k, n] = b1.dataset.dlEp.split('|').map(Number);
+        dsSend(s, visibleEps(s).filter((e) => e.s === k && e.e === n), b1);
+        return;
+      }
+      const b2 = ev.target.closest('[data-dl-season]');
+      if (b2 && s) dsSend(s, dsMissing(s, visibleEps(s).filter((e) => e.s === +b2.dataset.dlSeason)), b2);
+    });
+    dsPoll();
   }
 
   // Steuerung
@@ -304,12 +411,18 @@
     sync();
   }
 
-  fetch('data/series.json', { cache: 'no-cache' })
-    .then((r) => r.json())
+  // lokal immer den Live-Datenstand (wie bei den Filmen); ?lokal=1 oder Live nicht erreichbar → lokale Datei
+  const loadSeries = () => LOCAL && !new URLSearchParams(location.search).has('lokal')
+    ? fetch(LIVE + 'series.json', { cache: 'no-cache' }).then((r) => r.ok ? r : Promise.reject())
+      .catch(() => fetch('data/series.json', { cache: 'no-cache' }))
+    : fetch('data/series.json', { cache: 'no-cache' });
+  let dataSrc = '';
+  loadSeries()
+    .then((r) => { if (LOCAL) dataSrc = r.url.startsWith(LIVE) ? ' · Live-Daten' : ' · lokale Daten'; return r.json(); })
     .then((data) => {
       state.all = data.series;
       const gen = new Date(data.generated);
-      $('.stand').textContent = `Stand: ${gen.toLocaleDateString('de-DE')} ${gen.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} · ${data.count} Serien mit Wertung`;
+      $('.stand').textContent = `Stand: ${gen.toLocaleDateString('de-DE')} ${gen.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} · ${data.count} Serien mit Wertung${dataSrc}`;
       renderChips($('.filter-channels'), 'Sender', state.channels, (s) => s.channels.map(chName));
       renderChips($('.filter-genres'), 'Genre', state.genres, (s) => s.genres || []);
       renderChips($('.filter-countries'), 'Land', state.countries, (s) => s.countries || [], landName);
