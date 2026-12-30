@@ -6,8 +6,26 @@
   <atom:link href="https://mediathekkino.de/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Spielfilme, die neu in den Mediatheken von ARD, ZDF, ARTE, 3sat &amp; Co. stehen – mit IMDb- und TMDB-Wertungen.</description>
   <language>de-de</language>
-  <lastBuildDate>Wed, 30 Dec 2026 17:31:04 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 22:50:58 GMT</lastBuildDate>
   <ttl>360</ttl>
+  <item>
+    <title>Weil es Dich gibt (2001) – SWR (nur als Datei) · IMDb 6,9</title>
+    <link>https://mediathekkino.de/#film=9778</link>
+    <guid isPermaLink="false">mediathekkino-9778-1798671058</guid>
+    <pubDate>Wed, 30 Dec 2026 22:50:58 GMT</pubDate>
+    <category>Komödie</category><category>Liebesfilm</category>
+    <mk:tmdb>9778</mk:tmdb><mk:imdb>tt0240890</mk:imdb><mk:fsk>0</mk:fsk>
+    <description>&lt;p&gt;&lt;img src="https://image.tmdb.org/t/p/w342/pujaCQSTd60NAmMW0uO9r5m8JP2.jpg" alt="Filmplakat Weil es Dich gibt" width="342"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;2001 · 93 min · Komödie, Liebesfilm · US · FSK 0&lt;/b&gt;&lt;br&gt;IMDb 6,9 · TMDB 7,0 · Rotten Tomatoes 58 %&lt;/p&gt;&lt;p&gt;In einer magischen Nacht trafen sich Jonathan und Sara, gerade Mitte Zwanzig. Es war Liebe auf den ersten Blick. Doch Sara glaubte an die Vorbestimmung. Sie würde ihm nur Zutritt zu ihrem Herzen gewähren, wenn alle Zeichen darauf hindeuten würden. Jetzt, zehn Jahre später, sind beide verlobt und 3000 Meilen liegen zwischen ihnen. Nur das Schicksal kann jetzt entscheiden, ob die beiden endlich zueinander finden…&lt;/p&gt;&lt;p&gt;SWR: nicht mehr in der Mediathek, Datei noch abrufbar&lt;br&gt;⬇ &lt;a href="https://swr-pd.ard-mcdn.de/swr/geo/de/video/film/2372432.avc-1080.mp4"&gt;Deutsch&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/#film=9778"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.themoviedb.org/movie/9778"&gt;TMDB 9778&lt;/a&gt; · &lt;a href="https://www.imdb.com/title/tt0240890/"&gt;IMDb tt0240890&lt;/a&gt;&lt;/p&gt;</description>
+  </item>
+  <item>
+    <title>Der Wixxer (2004) – ZDFneo · IMDb 6,2</title>
+    <link>https://mediathekkino.de/#film=7281</link>
+    <guid isPermaLink="false">mediathekkino-7281-1798671058</guid>
+    <pubDate>Wed, 30 Dec 2026 22:50:58 GMT</pubDate>
+    <category>Komödie</category><category>Krimi</category>
+    <mk:tmdb>7281</mk:tmdb><mk:imdb>tt0313021</mk:imdb><mk:fsk>12</mk:fsk>
+    <description>&lt;p&gt;&lt;img src="https://image.tmdb.org/t/p/w342/tHcKs8FBYsxxHV3COhBM2EsY0eL.jpg" alt="Filmplakat Der Wixxer" width="342"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;2004 · 82 min · Komödie, Krimi · DE · FSK 12&lt;/b&gt;&lt;br&gt;IMDb 6,2 · TMDB 6,3&lt;/p&gt;&lt;p&gt;In die Wälder von Blackwhite Castle haben sich Doris und Dieter Dubinsky aus Ostdeutschland verirrt. Statt London müssen sie sich nun einen Mord ansehen, denn direkt vor ihren Augen wird der „Mönch mit der Peitsche“ überfahren. Chief Inspector Even Longer und sein neuer Kollege Very Long von Scotland Yard treffen bald darauf am Tatort ein und vermuten, dass hier der schon lange gesuchte Wixxer wieder zugeschlagen hat. Der hat nicht nur Even Longers Kollegen Rather Short auf dem Gewissen, sondern auch einige Gangster aus der Unterwelt, denn sein Ziel ist es, Herr derselben zu werden. Die Spur führt direkt nach Blackwhite Castle selbst, wo der Earl of Cockwood residiert.&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.zdf.de/video/filme/der-wixxer-movie-100/der-wixxer-100"&gt;▶ ZDFneo&lt;/a&gt; (bis 29.01.2027)&lt;/p&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/#film=7281"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.themoviedb.org/movie/7281"&gt;TMDB 7281&lt;/a&gt; · &lt;a href="https://www.imdb.com/title/tt0313021/"&gt;IMDb tt0313021&lt;/a&gt;&lt;/p&gt;</description>
+  </item>
   <item>
     <title>Cops - Die Eliteeinheit (2018) – ORF · IMDb 6,3</title>
     <link>https://mediathekkino.de/#film=497901</link>
@@ -207,13 +225,13 @@
     <description>&lt;p&gt;&lt;img src="https://image.tmdb.org/t/p/w342/6T6U0VU7PViMfgfApgndCl661Il.jpg" alt="Filmplakat Die Bestimmung - Divergent" width="342"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;2014 · 143 min · Action, Abenteuer, Science Fiction · US · FSK 12&lt;/b&gt;&lt;br&gt;IMDb 6,6 · TMDB 6,9 · Rotten Tomatoes 41 %&lt;/p&gt;&lt;p&gt;Das zukünftige Chicago ist in fünf Lager aufgeteilt und in jedem herrscht eine andere Tugend vor: Candor (die Ehrlichen), Abnegation (die Selbstlosen), Dauntless (die Mutigen), Amity (die Friedvollen) und Erudite (die Intelligenten). Am Berufungstag, einmal jedes Jahr, müssen sich die 16-Jährigen entscheiden, welchem Lager sie angehören und ihr Leben widmen wollen. Für Beatrice bedeutet die Entscheidung bei ihrer Familie zu bleiben oder sie selbst zu sein. Beides geht nicht. Deshalb trifft sie eine Entscheidung, die jeden überrascht – auch sie selbst...&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.zdf.de/video/filme/die-bestimmung---divergent-movie-100/die-bestimmung---divergent-100"&gt;▶ ZDFneo&lt;/a&gt; (bis 26.01.2027)&lt;/p&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/#film=157350"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.themoviedb.org/movie/157350"&gt;TMDB 157350&lt;/a&gt; · &lt;a href="https://www.imdb.com/title/tt1840309/"&gt;IMDb tt1840309&lt;/a&gt;&lt;/p&gt;</description>
   </item>
   <item>
-    <title>Wild Men (2022) – NDR (nur als Datei) · IMDb 6,4</title>
+    <title>Wild Men (2022) – NDR · IMDb 6,4</title>
     <link>https://mediathekkino.de/#film=776717</link>
     <guid isPermaLink="false">mediathekkino-776717-1798479174</guid>
     <pubDate>Mon, 28 Dec 2026 17:32:54 GMT</pubDate>
     <category>Komödie</category><category>Krimi</category><category>Drama</category>
     <mk:tmdb>776717</mk:tmdb><mk:imdb>tt11328762</mk:imdb><mk:fsk>16</mk:fsk>
-    <description>&lt;p&gt;&lt;img src="https://image.tmdb.org/t/p/w342/A0NMPWoaBD3yhc91N1kk9JQLslf.jpg" alt="Filmplakat Wild Men" width="342"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;2022 · 101 min · Komödie, Krimi, Drama · DK/US · FSK 16&lt;/b&gt;&lt;br&gt;IMDb 6,4 · TMDB 6,1&lt;/p&gt;&lt;p&gt;Um seiner Midlife-Crisis zu entkommen, versteckt sich Martin in den norwegischen Bergen vor seiner Familie. Hier will er wie seine Vorfahren als Jäger und Sammler leben. Doch als ein flüchtiger Drogenschmuggler auftaucht, findet die Ruhe ein jähes Ende.&lt;/p&gt;&lt;p&gt;NDR: nicht mehr in der Mediathek, Datei noch abrufbar&lt;br&gt;⬇ &lt;a href="https://ndr-progressive.ard-mcdn.de/progressive_geo/2026/1130/TV-20261130-1725-1200.1080.mp4"&gt;Deutsch&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/#film=776717"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.themoviedb.org/movie/776717"&gt;TMDB 776717&lt;/a&gt; · &lt;a href="https://www.imdb.com/title/tt11328762/"&gt;IMDb tt11328762&lt;/a&gt;&lt;/p&gt;</description>
+    <description>&lt;p&gt;&lt;img src="https://image.tmdb.org/t/p/w342/A0NMPWoaBD3yhc91N1kk9JQLslf.jpg" alt="Filmplakat Wild Men" width="342"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;2022 · 101 min · Komödie, Krimi, Drama · DK/US · FSK 16&lt;/b&gt;&lt;br&gt;IMDb 6,4 · TMDB 6,1&lt;/p&gt;&lt;p&gt;Um seiner Midlife-Crisis zu entkommen, versteckt sich Martin in den norwegischen Bergen vor seiner Familie. Hier will er wie seine Vorfahren als Jäger und Sammler leben. Doch als ein flüchtiger Drogenschmuggler auftaucht, findet die Ruhe ein jähes Ende.&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.ardmediathek.de/video/Y3JpZDovL25kci5kZS9wcm9wbGFuXzE5NjM5MDIzMF9nYW56ZVNlbmR1bmc"&gt;▶ NDR&lt;/a&gt; (bis 13.01.2027)&lt;/p&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/#film=776717"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.themoviedb.org/movie/776717"&gt;TMDB 776717&lt;/a&gt; · &lt;a href="https://www.imdb.com/title/tt11328762/"&gt;IMDb tt11328762&lt;/a&gt;&lt;/p&gt;</description>
   </item>
   <item>
     <title>Die Bestimmung - Insurgent (2015) – ZDFneo · IMDb 6,2</title>
@@ -439,24 +457,6 @@
     <category>Drama</category>
     <mk:tmdb>1030564</mk:tmdb><mk:imdb>tt19631646</mk:imdb>
     <description>&lt;p&gt;&lt;img src="https://image.tmdb.org/t/p/w342/eHstoq0jXojURlZOuUAIKPtpxBd.jpg" alt="Filmplakat Hinter den Fassaden" width="342"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;2023 · 108 min · Drama · DE/GR/MK&lt;/b&gt;&lt;br&gt;IMDb 7,0 · TMDB 6,7&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.arte.tv/de/videos/082662-000-A/hinter-den-fassaden/"&gt;▶ ARTE&lt;/a&gt; (bis 03.01.2027)&lt;/p&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/#film=1030564"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.themoviedb.org/movie/1030564"&gt;TMDB 1030564&lt;/a&gt; · &lt;a href="https://www.imdb.com/title/tt19631646/"&gt;IMDb tt19631646&lt;/a&gt;&lt;/p&gt;</description>
-  </item>
-  <item>
-    <title>Pippi geht von Bord (1969) – ZDF-tivi, KiKA · IMDb 6,9</title>
-    <link>https://mediathekkino.de/#film=40696</link>
-    <guid isPermaLink="false">mediathekkino-40696-1798285598</guid>
-    <pubDate>Sat, 26 Dec 2026 11:46:38 GMT</pubDate>
-    <category>Familie</category>
-    <mk:tmdb>40696</mk:tmdb><mk:imdb>tt0123111</mk:imdb>
-    <description>&lt;p&gt;&lt;img src="https://image.tmdb.org/t/p/w342/AlqVYAWpS5ZyG85RrxenXhE8rz8.jpg" alt="Filmplakat Pippi geht von Bord" width="342"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;1969 · 83 min · Familie · DE/SE&lt;/b&gt;&lt;br&gt;IMDb 6,9 · TMDB 6,6&lt;/p&gt;&lt;p&gt;Pippi ist doch nicht mit ihrem Vater Kapitän Efraim Langstrumpf auf der "Hoppetosse" in die Südsee gereist. Er hat ihr einen Koffer voll Gold geschenkt. Die Gauner Donner-Karlsson und Blom beobachten das aus ihrer Gefängniszelle, brechen aus und starten einen Coup, der scheitert. Pippi, Tommy und Annika spielen, erleben Jahrmarkt, Schule, Geburtstagsfeier. Der Winter kommt. Pippi hat zu Weihnachten einen Limonadenbaum errichtet und für alle Kinder ein Geschenk befestigt. In der Nacht revanchieren sich die Kinder bei Pippi.&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.zdf.de/filme/pippi-geht-von-bord-movie-100"&gt;▶ ZDF-tivi&lt;/a&gt; (bis 25.01.2027)&lt;br&gt;&lt;a href="https://www.kika.de/pippi-langstrumpf/videos/pippi-geht-von-bord-102"&gt;▶ KiKA&lt;/a&gt; (bis 25.01.2027)&lt;/p&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/#film=40696"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.themoviedb.org/movie/40696"&gt;TMDB 40696&lt;/a&gt; · &lt;a href="https://www.imdb.com/title/tt0123111/"&gt;IMDb tt0123111&lt;/a&gt;&lt;/p&gt;</description>
-  </item>
-  <item>
-    <title>Ein (un)möglicher Härtefall (2003) – 3sat (nur als Datei) · IMDb 6,3</title>
-    <link>https://mediathekkino.de/#film=11775</link>
-    <guid isPermaLink="false">mediathekkino-11775-1798285598</guid>
-    <pubDate>Sat, 26 Dec 2026 11:46:38 GMT</pubDate>
-    <category>Komödie</category><category>Liebesfilm</category>
-    <mk:tmdb>11775</mk:tmdb><mk:imdb>tt0138524</mk:imdb><mk:fsk>12</mk:fsk>
-    <description>&lt;p&gt;&lt;img src="https://image.tmdb.org/t/p/w342/zf8G7P6iMyn21gJonj25CXbFHjq.jpg" alt="Filmplakat Ein (un)möglicher Härtefall" width="342"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;2003 · 100 min · Komödie, Liebesfilm · US · FSK 12&lt;/b&gt;&lt;br&gt;IMDb 6,3 · TMDB 6,0 · Rotten Tomatoes 76 %&lt;/p&gt;&lt;p&gt;Obwohl es sicher ist, dass ein Mann seine Frau betrogen hat, bekommt diese bei der Scheidung keinen Cent. Gute Anwaltsarbeit nennt man das! Um zu beweisen, dass auch sie nicht treu ist, fängt der Anwalt eine Affäre mit ihr an. Als sie Wind von seinen Absichten bekommt, will sie sich natürlich an ihm rächen und ihn tatsächlich heiraten – um so an seine Dollarscheinchen zu kommen.&lt;/p&gt;&lt;p&gt;3sat: nicht mehr in der Mediathek, Datei noch abrufbar&lt;br&gt;⬇ &lt;a href="https://nrodlzdf-a.akamaihd.net/dach/3sat/26/12/261223_ein_unmoeglicher_haertefall_spielfilm/1/261223_ein_unmoeglicher_haertefall_spielfilm_6660k_p37v17.mp4"&gt;Deutsch&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/#film=11775"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.themoviedb.org/movie/11775"&gt;TMDB 11775&lt;/a&gt; · &lt;a href="https://www.imdb.com/title/tt0138524/"&gt;IMDb tt0138524&lt;/a&gt;&lt;/p&gt;</description>
   </item>
 </channel>
 </rss>
