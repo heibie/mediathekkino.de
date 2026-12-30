@@ -24,7 +24,7 @@
   const LOCAL = !location.hostname.includes('.');
   const DS = 'http://127.0.0.1:8420/api/mediathekkino/';
   const LIVE = 'https://mediathekkino.de/data/';
-  const ds = { on: false, have: {}, videos: {}, queue: {}, busy: {} };
+  const ds = { on: false, plex: null, have: {}, videos: {}, queue: {}, busy: {} };
 
   const state = { all: [], items: [], current: 0, min: 0, sort: 'new', channels: new Set(), genres: new Set(), countries: new Set(), q: '', ivo: false };
   const score = (s) => s.imdb_rating ?? (s.tmdb_rating - 0.3);
@@ -96,7 +96,7 @@
         <span class="l-title"><b>${esc(s.title)}</b><span>${esc(meta)}${(() => {
           const comp = Object.keys(s.season_dates || {}).map(Number).filter((k) => seasonComplete(s, k));
           return comp.length ? ` <small class="season-complete-hint">✓ ${comp.length === 1 ? `Staffel ${comp[0]}` : `${comp.length} Staffeln`} komplett</small>` : '';
-        })()}</span></span>
+        })()}${dsListMark(s)}</span></span>
         <span class="l-channel">${esc(channels)}<small>${eps.length === 1 ? '1 Folge' : eps.length + ' Folgen'}</small>${(() => {
           const u = nextExpiry(eps);
           return u < 9e9 ? `<small class="${u - NOW < SOON ? 'soon' : ''}" title="Dann läuft die erste der Folgen ab">${u - NOW < SOON ? '⏰ ' : ''}erste bis ${fmtDay(u)}</small>` : '';
@@ -207,7 +207,7 @@
     };
     const seasonsHtml = seasonKeys.map((k, i) => [k, bySeason.get(k)]).map(([k, es], i) => `
       <details class="season"${i === 0 ? ' open' : ''}>
-        <summary>${k ? `Staffel ${k}` : 'Folgen'}${seasonDate(s, k)}${seasonComplete(s, k) ? ' <span class="ep-badge season-complete" title="Alle Folgen dieser Staffel sind in der Mediathek">✓ komplett</span>' : ''} <small>${es.length} ${es.length === 1 ? 'Folge' : 'Folgen'} online${es.some(isNew) ? ' · <b class="ep-new-text">mit neuen Folgen</b>' : es.some(isBack) ? ' · wieder online' : ''}</small></summary>
+        <summary>${k ? `Staffel ${k}` : 'Folgen'}${seasonDate(s, k)}${seasonComplete(s, k) ? ' <span class="ep-badge season-complete" title="Alle Folgen dieser Staffel sind in der Mediathek">✓ komplett</span>' : ''}${dsSeasonBadge(s, es)} <small>${es.length} ${es.length === 1 ? 'Folge' : 'Folgen'} online${es.some(isNew) ? ' · <b class="ep-new-text">mit neuen Folgen</b>' : es.some(isBack) ? ' · wieder online' : ''}</small></summary>
         ${dsSeason(s, k, es)}<ol class="episodes${ds.on ? ' with-dl' : ''}">${es.map((e) => `
           <li><span class="ep-no">${esc(epLabel(e))}</span><span class="ep-title">${badge(e)}${esc(e.title || '')}</span>
             ${dsCell(s, e)}<span class="ep-links">${e.offers.map((o) => `<a href="${esc(o.url)}" target="_blank" rel="noopener" title="${esc(chName(o.channel))}${o.duration ? ', ' + o.duration + ' min' : ''}${o.since ? ', seit ' + fmtDate(o.since) : ''}${o.until ? ', verfügbar bis ' + fmtDay(o.until) : ''}">▶ ${esc(chName(o.channel))}${o.ov ? ' <small>+OV</small>' : ''}</a>`).join('')}</span>${epUntil(e)}</li>`).join('')}
@@ -248,7 +248,30 @@
     for (const o of offers) { const v = vids[`${e.s}|${e.e}|${o.channel}`]; if (v) return v; }
     return offers[0]?.url || '';
   }
-  const dsHave = (s, e) => !!(ds.have[s.tmdb_id] && ds.have[s.tmdb_id].set.has(`${e.s}|${e.e}`));
+  const dsHave = (s, e) => !!((ds.have[s.tmdb_id] && ds.have[s.tmdb_id].set.has(`${e.s}|${e.e}`)) ||
+    (ds.plex && ds.plex[s.tmdb_id] && ds.plex[s.tmdb_id].has(`${e.s}|${e.e}`)));
+  // ladbare Folgen (mit Staffelangabe, noch nicht abgelaufen) einer Liste: [vorhanden, fehlend]
+  function dsCount(s, es) {
+    const eps = es.filter((e) => e.s && e.offers.some((o) => !(o.until && o.until < NOW)));
+    const have = eps.filter((e) => dsHave(s, e)).length;
+    return [have, eps.length - have];
+  }
+  // Serienliste: grün = alles da, was online ist; gelb = teilweise da, mind. eine Folge zu laden
+  function dsListMark(s) {
+    if (!ds.plex) return '';
+    const [have, miss] = dsCount(s, visibleEps(s));
+    if (!have) return '';
+    return miss ? ` <small class="plex-part" title="Teilweise in Plex – ${miss} ${miss === 1 ? 'Folge' : 'Folgen'} zu laden">◐ Plex · ${miss} zu laden</small>`
+      : ' <small class="plex-have" title="Alle Folgen, die online sind, liegen schon in Plex">✓ Plex</small>';
+  }
+  // Staffel (auch eingeklappt): was gibt es zu laden?
+  function dsSeasonBadge(s, es) {
+    if (!ds.plex) return '';
+    const [have, miss] = dsCount(s, es);
+    if (!have && !miss) return '';
+    if (!miss) return ' <span class="ep-badge ds-all" title="Alle Folgen dieser Staffel liegen schon in Plex">✓ in Plex</span>';
+    return ` <span class="ep-badge ds-miss" title="${have ? have + ' schon da, ' : ''}${miss} zu laden">📥 ${miss} zu laden</span>`;
+  }
   function dsCell(s, e) {
     if (!ds.on || !e.s) return '';
     if (dsHave(s, e)) return '<span class="ep-dl have" title="Schon auf dem NAS">✓</span>';
@@ -290,6 +313,15 @@
     renderDetail(s, true);
     detail.querySelectorAll('details.season').forEach((d, i) => { if (open[i] != null) d.open = open[i]; });
     detail.scrollTop = y;
+  }
+  function dsLoadPlex(force) {
+    return fetch(DS + 'serien' + (force ? '?refresh=1' : ''), { cache: 'no-store' }).then((r) => r.json()).then((d) => {
+      if (!d.plex) return;
+      ds.on = true;
+      ds.plex = {};
+      Object.entries(d.plex).forEach(([k, v]) => { ds.plex[k] = new Set(v.map(([a, b]) => `${a}|${b}`)); });
+      if (state.all.length) applyFilters(currentId());
+    }).catch(() => {});
   }
   function dsPoll() {
     return fetch(DS + 'status', { cache: 'no-store' }).then((r) => r.json()).then((d) => {
@@ -335,6 +367,7 @@
       if (b2 && s) dsSend(s, dsMissing(s, visibleEps(s).filter((e) => e.s === +b2.dataset.dlSeason)), b2);
     });
     dsPoll();
+    dsLoadPlex();
   }
 
   // Steuerung

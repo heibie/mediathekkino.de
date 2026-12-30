@@ -578,3 +578,7 @@ button.ep-dl:hover { border-color: var(--accent); }
 .ep-dl small { font-size: 0.65rem; margin-left: 0.1rem; }
 .ds-season { margin: 0.2rem 0.75rem 0.5rem; font-size: 0.8rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.4rem 0.8rem; align-items: center; }
 .ds-season .plex-dl { font-size: 0.8rem; }
+.l-title small.plex-part { font-size: 0.75rem; margin-left: 0.3rem; color: #fcd34d; }
+.l-title small.plex-have { color: #86efac; }
+.ep-badge.ds-miss { background: rgba(252, 211, 77, 0.18); color: #fcd34d; }
+.ep-badge.ds-all { background: rgba(134, 239, 172, 0.15); color: #86efac; }
