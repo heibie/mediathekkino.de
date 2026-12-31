@@ -13,6 +13,13 @@
   const list = $('.film-list');
   const backdrop = $('.backdrop-img');
   const state = { all: [], items: [], current: 0, kind: 'hoerspiel', sort: 'new', genres: new Set(), channels: new Set(), q: '' };
+  // ── Nur lokal (MAMP, z. B. https://mediathekkino:444): Abgleich mit dem Hörspielordner auf dem NAS und
+  // Download einzelner Folgen, Werke bzw. Staffeln über die Downloadstation (http://127.0.0.1:8420,
+  // ~/Sites/downloadstation, Modul hoerspiele.py – dort auch Ablage und MP3-Tags). Live alles aus.
+  const LOCAL = !location.hostname.includes('.');
+  const DS = 'http://127.0.0.1:8420/api/mediathekkino/';
+  const LIVE = 'https://mediathekkino.de/data/';
+  const ds = { on: false, list: null, st: {}, queue: {}, busy: {} };
   const genreOf = (w) => w.genre || 'Sonstige';
   const img = (w, size) => w.image ? w.image.replace(/w=\d+/, 'w=' + size) : '';
   const unit = (n) => n === 1 ? '1 Folge' : `${n.toLocaleString('de-DE')} Folgen`;
@@ -83,7 +90,7 @@
     li.className = 'no-rating';
     li.innerHTML = `
       ${w.image ? `<img src="${esc(img(w, 92))}" alt="" loading="lazy" class="square">` : '<span class="l-noimg"></span>'}
-      <span class="l-title"><b>${badge(w)}${esc(w.title)}</b><span>${esc(meta)}</span></span>
+      <span class="l-title"><b>${badge(w)}${esc(w.title)}</b><span>${esc(meta)}${dsListMark(w)}</span></span>
       <span class="l-channel">${esc(w.sender)}<small>${esc(genreOf(w))}</small>${w.until ? `<small class="${w.until - NOW < SOON ? 'soon' : ''}">${w.until - NOW < SOON ? '⏰ ' : ''}bis ${fmtDay(w.until)}</small>` : ''}</span>`;
     li.addEventListener('click', () => select(i, { open: true }));
     li.addEventListener('keydown', (e) => { if (e.key === 'Enter') select(i, { open: true }); });
@@ -118,9 +125,10 @@
 
   // Details pro Titel liegen in data/hoerspiel/<id>.json (zugleich das maschinenlesbare JSON)
   const cache = new Map();
-  const loadDetail = (id) => cache.get(id) || cache.set(id, fetch(`data/hoerspiel/${encodeURIComponent(id)}.json`).then((r) => r.json())).get(id);
+  const detailUrl = (id) => (LOCAL && !useLocalData ? LIVE : 'data/') + `hoerspiel/${encodeURIComponent(id)}.json`;
+  const loadDetail = (id) => cache.get(id) || cache.set(id, fetch(detailUrl(id)).then((r) => r.json())).get(id);
 
-  function renderDetail(w) {
+  function renderDetail(w, rerender) {
     const meta = [{ hoerbuch: 'Hörbuch/Lesung', kinder: 'Für Kinder' }[w.kind] || 'Hörspiel', genreOf(w) !== 'Sonstige' && genreOf(w),
       unit(w.n_parts)].filter(Boolean).join(' · ');
     detail.innerHTML = `
@@ -135,20 +143,23 @@
     cover.innerHTML = big ? `<img src="${esc(img(w, 400))}" alt="">` : `<div class="cover-fallback">${esc(w.title)}</div>`;
     loadDetail(w.id).then((d) => {
       if (state.items[state.current]?.id !== w.id) return;
+      cur = d;
       const body = detail.querySelector('.hs-body');
       body.innerHTML = `${credits(d.credits)}
         ${d.text ? `<p class="overview hs-text">${esc(d.text)}</p>` : ''}
-        ${reihe(d)}
+        ${reihe(d, w)}
         ${d.dra ? `<p class="json-link"><a href="${esc(d.dra)}" target="_blank" rel="noopener">ARD Hörspieldatenbank: Besetzung &amp; Hintergründe</a></p>` : ''}
         <p class="json-link"><a href="data/hoerspiel/${esc(encodeURIComponent(w.id))}.json" target="_blank" rel="noopener" title="Alle Angaben maschinenlesbar, inkl. Links zu den MP3-Dateien">{ } Daten als JSON</a></p>`;
     }).catch(() => { detail.querySelector('.hs-body').innerHTML = '<p class="empty">Details konnten nicht geladen werden.</p>'; });
+    if (LOCAL && !rerender) dsLoad(w.id);
   }
+  let cur = null;   // Details der gezeigten Reihe
 
   const note = (x) => [x.duration && fmtLen(x.duration), x.until && `bis ${fmtDay(x.until)}`].filter(Boolean).join(' · ');
   const fileRow = (x) => x.mp3 ? `<div class="files"><span>⬇ Datei:</span><a href="${esc(x.mp3)}" download>MP3</a></div>` : '';
 
   // Reihe: prominenter Link auf die Reihenseite, darunter die Folgen (nach Staffel, neueste Staffel offen)
-  function reihe(d) {
+  function reihe(d, w) {
     const by = new Map();
     d.parts.forEach((e) => { const k = e.season || 0; by.has(k) || by.set(k, []); by.get(k).push(e); });
     const keys = [...by.keys()].sort((a, b) => (b || -1) - (a || -1));
@@ -157,9 +168,9 @@
       const info = [e.n && (e.season ? `S${e.season} F${e.n}` : `Folge ${e.n}`), e.duration && fmtLen(e.duration),
         e.until && `<span class="${soon ? 'soon' : ''}">${soon ? '⏰ ' : ''}bis ${fmtDay(e.until)}</span>`].filter(Boolean);
       const links = [e.page && `<a href="${esc(e.page)}" target="_blank" rel="noopener">▶ ARD Sounds</a>`,
-        e.mp3 && `<a class="ep-file" href="${esc(e.mp3)}" download title="MP3-Datei">⬇ MP3</a>`].filter(Boolean);
+        e.mp3 && `<a class="ep-file" href="${esc(e.mp3)}" download title="MP3-Datei">⬇ MP3</a>`, ...dsWerkBtn(d, e)].filter(Boolean);
       return `
-      <li${e.image ? ' class="has-img"' : ''}>${e.image ? `<img class="hs-ep-img" src="${esc(e.image)}" alt="" loading="lazy">` : ''}<span class="hs-ep-title">${e.since && e.since <= NOW && NOW - e.since < FRESH ? '<span class="ep-badge ep-new-ep">Neue Folge</span>' : ''}${esc(e.title)}</span>
+      <li${e.image ? ' class="has-img"' : ''}>${e.image ? `<img class="hs-ep-img" src="${esc(e.image)}" alt="" loading="lazy">` : ''}<span class="hs-ep-title">${dsCell(d, e)}${e.since && e.since <= NOW && NOW - e.since < FRESH ? '<span class="ep-badge ep-new-ep">Neue Folge</span>' : ''}${esc(e.title)}</span>
         <span class="hs-ep-meta">${[...info, ...links].join('<span class="dot">·</span>')}</span></li>`;
     }).join('');
     // Suchtreffer in den Folgen oben zeigen
@@ -172,11 +183,158 @@
       </details>` : '';
     const seasons = keys.map((k, i) => `
       <details class="season"${i === 0 && !hitBox ? ' open' : ''}>
-        <summary>${k ? `Staffel ${k}` : 'Folgen'} <small>${by.get(k).length} ${by.get(k).length === 1 ? 'Folge' : 'Folgen'} online</small></summary>
-        <ol class="episodes hs-eps">${rows(by.get(k))}</ol>
+        <summary>${k ? `Staffel ${k}` : 'Folgen'}${dsSeasonBadge(d, by.get(k))} <small>${by.get(k).length} ${by.get(k).length === 1 ? 'Folge' : 'Folgen'} online</small></summary>
+        ${dsSeason(d, k, by.get(k))}<ol class="episodes hs-eps">${rows(by.get(k))}</ol>
       </details>`).join('');
     return `${d.series_page ? `<div class="offers"><a class="offer" href="${esc(d.series_page)}" target="_blank" rel="noopener">▶ Reihe bei ARD Sounds<small>${unit(d.parts.length)}</small></a></div>` : ''}
       <div class="seasons">${hitBox}${seasons}</div>`;
+  }
+
+  // ── Downloadstation (nur lokal) ─────────────────────────────────────────────
+  const dsSt = (d) => ds.st[d.id];
+  const dsHave = (d, e) => !!(dsSt(d) && dsSt(d).have.has(e.id));
+  const dsQ = (e) => e.mp3 && ds.queue[e.mp3];
+  const dsBusy = (e) => { const q = dsQ(e); return q && q.status !== 'error'; };
+  const dsCounted = (d, es) => { const st = dsSt(d); return st ? es.filter((e) => st.counted.has(e.id) && e.mp3) : []; };
+  // Liste: grün = alles da, was online ist; gelb = teilweise da
+  function dsListMark(w) {
+    const h = ds.list && ds.list[w.id];
+    if (!h) return '';
+    const [have, total] = h;
+    return have >= total ? ' <small class="plex-have" title="Alle Folgen, die online sind, liegen schon auf dem NAS">✓ NAS</small>'
+      : ` <small class="plex-part" title="Teilweise auf dem NAS – ${total - have} ${total - have === 1 ? 'Folge' : 'Folgen'} zu laden">◐ NAS · ${total - have} zu laden</small>`;
+  }
+  function dsSeasonBadge(d, es) {
+    if (!dsSt(d)) return '';
+    const c = dsCounted(d, es);
+    const have = c.filter((e) => dsHave(d, e)).length;
+    const miss = c.length - have;
+    if (!have) return '';
+    if (!miss) return ' <span class="ep-badge ds-all" title="Alle Folgen sind schon auf dem NAS">✓ alle da</span>';
+    return ` <span class="ep-badge ds-miss" title="${have} schon da, ${miss} zu laden">📥 ${miss} zu laden</span>`;
+  }
+  function dsCell(d, e) {
+    if (!ds.on || !dsSt(d)) return '';
+    if (dsHave(d, e)) return '<span class="ep-dl have" title="Schon auf dem NAS">✓</span>';
+    const q = dsQ(e);
+    if (q && q.status !== 'error') {
+      const t = q.status === 'done' ? ['✓', 'Geladen'] : q.status === 'downloading' ? ['⏳', `Lädt${q.percent != null ? ' ' + q.percent + ' %' : ''}`] : ['⏳', 'In der Warteschlange'];
+      return `<span class="ep-dl ${q.status}" title="${t[1]}">${t[0]}${q.status === 'downloading' && q.percent != null ? `<small>${q.percent}%</small>` : ''}</span>`;
+    }
+    return e.mp3 ? `<button type="button" class="ep-dl" data-dl-part="${esc(e.id)}" title="${q ? 'Fehler beim letzten Versuch – nochmal laden' : 'Folge aufs NAS laden'}">${q ? '⚠' : '📥'}</button>` : '';
+  }
+  // Mehrteiler in einer Sammelreihe (Tyll in „Große Geschichten“): alle Teile des Werks auf einmal
+  function dsWerkBtn(d, e) {
+    const st = dsSt(d);
+    const werk = st && st.werke[e.id];
+    if (!ds.on || !werk || st.folder) return [];
+    const parts = d.parts.filter((x) => st.werke[x.id] === werk);
+    const miss = parts.filter((x) => x.mp3 && !dsHave(d, x) && !dsBusy(x));
+    return miss.length > 1 ? [`<button type="button" class="link-btn ds-werk" data-dl-werk="${esc(werk)}" title="${esc(werk)}">📥 alle ${miss.length} Teile</button>`] : [];
+  }
+  function dsSeason(d, k, es) {
+    const st = dsSt(d);
+    if (!ds.on || !st) return '';
+    if (!st.folder && Object.keys(st.werke).length) return '';   // Sammelreihe: nur Folgen/Werke einzeln
+    const c = dsCounted(d, es);
+    const have = c.filter((e) => dsHave(d, e)).length;
+    const miss = es.filter((e) => e.mp3 && !dsHave(d, e) && !dsBusy(e) && st.counted.has(e.id));
+    const where = st.folder ? `Ordner „${esc(st.folder)}“ · ${have} von ${c.length} schon da` : 'Neue Reihe – der Ordner wird beim ersten Download angelegt';
+    const btn = miss.length ? ` <button type="button" class="plex-dl" data-dl-season="${k}">📥 ${miss.length === c.length ? (k ? 'Ganze Staffel' : 'Alle Folgen') : `${miss.length} fehlende ${miss.length === 1 ? 'Folge' : 'Folgen'}`} laden</button>` : '';
+    return `<p class="ds-season">${where}${btn}</p>`;
+  }
+  const dsPost = (path, body) => fetch(DS + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+    .then((r) => r.json());
+  // Erst planen; fehlt der Autor (oder stammt er nur aus der Beschreibung), vorher fragen – dann laden
+  async function dsSend(d, ids, btn) {
+    if (!ids.length) return;
+    const label = btn && btn.textContent;
+    if (btn) { btn.disabled = true; btn.textContent = '⏳'; }
+    try {
+      const plan = await dsPost('hoerspiel/plan', { id: d.id, parts: ids });
+      if (plan.status !== 'ok') throw new Error(plan.message);
+      const artists = {};
+      for (const g of plan.groups) {
+        if (!g.need_artist || !g.files.length) continue;
+        const a = window.prompt(`Autor / Interpret für „${g.folder}“${g.new_folder ? ' (neuer Ordner)' : ''}?\n`
+          + (g.artist ? `Vorschlag aus der ARD-Beschreibung – bitte prüfen.` : 'Nicht gefunden – bitte eintragen (leer lassen = ohne Interpret).'), g.artist || '');
+        if (a === null) { if (btn) { btn.disabled = false; btn.textContent = label; } return; }
+        artists[g.key] = a.trim();
+      }
+      await dsPost('hoerspiel/download', { id: d.id, parts: ids, artists });
+      dsPoll();
+    } catch (err) {
+      if (btn) btn.textContent = '⚠ Downloadstation nicht erreichbar';
+    }
+  }
+  let dsTimer;
+  function dsRerender() {
+    const w = state.items[state.current];
+    if (!w || !cur || cur.id !== w.id) return;
+    const body = detail.querySelector('.hs-body .seasons')?.parentElement;
+    if (!body) return;
+    const open = [...detail.querySelectorAll('details.season')].map((x) => x.open);
+    const y = detail.scrollTop;
+    const holder = document.createElement('div');
+    holder.innerHTML = reihe(cur, w);
+    const old = detail.querySelector('.hs-body .seasons');
+    const oldOffers = old.previousElementSibling?.classList.contains('offers') ? old.previousElementSibling : null;
+    oldOffers?.remove();
+    old.replaceWith(...holder.children);
+    detail.querySelectorAll('details.season').forEach((x, i) => { if (open[i] != null) x.open = open[i]; });
+    detail.scrollTop = y;
+  }
+  function dsLoadList(force) {
+    return fetch(DS + 'hoerspiele' + (force ? '?refresh=1' : ''), { cache: 'no-store' }).then((r) => r.json()).then((x) => {
+      if (!x.have) return;
+      ds.on = true;
+      ds.list = x.have;
+      if (state.all.length) applyFilters(currentId());
+    }).catch(() => {});
+  }
+  function dsPoll() {
+    return fetch(DS + 'status', { cache: 'no-store' }).then((r) => r.json()).then((x) => {
+      const doneBefore = Object.values(ds.queue).filter((q) => q.status === 'done').length;
+      ds.queue = x.queue || {};
+      const done = Object.values(ds.queue).filter((q) => q.status === 'done').length;
+      if (done !== doneBefore && cur) dsLoad(cur.id, true);
+      dsRerender();
+      clearTimeout(dsTimer);
+      if (Object.values(ds.queue).some((q) => q.status === 'pending' || q.status === 'downloading')) dsTimer = setTimeout(dsPoll, 3000);
+      else if (done !== doneBefore) dsLoadList(true);
+    }).catch(() => {});
+  }
+  function dsLoad(id, force) {
+    if (!id || ds.busy[id] || (!force && ds.st[id])) return;
+    ds.busy[id] = true;
+    fetch(DS + 'hoerspiel?' + new URLSearchParams({ id }), { cache: 'no-store' }).then((r) => r.json()).then((x) => {
+      if (x.error && !x.counted) return;
+      ds.on = true;
+      ds.st[id] = { folder: x.folder, have: new Set(x.have || []), counted: new Set(x.counted || []), werke: x.werke || {} };
+      if (state.items[state.current]?.id === id) dsRerender();
+    }).catch(() => {}).finally(() => { delete ds.busy[id]; });
+  }
+  if (LOCAL) {
+    detail.addEventListener('click', (ev) => {
+      const d = cur;
+      if (!d) return;
+      const b1 = ev.target.closest('[data-dl-part]');
+      if (b1) { dsSend(d, [b1.dataset.dlPart], b1); return; }
+      const b2 = ev.target.closest('[data-dl-werk]');
+      if (b2) {
+        const st = dsSt(d);
+        dsSend(d, d.parts.filter((x) => st.werke[x.id] === b2.dataset.dlWerk && x.mp3 && !dsHave(d, x) && !dsBusy(x)).map((x) => x.id), b2);
+        return;
+      }
+      const b3 = ev.target.closest('[data-dl-season]');
+      if (b3) {
+        const st = dsSt(d);
+        const k = +b3.dataset.dlSeason;
+        dsSend(d, d.parts.filter((x) => (x.season || 0) === k && x.mp3 && !dsHave(d, x) && !dsBusy(x) && st.counted.has(x.id)).map((x) => x.id), b3);
+      }
+    });
+    dsPoll();
+    dsLoadList();
   }
 
   detail.addEventListener('click', (e) => {
@@ -253,7 +411,10 @@
     sync();
   }
 
-  fetch('data/hoerspiele.json', { cache: 'no-cache' })
+  // lokal den Live-Datenstand (gleiche Folgen-IDs wie die Downloadstation); ?lokal=1 → lokale Dateien
+  const useLocalData = !LOCAL || new URLSearchParams(location.search).has('lokal');
+  (useLocalData ? fetch('data/hoerspiele.json', { cache: 'no-cache' })
+    : fetch(LIVE + 'hoerspiele.json', { cache: 'no-cache' }).then((r) => r.ok ? r : Promise.reject()))
     .then((r) => r.json())
     .then((data) => {
       state.all = data.works;

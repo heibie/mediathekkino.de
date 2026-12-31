@@ -582,3 +582,6 @@ button.ep-dl:hover { border-color: var(--accent); }
 .l-title small.plex-have { color: #86efac; }
 .ep-badge.ds-miss { background: rgba(252, 211, 77, 0.18); color: #fcd34d; }
 .ep-badge.ds-all { background: rgba(134, 239, 172, 0.15); color: #86efac; }
+/* Hörspiele: Download-Knopf vor dem Folgentitel, „alle Teile“ eines Werks (nur lokal) */
+.hs-ep-title .ep-dl { display: inline-block; min-width: 1.6rem; margin-right: 0.45rem; text-align: center; }
+.hs-ep-meta .ds-werk { font-size: 0.78rem; color: #fcd34d; white-space: nowrap; }
