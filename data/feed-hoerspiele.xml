@@ -6,8 +6,17 @@
   <atom:link href="https://mediathekkino.de/feed-hoerspiele.xml" rel="self" type="application/rss+xml"/>
   <description>Neue Hörspiel-, Hörbuch- und Kinderreihen und neue Folgen bei ARD Sounds.</description>
   <language>de-de</language>
-  <lastBuildDate>Thu, 31 Dec 2026 13:25:05 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 31 Dec 2026 17:39:11 GMT</lastBuildDate>
   <ttl>360</ttl>
+  <item>
+    <title>Weltgeschichte vor der Haustür – 1 neue Folge: Wo Frau Holle zu Hause ist · MDR KULTUR</title>
+    <link>https://mediathekkino.de/hoerspiele.html#reihe=r91070176</link>
+    <guid isPermaLink="false">mediathekkino-hoerspiel-r91070176-20261231</guid>
+    <pubDate>Thu, 31 Dec 2026 15:00:00 GMT</pubDate>
+    <category>Hörbuch/Lesung</category>
+    <enclosure url="https://ondemand.unified.mdr.de/mdr/audio/weltweit/2026/12/30/mdrde-d3a51dbd-092b-4181-a0c8-ee927a35cd91.mp3128.mp3" type="audio/mpeg" length="0"/>
+    <description>&lt;p&gt;&lt;img src="https://api.ardmediathek.de/image-service/images/urn:ard:image:8451b80a9700c685?w=400&amp;amp;ch=9bdc8eae3fff1326" alt="" width="400"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Hörbuch/Lesung · Weltgeschichte vor der Haustür · MDR KULTUR&lt;/b&gt;&lt;/p&gt;&lt;p&gt;"Weltgeschichte vor der Haustür" begibt sich auf Spurensuche nach besonderen, kuriosen oder ganz gewöhnlichen Orten und Objekten, ergründet deren Geschichte und Bedeutung - und erzählt zugleich ein Stück Weltgeschichte.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Wo Frau Holle zu Hause ist – 40 min · bis 08.01.2032 – &lt;a href="https://www.ardsounds.de/episode/urn:ard:episode:818a7f0e55ce4c5c/"&gt;ARD Sounds&lt;/a&gt; · &lt;a href="https://ondemand.unified.mdr.de/mdr/audio/weltweit/2026/12/30/mdrde-d3a51dbd-092b-4181-a0c8-ee927a35cd91.mp3128.mp3"&gt;MP3&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/hoerspiele.html#reihe=r91070176"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.ardsounds.de/sendung/weltgeschichte-vor-der-haustuer/urn:ard:show:bab09d6ad2c3d858/"&gt;Reihe bei ARD Sounds&lt;/a&gt;&lt;/p&gt;</description>
+  </item>
   <item>
     <title>Die Maus zum Hören – 4 neue Folgen · Die Maus</title>
     <link>https://mediathekkino.de/hoerspiele.html#reihe=r69106028</link>
@@ -403,15 +412,6 @@
     <category>Für Kinder</category>
     <enclosure url="https://cdn-storage.br.de/d7/79/d7799be4-db76-4609-b8f1-bee53ca60203/d7799be4-db76-4609-b8f1-bee53ca60203_2.mp3" type="audio/mpeg" length="0"/>
     <description>&lt;p&gt;&lt;img src="https://api.ardmediathek.de/image-service/images/urn:ard:image:97cbe9b6498a4918?w=400&amp;amp;ch=2f8a223e9e8e93dd" alt="" width="400"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Für Kinder · Geschichten für Kinder · BR&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Hier findet ihr eine große Auswahl an Geschichten und Hörspielen für Kinder. Egal für welche Stimmung, hier werdet ihr fündig! Unsere Sammlung umfasst Geschichten über Abenteuer, Detektive, Tiere, Väter, Mütter und Familien. Es gibt sowohl gruselige ...&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Münchhausen - Geschichten mit Musik | Eine Geschichte ab 8 Jahren – 51 min – &lt;a href="https://www.ardsounds.de/episode/urn:ard:episode:3216a9264c72ab31/"&gt;ARD Sounds&lt;/a&gt; · &lt;a href="https://cdn-storage.br.de/d7/79/d7799be4-db76-4609-b8f1-bee53ca60203/d7799be4-db76-4609-b8f1-bee53ca60203_2.mp3"&gt;MP3&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/hoerspiele.html#reihe=r58715068"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.ardsounds.de/sendung/geschichten-fuer-kinder/urn:ard:show:c6039abe316d4045/"&gt;Reihe bei ARD Sounds&lt;/a&gt;&lt;/p&gt;</description>
-  </item>
-  <item>
-    <title>Weltgeschichte vor der Haustür – 1 neue Folge: O du fröhliche – der Hit eines Satirikers und Sozialarbeiters · MDR KULTUR</title>
-    <link>https://mediathekkino.de/hoerspiele.html#reihe=r91070176</link>
-    <guid isPermaLink="false">mediathekkino-hoerspiel-r91070176-20261217</guid>
-    <pubDate>Thu, 17 Dec 2026 15:00:00 GMT</pubDate>
-    <category>Hörbuch/Lesung</category>
-    <enclosure url="https://ondemand.unified.mdr.de/mdr/audio/weltweit/2026/12/10/mdrde-21c1259f-d015-4e4a-96aa-19467fd5f8ab.mp3128.mp3" type="audio/mpeg" length="0"/>
-    <description>&lt;p&gt;&lt;img src="https://api.ardmediathek.de/image-service/images/urn:ard:image:8451b80a9700c685?w=400&amp;amp;ch=9bdc8eae3fff1326" alt="" width="400"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Hörbuch/Lesung · Weltgeschichte vor der Haustür · MDR KULTUR&lt;/b&gt;&lt;/p&gt;&lt;p&gt;"Weltgeschichte vor der Haustür" begibt sich auf Spurensuche nach besonderen, kuriosen oder ganz gewöhnlichen Orten und Objekten, ergründet deren Geschichte und Bedeutung - und erzählt zugleich ein Stück Weltgeschichte.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;O du fröhliche – der Hit eines Satirikers und Sozialarbeiters – 42 min · bis 25.12.2031 – &lt;a href="https://www.ardsounds.de/episode/urn:ard:episode:818239ab2e018337/"&gt;ARD Sounds&lt;/a&gt; · &lt;a href="https://ondemand.unified.mdr.de/mdr/audio/weltweit/2026/12/10/mdrde-21c1259f-d015-4e4a-96aa-19467fd5f8ab.mp3128.mp3"&gt;MP3&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/hoerspiele.html#reihe=r91070176"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.ardsounds.de/sendung/weltgeschichte-vor-der-haustuer/urn:ard:show:bab09d6ad2c3d858/"&gt;Reihe bei ARD Sounds&lt;/a&gt;&lt;/p&gt;</description>
   </item>
 </channel>
 </rss>
