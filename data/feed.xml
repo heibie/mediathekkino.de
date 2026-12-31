@@ -6,8 +6,17 @@
   <atom:link href="https://mediathekkino.de/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Spielfilme, die neu in den Mediatheken von ARD, ZDF, ARTE, 3sat &amp; Co. stehen – mit IMDb- und TMDB-Wertungen.</description>
   <language>de-de</language>
-  <lastBuildDate>Thu, 31 Dec 2026 17:31:07 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 31 Dec 2026 22:42:20 GMT</lastBuildDate>
   <ttl>360</ttl>
+  <item>
+    <title>Er ist wieder da (2015) – ZDFneo · IMDb 7,0</title>
+    <link>https://mediathekkino.de/#film=318917</link>
+    <guid isPermaLink="false">mediathekkino-318917-1798756940</guid>
+    <pubDate>Thu, 31 Dec 2026 22:42:20 GMT</pubDate>
+    <category>Komödie</category>
+    <mk:tmdb>318917</mk:tmdb><mk:imdb>tt4176826</mk:imdb><mk:fsk>12</mk:fsk>
+    <description>&lt;p&gt;&lt;img src="https://image.tmdb.org/t/p/w342/sUldADqpv2HITwngsM8RKqn15zC.jpg" alt="Filmplakat Er ist wieder da" width="342"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;2015 · 116 min · Komödie · DE · FSK 12&lt;/b&gt;&lt;br&gt;IMDb 7,0 · TMDB 6,8&lt;/p&gt;&lt;p&gt;Er ist wieder da, der Führer. Knapp 70 Jahre nach seinem unrühmlichen Abgang erwacht Adolf Hitler im Berlin der Gegenwart. Ohne Krieg, ohne Partei, ohne Eva. Im tiefsten Frieden, unter Angela Merkel und vielen tausend Ausländern startet er, was man am wenigsten von ihm erwartet hätte: eine Karriere im Fernsehen. Denn das Volk, dem er bei seiner Reise durch das neue Deutschland begegnet, hält ihn für einen politisch nicht ganz korrekten Comedian und macht ihn zum gefeierten TV-Star. Und das, obwohl sich Adolf Hitler seit 1945 äußerlich und innerlich keinen Deut verändert hat.&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.zdf.de/video/filme/er-ist-wieder-da-movie-100/er-ist-wieder-da-100"&gt;▶ ZDFneo&lt;/a&gt; (bis 30.01.2027)&lt;/p&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/#film=318917"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.themoviedb.org/movie/318917"&gt;TMDB 318917&lt;/a&gt; · &lt;a href="https://www.imdb.com/title/tt4176826/"&gt;IMDb tt4176826&lt;/a&gt;&lt;/p&gt;</description>
+  </item>
   <item>
     <title>Chinatown (1974) – ARTE (nur als Datei) · IMDb 8,1</title>
     <link>https://mediathekkino.de/#film=829</link>
@@ -448,15 +457,6 @@
     <category>Liebesfilm</category><category>Komödie</category><category>Krimi</category>
     <mk:tmdb>1389</mk:tmdb><mk:imdb>tt0120780</mk:imdb><mk:fsk>12</mk:fsk>
     <description>&lt;p&gt;&lt;img src="https://image.tmdb.org/t/p/w342/k8bQcO1tXzq0nskb6tJrkhi62yq.jpg" alt="Filmplakat Out of Sight" width="342"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;1998 · 123 min · Liebesfilm, Komödie, Krimi · US · FSK 12&lt;/b&gt;&lt;br&gt;IMDb 7,0 · TMDB 6,7 · Rotten Tomatoes 94 %&lt;/p&gt;&lt;p&gt;Jack Foley ist der erfolgreichste Bankräuber im ganzen Land. An dem Tag, als er aus dem Gefängnis ausbricht, stiehlt er etwas, das viel wertvoller ist als Geld: das Herz von Karen Sisco. Sie ist klug, sie ist sexy, und unglücklicherweise - für Jack - ist sie Federal Marshal von Beruf. Die beiden wollen herausfinden, ob zwischen ihnen mehr ist... als nur das Gesetz.&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.3sat.de/film/spielfilm/out-of-sight-100.html"&gt;▶ 3sat&lt;/a&gt; (bis 26.01.2027)&lt;/p&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/#film=1389"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.themoviedb.org/movie/1389"&gt;TMDB 1389&lt;/a&gt; · &lt;a href="https://www.imdb.com/title/tt0120780/"&gt;IMDb tt0120780&lt;/a&gt;&lt;/p&gt;</description>
-  </item>
-  <item>
-    <title>Momo (1986) – ZDF · IMDb 6,5</title>
-    <link>https://mediathekkino.de/#film=2265</link>
-    <guid isPermaLink="false">mediathekkino-2265-1798372457</guid>
-    <pubDate>Sun, 27 Dec 2026 11:54:17 GMT</pubDate>
-    <category>Komödie</category><category>Fantasy</category><category>Science Fiction</category><category>Familie</category><category>Mystery</category>
-    <mk:tmdb>2265</mk:tmdb><mk:imdb>tt0091537</mk:imdb><mk:fsk>6</mk:fsk>
-    <description>&lt;p&gt;&lt;img src="https://image.tmdb.org/t/p/w342/wth0MTgrfuekyrXxM0d6DjoTV7X.jpg" alt="Filmplakat Momo" width="342"&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;1986 · 101 min · Komödie, Fantasy, Science Fiction · DE/IT · FSK 6&lt;/b&gt;&lt;br&gt;IMDb 6,5 · TMDB 7,0&lt;/p&gt;&lt;p&gt;Die kleine Momo lebt außerhalb eines Städtchens in einem Amphitheater. Sie ist bei all ihren Freunden sehr beliebt. Sie besitzt nämlich die Gabe, den Menschen zuzuhören und sie ihre Sorgen vergessen zu lassen. Eines Tages wird diese Idylle jedoch durch das Auftauchen von grau gekleideten Herren zerstört, die die Menschen zum Zeitsparen überreden wollen. Bald sind auch Momos Freunde von dieser Idee begeistert und haben keine Zeit mehr für Muße und Freizeit, weil sie nun wie besessen arbeiten. Nur Momo durchschaut das falsche Spiel der grauen Herren und wird dadurch zu einer großen Gefahr für deren Plan, den Menschen alle Zeit zu stehlen. Da ihre Freunde ihr nicht mehr zuhören, macht sich Momo auf den Weg zu Meister Hora, dem Wächter der Zeit. Dort hofft sie Hilfe zu finden. Doch die Zeitdiebe folgen Momo heimlich ...&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.zdf.de/video/filme/momo-movie-100/momo-100"&gt;▶ ZDF&lt;/a&gt; (bis 26.01.2027)&lt;/p&gt;&lt;p&gt;&lt;a href="https://mediathekkino.de/#film=2265"&gt;Auf Mediathek-Kino ansehen&lt;/a&gt; · &lt;a href="https://www.themoviedb.org/movie/2265"&gt;TMDB 2265&lt;/a&gt; · &lt;a href="https://www.imdb.com/title/tt0091537/"&gt;IMDb tt0091537&lt;/a&gt;&lt;/p&gt;</description>
   </item>
 </channel>
 </rss>
