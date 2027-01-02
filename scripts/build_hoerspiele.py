@@ -165,7 +165,8 @@ def sets(state):
     d = gql("query($ids: [String!]!) { programSetsByIdsList(ids: $ids) { %s } }" % SET_FIELDS, {"ids": list(extra)})
     for n in d.get("programSetsByIdsList") or []:
         add([n], "extra" if n["id"] in EXTRA_SETS else "auto")
-        out[n["id"]]["force"] = extra.get(n["id"])
+        if n["id"] in out:      # Reihen ohne Folgen (alles abgelaufen) nimmt add() nicht auf
+            out[n["id"]]["force"] = extra.get(n["id"])
     return [x for x in out.values() if x["id"] not in BLOCK_SETS]
 
 
