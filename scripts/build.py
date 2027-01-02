@@ -173,11 +173,19 @@ NOT_FILM_TOPIC = re.compile(
 # („Tatort – Blinder Fleck“, „Polizeiruf 110 – Abwärts“) – nie Spielfilme im Sinne der Seite
 EPISODE_TOPIC = re.compile(r"^(tatort|polizeiruf)\b", re.I)
 MULTIPART = re.compile(r"\(\d+/\d+\)")
+# Handausschlüsse: Sendungen, die genauso heißen wie ein Kinofilm und ähnlich lang sind, aber etwas
+# anderes sind. Titel (norm) → Muster in der Beschreibung; der echte Film bleibt dadurch möglich.
+NOT_THE_FILM = {
+    "schone bescherung": re.compile(r"trude herr|brettl-spitzen", re.I),   # Theaterstück (WDR), BR-Show
+}
 
 
 def is_film_candidate(x):
     ch, topic, url = x["channel"], x["topic"] or "", x["url_website"] or ""
     if EPISODE_TOPIC.search(topic) or "/tatort/" in url or MULTIPART.search(x["title"] or ""):
+        return False
+    wrong = NOT_THE_FILM.get(norm(clean_title(x["title"] or "")))
+    if wrong and wrong.search(x["description"] or ""):
         return False
     if ch in ZDF_FAMILY:
         return bool(FILM_URL.search(url))          # ZDF/3sat sortieren Filme unter /film(e)/
