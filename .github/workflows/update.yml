@@ -106,6 +106,10 @@ jobs:
           ssh-keyscan -H -p 22 "$DEPLOY_HOST" >> ~/.ssh/known_hosts 2>/dev/null
           rsync -az --delete -e "ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=yes" \
             data/hoerspiel/ "$DEPLOY_USER@$DEPLOY_HOST:${DEPLOY_PATH%/}/data/hoerspiel/"
+          # Gesamtdatei aller Reihen mit Folgen (für Apps)
+          python3 scripts/export_entries.py --hoerspiele
+          rsync -az -e "ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=yes" \
+            data/alle-hoerspiele.json "$DEPLOY_USER@$DEPLOY_HOST:${DEPLOY_PATH%/}/data/alle-hoerspiele.json"
 
       # Grenzfälle der Schlagwort-Erkennung (mögliche neue Hörspielreihen) → Issue zum Prüfen
       - name: Hörspiel-Kandidaten melden

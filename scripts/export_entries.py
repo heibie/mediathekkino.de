@@ -3,13 +3,18 @@
 Mediathek-Kino: schreibt pro Film und Serie eine maschinenlesbare JSON-Datei
   data/film/<tmdb-id>.json   aus data/films.json
   data/serie/<tmdb-id>.json  aus data/series.json (+ data/series-videos.json für die Videodateien)
-mit allen Angaben zum Eintrag inkl. Links zu Mediathek-Seiten und Videodateien.
+mit allen Angaben zum Eintrag inkl. Links zu Mediathek-Seiten und Videodateien. Dazu je Bereich
+eine Gesamtdatei für Apps und andere Weiterverwender, mit denselben Einträgen wie die Einzeldateien:
+  data/alle-filme.json, data/alle-serien.json
+  data/alle-hoerspiele.json  aus data/hoerspiel/*.json, nur mit --hoerspiele
 
 Läuft im Deploy-Workflow vor dem rsync (die Dateien sind nicht im Git, siehe .gitignore);
-lokal zum Testen einfach aufrufen. Veraltete Dateien werden gelöscht.
+lokal zum Testen einfach aufrufen. Veraltete Dateien werden gelöscht. Die Hörspiel-Details gibt es
+nur im Daten-Workflow, deshalb läuft --hoerspiele dort (update.yml) und wird direkt hochgeladen.
 """
 
 import json
+import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -150,14 +155,34 @@ def write_all(kind, entries):
     return len(keep)
 
 
+def write_bundle(name, entries, generated):
+    """Gesamtdatei data/alle-<name>.json: {format, type, generated, count, entries: [Einzel-JSONs]}"""
+    (DATA / f"alle-{name}.json").write_text(json.dumps(
+        {"format": FORMAT, "type": name, "generated": generated, "count": len(entries), "entries": entries},
+        ensure_ascii=False, separators=(",", ":")))
+
+
+def hoerspiele():
+    overview = json.loads((DATA / "hoerspiele.json").read_text())
+    entries = [json.loads((DATA / "hoerspiel" / f"{w['id']}.json").read_text()) for w in overview["works"]]
+    write_bundle("hoerspiele", entries, overview["generated"])
+    print(f"Export: {len(entries)} Hörspielreihen → data/alle-hoerspiele.json")
+
+
 def main():
+    if "--hoerspiele" in sys.argv:
+        return hoerspiele()
     films = json.loads((DATA / "films.json").read_text())
-    n_f = write_all("film", [film(f, films["generated"]) for f in films["films"]])
+    entries = [film(f, films["generated"]) for f in films["films"]]
+    n_f = write_all("film", entries)
+    write_bundle("filme", entries, films["generated"])
     series = json.loads((DATA / "series.json").read_text())
     vp = DATA / "series-videos.json"
     videos = json.loads(vp.read_text()) if vp.exists() else {}
-    n_s = write_all("serie", [serie(s, videos, series["generated"]) for s in series["series"]])
-    print(f"Export: {n_f} Filme → data/film/, {n_s} Serien → data/serie/")
+    entries = [serie(s, videos, series["generated"]) for s in series["series"]]
+    n_s = write_all("serie", entries)
+    write_bundle("serien", entries, series["generated"])
+    print(f"Export: {n_f} Filme → data/film/, {n_s} Serien → data/serie/, dazu alle-filme.json und alle-serien.json")
 
 
 if __name__ == "__main__":

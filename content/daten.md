@@ -81,7 +81,7 @@ Die Seite [Statistik](statistik.html) fasst den aktuellen Bestand zusammen: wie 
 
 ### Gibt es die Daten zu einem Film oder einer Serie maschinenlesbar?
 
-Ja. Unter jedem Eintrag führt „{ } Daten als JSON“ zu einer Datei mit allen Angaben: Titel, IDs (TMDB, IMDb), Wertungen, Genres, Produktionsländer, Besetzung, Beschreibung, Plakat, Trailer und alle Angebote der Sender mit Verfügbarkeit, Link zur Mediathek-Seite und direkten Links zu den Videodateien. Bei Serien sind die Folgen nach Staffeln gegliedert, mit dem Vermerk, ob eine Staffel komplett in der Mediathek steht. Die Adressen sind fest: `mediathekkino.de/data/film/<TMDB-ID>.json` und `mediathekkino.de/data/serie/<TMDB-ID>.json`, aktualisiert mit jedem Datenlauf. Die Gesamtdaten liegen in [data/films.json](data/films.json) und [data/series.json](data/series.json). Für Hörspielreihen: `mediathekkino.de/data/hoerspiel/r<ARD-Sounds-ID>.json` mit allen Folgen, Links zu ARD Sounds und den MP3-Dateien; die Übersicht steht in [data/hoerspiele.json](data/hoerspiele.json).
+Ja. Unter jedem Eintrag führt „{ } Daten als JSON“ zu einer Datei mit allen Angaben: Titel, IDs (TMDB, IMDb), Wertungen, Genres, Produktionsländer, Besetzung, Beschreibung, Plakat, Trailer und alle Angebote der Sender mit Verfügbarkeit, Link zur Mediathek-Seite und direkten Links zu den Videodateien. Bei Serien sind die Folgen nach Staffeln gegliedert, mit dem Vermerk, ob eine Staffel komplett in der Mediathek steht. Die Adressen sind fest: `mediathekkino.de/data/film/<TMDB-ID>.json` und `mediathekkino.de/data/serie/<TMDB-ID>.json`, aktualisiert mit jedem Datenlauf. Alle Filme und Serien auf einmal gibt es in [data/alle-filme.json](data/alle-filme.json) und [data/alle-serien.json](data/alle-serien.json). Für Hörspielreihen: `mediathekkino.de/data/hoerspiel/r<ARD-Sounds-ID>.json` mit allen Folgen, Links zu ARD Sounds und den MP3-Dateien; alle Reihen auf einmal in [data/alle-hoerspiele.json](data/alle-hoerspiele.json). Mehr dazu unter [Hinweise für Entwickler](#entwickler).
 
 ### Was zeigt der Filter „🌐 OV“?
 
@@ -103,9 +103,27 @@ Bei ARTE ist der Dateilink eine Stream-Playlist (`.m3u8`), die sich z. B. in VLC
 
 Die Zuordnung zu TMDB läuft automatisch über Titel, Laufzeit, Jahr und Besetzung. Bei gleichnamigen Filmen oder knappen Beschreibungen kann sie danebenliegen. Fehler bitte an [kontakt@bielinski.de](mailto:kontakt@bielinski.de), am besten mit dem Link zum Film (über die Adresszeile lässt sich jeder Film direkt verlinken).
 
+### Ich möchte eine App oder einen Dienst mit den Daten bauen. Wie komme ich am besten daran? {#entwickler}
+
+Am einfachsten über die drei Gesamtdateien, statt jeden Eintrag einzeln abzurufen:
+
+- [data/alle-filme.json](data/alle-filme.json): alle Filme
+- [data/alle-serien.json](data/alle-serien.json): alle Serien mit Staffeln und Folgen
+- [data/alle-hoerspiele.json](data/alle-hoerspiele.json): alle Hörspielreihen mit Folgen
+
+Aufbau: `format` (Versionsnummer, steigt bei inkompatiblen Änderungen), `type`, `generated` (Zeitpunkt des Datenlaufs, UTC), `count` und `entries`. Jeder Eintrag sieht genauso aus wie die jeweilige Einzeldatei und enthält alle Angebote mit Verfügbarkeit und, soweit vorhanden, direkten Links zu Video- bzw. MP3-Dateien.
+
+Bitte beachten:
+
+- **Selten abrufen:** Die Daten ändern sich in der Regel zweimal am Tag. Bitte die Datei zwischenspeichern und beim nächsten Abruf den Header `If-Modified-Since` mitschicken. Ist nichts neu, antwortet der Server mit `304` und überträgt keine Daten. Komprimierung (gzip) ist eingeschaltet.
+- **Ablaufdatum prüfen:** Angebote können zwischen zwei Datenläufen verschwinden, maßgeblich ist `available_until`.
+- **Nicht-kommerziell:** TMDB- und IMDb-Daten dürfen nur nicht-kommerziell genutzt werden, und beide Quellen müssen in der App genannt werden. Für alles andere, auch Werbung oder Kaufpreise, bitte die Rechte direkt dort klären.
+
+Die Dateien `films.json`, `series.json` und `hoerspiele.json` sind für diese Webseite gedacht, ihr Aufbau kann sich jederzeit ändern. Über eine kurze Nachricht an [kontakt@bielinski.de](mailto:kontakt@bielinski.de) freue ich mich, dann kann ich bei Änderungen Bescheid geben.
+
 ### Gibt es die Daten auch maschinenlesbar?
 
-Ja, die komplette Liste liegt als [data/films.json](data/films.json) vor. Für die Weiterverwendung gelten die Bedingungen der jeweiligen Quellen (siehe Tabelle oben), insbesondere sind TMDB- und IMDb-Daten nur nicht-kommerziell nutzbar.
+Ja, als Gesamtdatei je Bereich, siehe [Hinweise für Entwickler](#entwickler). Für die Weiterverwendung gelten die Bedingungen der jeweiligen Quellen (siehe Tabelle oben), insbesondere sind TMDB- und IMDb-Daten nur nicht-kommerziell nutzbar.
 
 ## Technik
 

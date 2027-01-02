@@ -8,4 +8,5 @@ cron/_cfg.php
 data/film/
 data/serie/
 data/hoerspiel/
+data/alle-*.json
 data/hoerspiele-kandidaten.json

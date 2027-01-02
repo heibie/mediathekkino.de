@@ -37,8 +37,8 @@ jobs:
           sed -i "s#assets/style.css#assets/style.css?v=${GITHUB_SHA::8}#; s#assets/app.js#assets/app.js?v=${GITHUB_SHA::8}#; s#assets/serien.js#assets/serien.js?v=${GITHUB_SHA::8}#; s#assets/hoerspiele.js#assets/hoerspiele.js?v=${GITHUB_SHA::8}#; s#assets/statistik.js#assets/statistik.js?v=${GITHUB_SHA::8}#" index.html serien.html hoerspiele.html statistik.html page.php
 
           # nur die statische Seite ausliefern
-          # (data/hoerspiel/ – Details pro Hörspielreihe – lädt update.yml direkt hoch; als nicht
-          #  eingeschlossener Pfad bleibt er hier trotz --delete unangetastet)
+          # (data/hoerspiel/ und data/alle-hoerspiele.json lädt update.yml direkt hoch; als nicht
+          #  eingeschlossene Pfade bleiben sie hier trotz --delete unangetastet)
           rsync -az --delete -e "ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=yes" \
             --include='index.html' \
             --include='serien.html' \
@@ -61,6 +61,8 @@ jobs:
             --include='data/hoerspiele.json' \
             --include='data/feed-hoerspiele.xml' \
             --include='data/stats.json' \
+            --include='data/alle-filme.json' \
+            --include='data/alle-serien.json' \
             --include='data/film/***' \
             --include='data/serie/***' \
             --exclude='*' \
