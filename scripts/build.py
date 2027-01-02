@@ -178,6 +178,13 @@ MULTIPART = re.compile(r"\(\d+/\d+\)")
 NOT_THE_FILM = {
     "schone bescherung": re.compile(r"trude herr|brettl-spitzen", re.I),   # Theaterstück (WDR), BR-Show
 }
+# Feste Zuordnung Mediathek-Seite → TMDB-ID, wenn der Abgleich bei gleichnamigen Filmen danebengreift.
+# Geht dem Abgleich und seinem Cache vor.
+FORCE_TMDB = {
+    # Realverfilmung von 2014, nicht der gleichnamige Anime von 1989 (16859)
+    "https://www.kika.de/filme/videos/kikis-kleiner-lieferservice-106": 252391,
+    "https://www.zdf.de/kinder/filme/kikis-kleiner-lieferservice-100.html": 252391,
+}
 
 
 def is_film_candidate(x):
@@ -347,7 +354,11 @@ def match_tmdb(g):
         valid.append((hits, score, d))
     if not valid:
         return None
-    hits, score, d = max(valid, key=lambda v: (min(v[0], 3), v[1]))
+    return film_data(max(valid, key=lambda v: (min(v[0], 3), v[1]))[2])
+
+
+def film_data(d):
+    """TMDB-Details (/movie/{id} mit external_ids) → unsere Felder."""
     rt = d.get("runtime") or 0
     return {
         "tmdb_id": d["id"],
@@ -371,7 +382,8 @@ def enrich_tmdb(groups):
     now = time.time()
     lookups = 0
     for key, g in groups.items():
-        ck = f"{key}|{g['year'] or ''}"
+        forced = next((FORCE_TMDB[u] for u in g["offers"] if u in FORCE_TMDB), None)
+        ck = f"tmdb:{forced}" if forced else f"{key}|{g['year'] or ''}"
         c = tmdb_cache.get(ck)
         if c and (c.get("m") or now - c.get("t", 0) < MISS_RETRY_DAYS * 86400):
             g["tmdb"] = c.get("m")
@@ -381,7 +393,11 @@ def enrich_tmdb(groups):
             continue
         lookups += 1
         try:
-            m = match_tmdb(g)
+            if forced:
+                d = tmdb(f"/movie/{forced}", language="de-DE", append_to_response="external_ids")
+                m = film_data(d) if d else None
+            else:
+                m = match_tmdb(g)
         except requests.RequestException as e:
             log("TMDB-Fehler", g["title"], e)
             continue
