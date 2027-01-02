@@ -158,6 +158,8 @@
   const note = (x) => [x.duration && fmtLen(x.duration), x.until && `bis ${fmtDay(x.until)}`].filter(Boolean).join(' · ');
   const fileRow = (x) => x.mp3 ? `<div class="files"><span>⬇ Datei:</span><a href="${esc(x.mp3)}" download>MP3</a></div>` : '';
 
+  const castBtn = (d, e) => MKCast.button({ title: e.title, sub: d.title, image: e.image || img(d, 600) || '', videos: [{ label: 'MP3', url: e.mp3 }] });
+
   // Reihe: prominenter Link auf die Reihenseite, darunter die Folgen (nach Staffel, neueste Staffel offen)
   function reihe(d, w) {
     const by = new Map();
@@ -168,7 +170,7 @@
       const info = [e.n && (e.season ? `S${e.season} F${e.n}` : `Folge ${e.n}`), e.duration && fmtLen(e.duration),
         e.until && `<span class="${soon ? 'soon' : ''}">${soon ? '⏰ ' : ''}bis ${fmtDay(e.until)}</span>`].filter(Boolean);
       const links = [e.page && `<a href="${esc(e.page)}" target="_blank" rel="noopener">▶ ARD Sounds</a>`,
-        e.mp3 && `<a class="ep-file" href="${esc(e.mp3)}" download title="MP3-Datei">⬇ MP3</a>`, ...dsWerkBtn(d, e)].filter(Boolean);
+        e.mp3 && `<a class="ep-file" href="${esc(e.mp3)}" download title="MP3-Datei">⬇ MP3</a>${castBtn(d, e)}`, ...dsWerkBtn(d, e)].filter(Boolean);
       return `
       <li${e.image ? ' class="has-img"' : ''}>${e.image ? `<img class="hs-ep-img" src="${esc(e.image)}" alt="" loading="lazy">` : ''}<span class="hs-ep-title">${dsCell(d, e)}${e.since && e.since <= NOW && NOW - e.since < FRESH ? '<span class="ep-badge ep-new-ep">Neue Folge</span>' : ''}${esc(e.title)}</span>
         <span class="hs-ep-meta">${[...info, ...links].join('<span class="dot">·</span>')}</span></li>`;
@@ -201,8 +203,8 @@
     const h = ds.list && ds.list[w.id];
     if (!h) return '';
     const [have, total] = h;
-    return have >= total ? ' <small class="plex-have" title="Alle Folgen, die online sind, liegen schon auf dem NAS">✓ NAS</small>'
-      : ` <small class="plex-part" title="Teilweise auf dem NAS – ${total - have} ${total - have === 1 ? 'Folge' : 'Folgen'} zu laden">◐ NAS · ${total - have} zu laden</small>`;
+    return have >= total ? ' <small class="lib-have" title="Alle Folgen, die online sind, liegen schon auf dem NAS">✓ NAS</small>'
+      : ` <small class="lib-part" title="Teilweise auf dem NAS – ${total - have} ${total - have === 1 ? 'Folge' : 'Folgen'} zu laden">◐ NAS · ${total - have} zu laden</small>`;
   }
   function dsSeasonBadge(d, es) {
     if (!dsSt(d)) return '';
@@ -240,7 +242,7 @@
     const have = c.filter((e) => dsHave(d, e)).length;
     const miss = es.filter((e) => e.mp3 && !dsHave(d, e) && !dsBusy(e) && st.counted.has(e.id));
     const where = st.folder ? `Ordner „${esc(st.folder)}“ · ${have} von ${c.length} schon da` : 'Neue Reihe – der Ordner wird beim ersten Download angelegt';
-    const btn = miss.length ? ` <button type="button" class="plex-dl" data-dl-season="${k}">📥 ${miss.length === c.length ? (k ? 'Ganze Staffel' : 'Alle Folgen') : `${miss.length} fehlende ${miss.length === 1 ? 'Folge' : 'Folgen'}`} laden</button>` : '';
+    const btn = miss.length ? ` <button type="button" class="lib-dl" data-dl-season="${k}">📥 ${miss.length === c.length ? (k ? 'Ganze Staffel' : 'Alle Folgen') : `${miss.length} fehlende ${miss.length === 1 ? 'Folge' : 'Folgen'}`} laden</button>` : '';
     return `<p class="ds-season">${where}${btn}</p>`;
   }
   const dsPost = (path, body) => fetch(DS + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })

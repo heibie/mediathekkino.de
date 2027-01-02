@@ -23,16 +23,16 @@
 
   const score = (f) => f.imdb_rating ?? (f.tmdb_rating - 0.3);
 
-  // ── Nur lokal (MAMP, z. B. https://mediathekkino:444): Plex-Bestand + Download über die Downloadstation ──
+  // ── Nur lokal (MAMP, z. B. https://mediathekkino:444): Jellyfin-Bestand + Download über die Downloadstation ──
   // Die Downloadstation (http://127.0.0.1:8420, ~/Sites/downloadstation) liefert den Bestand der
-  // Plex-Bibliothek „Filme“ und nimmt Filme per Knopfdruck in die Warteschlange. Auf der Live-Seite
+  // Jellyfin-Bibliothek „Filme“ und nimmt Filme per Knopfdruck in die Warteschlange. Auf der Live-Seite
   // ist das alles aus; läuft die Downloadstation nicht, fehlt einfach die Markierung.
   const LOCAL = !location.hostname.includes('.');   // lokaler MAMP-Host ohne Domain, nie die Live-Seite
   const DS = 'http://127.0.0.1:8420/api/mediathekkino/';
-  const plex = { lib: null, queue: {} };
+  const jelly = { lib: null, queue: {} };
   const normT = (t) => (t || '').toLowerCase().normalize('NFKD').replace(/[^\x00-\x7f]/g, '').replace(/[^a-z0-9]+/g, '');
-  const inPlex = (f) => {
-    const l = plex.lib;
+  const inLib = (f) => {
+    const l = jelly.lib;
     if (!l) return null;
     if (l.tmdb.has(f.tmdb_id) || (f.imdb_id && l.imdb.has(f.imdb_id))) return true;
     return [f.title, f.original_title].some((t) => t && f.year &&
@@ -93,14 +93,14 @@
       (skip === 'land' || !state.countries.size || (f.countries || []).some((c) => state.countries.has(c))) &&
       (state.fsk == null || (f.fsk != null && f.fsk <= state.fsk));
     const base = (f) => pass(f);
-    const plexOk = (f) => !state.notPlex || inPlex(f) === false;
-    const films = state.all.filter((f) => base(f) && visibleOffers(f).length && plexOk(f));
+    const libOk = (f) => !state.notLib || inLib(f) === false;
+    const films = state.all.filter((f) => base(f) && visibleOffers(f).length && libOk(f));
     // Zahlen an den Sender-/Genre-Chips: so viele Filme stünden in der Liste, wenn man den Chip
     // (zusätzlich) wählt – mit allen übrigen Filtern inkl. Suche, OV
     const offerOk = (o) => !(o.until && o.until < NOW) && (!state.ov || isOv(o));
     const gc = {}, cc = {}, lc = {};
     state.all.forEach((f) => {
-      if (!plexOk(f)) return;
+      if (!libOk(f)) return;
       const vis = visibleOffers(f).length;
       if (vis && pass(f, 'genre')) (f.genres || []).forEach((g) => { gc[g] = (gc[g] || 0) + 1; });
       if (vis && pass(f, 'land')) (f.countries || []).forEach((c) => { lc[c] = (lc[c] || 0) + 1; });
@@ -144,7 +144,7 @@
       li.innerHTML = `
         <span class="l-rating">${f.imdb_rating != null ? fmtRating(f.imdb_rating) : `<small>TMDB</small>${fmtRating(f.tmdb_rating)}`}${f.imdb_votes ? `<small>${fmtNum(f.imdb_votes)}</small>` : ''}</span>
         ${f.poster ? `<img src="${IMG}w92${esc(f.poster)}" alt="" loading="lazy">` : '<span class="l-noimg"></span>'}
-        <span class="l-title"><b>${esc(f.title)}</b><span>${esc(meta)}${inPlex(f) ? ' <small class="plex-have" title="Schon in Plex">✓ Plex</small>' : ''}</span></span>
+        <span class="l-title"><b>${esc(f.title)}</b><span>${esc(meta)}${inLib(f) ? ' <small class="lib-have" title="Schon in Jellyfin">✓ Jellyfin</small>' : ''}</span></span>
         <span class="l-channel">${esc(channels)}${onlyFile ? '<small>nur als Datei</small>' : ''}${u ? `<small class="${u - NOW < SOON ? 'soon' : ''}">bis ${fmtDay(u)}</small>` : ''}</span>`;
       li.addEventListener('click', () => select(i, { open: true, scroll: false }));
       li.addEventListener('keydown', (e) => { if (e.key === 'Enter') select(i, { open: true, scroll: false }); });
@@ -201,7 +201,9 @@
       const info = /^ARTE/i.test(o.channel)
         ? '<a class="info" href="daten.html#arte" title="Warum kein direkter Download bei ARTE?" aria-label="Info: Download bei ARTE">ⓘ</a>'
         : '';
-      const fileRow = files || info ? `<div class="files">${files ? `<span>⬇ Datei:</span>${files}${mvw}` : ''}${info}</div>` : '';
+      const cast = MKCast.button({ title: f.title, sub: [f.year, chName(o.channel)].filter(Boolean).join(' · '),
+        image: f.poster ? `${IMG}w500${f.poster}` : '', videos: o.videos || [] });
+      const fileRow = files || info ? `<div class="files">${files ? `<span>⬇ Datei:</span>${files}${cast}${mvw}` : ''}${info}</div>` : '';
       if (o.page_gone) {
         return `<div class="offer-box"><div class="offer offer-gone">${esc(chName(o.channel))}<small>nicht mehr in der Mediathek – Datei noch abrufbar</small></div>${fileRow}</div>`;
       }
@@ -213,7 +215,7 @@
       <p class="meta">${esc(meta)}</p>${credits(f.directors, f.cast, 'Regie')}
       <div class="ratings">${ratings.join('')}</div>
       ${f.overview ? `<p class="overview">${esc(f.overview)}</p>` : ''}${ytTrailer(f.trailer, f.backdrop)}
-      <div class="offers">${offers}</div>${plexRow(f)}
+      <div class="offers">${offers}</div>${libRow(f)}
       <p class="json-link"><a href="data/film/${f.tmdb_id}.json" target="_blank" rel="noopener" title="Alle Angaben zu diesem Film maschinenlesbar, inkl. Links zu den Videodateien">{ } Daten als JSON</a></p>`;
     backdrop.style.backgroundImage = f.backdrop ? `url(${IMG}w780${f.backdrop})` : '';
     cover.style.backgroundImage = f.backdrop ? `url(${IMG}w780${f.backdrop})` : '';
@@ -257,34 +259,34 @@
     window._paq?.push(['trackEvent', 'Trailer', 'abspielen', b.dataset.title]);
   });
 
-  function plexRow(f) {
-    if (!plex.lib) return '';
-    if (inPlex(f)) return '<p class="plex-row plex-have">✓ Schon in Plex</p>';
+  function libRow(f) {
+    if (!jelly.lib) return '';
+    if (inLib(f)) return '<p class="lib-row lib-have">✓ Schon in Jellyfin</p>';
     const o = dlOffer(f);
-    if (!o) return '<p class="plex-row">Nicht in Plex – keine ladbare Datei</p>';
-    const q = plex.queue[dlUrl(o)];
-    const label = !q ? `📥 In Plex laden <small>(${esc(chName(o.channel))})</small>`
-      : q.status === 'done' ? '✓ Geladen – Plex-Scan abwarten'
+    if (!o) return '<p class="lib-row">Nicht in Jellyfin – keine ladbare Datei</p>';
+    const q = jelly.queue[dlUrl(o)];
+    const label = !q ? `📥 In Jellyfin laden <small>(${esc(chName(o.channel))})</small>`
+      : q.status === 'done' ? '✓ Geladen – Jellyfin-Scan abwarten'
       : q.status === 'error' ? '⚠ Fehler – in der Downloadstation ansehen'
       : q.status === 'downloading' ? `⏳ Lädt …${q.percent != null ? ' ' + q.percent + ' %' : ''}`
       : '⏳ In der Warteschlange';
-    return `<p class="plex-row">Nicht in Plex · <button type="button" class="plex-dl" data-dl="${f.tmdb_id}" ${q && q.status !== 'error' ? 'disabled' : ''}>${label}</button></p>`;
+    return `<p class="lib-row">Nicht in Jellyfin · <button type="button" class="lib-dl" data-dl="${f.tmdb_id}" ${q && q.status !== 'error' ? 'disabled' : ''}>${label}</button></p>`;
   }
 
   if (LOCAL) {
     let pollTimer;
     const refresh = () => fetch(DS + 'status', { cache: 'no-store' }).then((r) => r.json()).then((d) => {
-      const first = !plex.lib;
-      if (d.plex) {
-        plex.lib = { tmdb: new Set(d.plex.tmdb), imdb: new Set(d.plex.imdb), titles: new Set(d.plex.titles) };
-        notPlexBtn.hidden = false;
+      const first = !jelly.lib;
+      if (d.library) {
+        jelly.lib = { tmdb: new Set(d.library.tmdb), imdb: new Set(d.library.imdb), titles: new Set(d.library.titles) };
+        notLibBtn.hidden = false;
       }
-      plex.queue = d.queue || {};
+      jelly.queue = d.queue || {};
       if (first && state.all.length) applyFilters(currentId());
       else if (state.films.length) renderDetail(state.films[state.current]);
       // solange etwas lädt, Fortschritt nachziehen
       clearTimeout(pollTimer);
-      if (Object.values(plex.queue).some((q) => q.status === 'pending' || q.status === 'downloading')) pollTimer = setTimeout(refresh, 3000);
+      if (Object.values(jelly.queue).some((q) => q.status === 'pending' || q.status === 'downloading')) pollTimer = setTimeout(refresh, 3000);
     }).catch(() => {});
     detail.addEventListener('click', (e) => {
       const b = e.target.closest('[data-dl]');
@@ -299,20 +301,20 @@
         .then((r) => r.json()).then(refresh)
         .catch(() => { b.textContent = '⚠ Downloadstation nicht erreichbar'; });
     });
-    // Filter „nicht in Plex“ (erscheint erst, wenn der Plex-Bestand geladen ist)
-    var notPlexBtn = document.createElement('button');
-    notPlexBtn.type = 'button';
-    notPlexBtn.hidden = true;
-    notPlexBtn.setAttribute('aria-pressed', 'false');
-    notPlexBtn.title = 'Nur Filme, die noch nicht in Plex liegen (nur lokal)';
-    notPlexBtn.textContent = '📥 nicht in Plex';
-    notPlexBtn.addEventListener('click', () => {
-      state.notPlex = !state.notPlex;
-      notPlexBtn.classList.toggle('is-active', state.notPlex);
-      notPlexBtn.setAttribute('aria-pressed', state.notPlex);
+    // Filter „nicht in Jellyfin“ (erscheint erst, wenn der Jellyfin-Bestand geladen ist)
+    var notLibBtn = document.createElement('button');
+    notLibBtn.type = 'button';
+    notLibBtn.hidden = true;
+    notLibBtn.setAttribute('aria-pressed', 'false');
+    notLibBtn.title = 'Nur Filme, die noch nicht in Jellyfin liegen (nur lokal)';
+    notLibBtn.textContent = '📥 nicht in Jellyfin';
+    notLibBtn.addEventListener('click', () => {
+      state.notLib = !state.notLib;
+      notLibBtn.classList.toggle('is-active', state.notLib);
+      notLibBtn.setAttribute('aria-pressed', state.notLib);
       applyFilters(currentId());
     });
-    state.refreshPlex = refresh;
+    state.refreshLib = refresh;
   }
 
   // ── Steuerung ──────────────────────────────────────────────────────────────
@@ -338,7 +340,7 @@
   const currentId = () => state.films[state.current]?.tmdb_id;
   const ovBtn = $('[data-ov]');
   const search = $('.search input');
-  if (LOCAL) { ovBtn.after(notPlexBtn); state.refreshPlex(); }
+  if (LOCAL) { ovBtn.after(notLibBtn); state.refreshLib(); }
   // Filter als URL-Parameter (teilbar, Lesezeichen): nur was vom Standard abweicht.
   //   ?imdb=7  &sortierung=wertung|neu|ablauf  &sender=ZDF,ARTE  &genre=Drama,Komödie
   //   &land=FR,IT  &fsk=12  &ov=1  &suche=…   (#film=<tmdb-id> bleibt wie gehabt im Hash)

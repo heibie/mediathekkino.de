@@ -34,7 +34,7 @@ jobs:
           python3 scripts/export_entries.py
 
           # Cache-Buster: CSS/JS mit Commit-Hash versionieren
-          sed -i "s#assets/style.css#assets/style.css?v=${GITHUB_SHA::8}#; s#assets/app.js#assets/app.js?v=${GITHUB_SHA::8}#; s#assets/serien.js#assets/serien.js?v=${GITHUB_SHA::8}#; s#assets/hoerspiele.js#assets/hoerspiele.js?v=${GITHUB_SHA::8}#; s#assets/statistik.js#assets/statistik.js?v=${GITHUB_SHA::8}#" index.html serien.html hoerspiele.html statistik.html page.php
+          sed -i "s#assets/style.css#assets/style.css?v=${GITHUB_SHA::8}#; s#assets/cast.js#assets/cast.js?v=${GITHUB_SHA::8}#; s#assets/app.js#assets/app.js?v=${GITHUB_SHA::8}#; s#assets/serien.js#assets/serien.js?v=${GITHUB_SHA::8}#; s#assets/hoerspiele.js#assets/hoerspiele.js?v=${GITHUB_SHA::8}#; s#assets/statistik.js#assets/statistik.js?v=${GITHUB_SHA::8}#" index.html serien.html hoerspiele.html statistik.html page.php
 
           # nur die statische Seite ausliefern
           # (data/hoerspiel/ und data/alle-hoerspiele.json lädt update.yml direkt hoch; als nicht

@@ -95,6 +95,10 @@ Viele Filme stehen schon vor der Fernsehausstrahlung in der Mediathek; dann wird
 
 Die Videodatei direkt beim Sender, in HD, falls vorhanden, und in allen verfügbaren Sprachfassungen (z. B. Originalversion mit Untertiteln). 
 
+### Wie bekomme ich einen Film auf den Fernseher?
+
+Über das Cast-Symbol neben „⬇ Datei“, bei Serien und Hörspielen neben den Links der Folge. In Chrome, Edge und auf Android geht das mit **Chromecast** (auch Fernseher mit Google TV), in Safari auf Mac, iPhone und iPad mit **AirPlay**. Abspielgerät und Fernseher müssen im selben WLAN sein. In Firefox fehlt das Symbol, weil der Browser beides nicht unterstützt.
+
 ### Warum kann ich einen Film bei ARTE nicht direkt runterladen? {#arte}
 
 Bei ARTE ist der Dateilink eine Stream-Playlist (`.m3u8`), die sich z. B. in VLC öffnen lässt. Außerdem gibt es auf der Seite von MediathekViewWeb die Möglichkeit den Film direkt in einem WebPlayer zu streamen. Dafür auf den Link „▶ MediathekViewWeb“ klicken. [Mehr Infos dazu und wie man die Datei trotzdem herunterladen kann](https://feddit.org/post/38291906). 

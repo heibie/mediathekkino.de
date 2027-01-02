@@ -68,6 +68,10 @@ Filmplakate und Szenenbilder werden direkt von den Servern von The Movie Databas
 
 Zu vielen Filmen und Serien gibt es einen Trailer, der bei YouTube liegt (Google Ireland Limited). Er wird **erst geladen, wenn Sie auf „Trailer abspielen“ klicken**; vorher werden keine Daten an YouTube übertragen. Nach dem Klick wird das Video über youtube-nocookie.com eingebunden, dabei werden Ihre IP-Adresse und technische Daten an YouTube/Google übermittelt, auch in die USA. Rechtsgrundlage ist Ihre Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO). Details: [Datenschutzerklärung von Google](https://policies.google.com/privacy). Trailer, die direkt aus einer Mediathek stammen, werden vom jeweiligen Sender geladen.
 
+## Google Cast (Chromecast) und AirPlay
+
+Filme, Serienfolgen und Hörspiele lassen sich über das Cast-Symbol an einen Fernseher senden. In Browsern mit **Chromecast**-Unterstützung wird dafür ein Skript von Google geladen (Google Ireland Limited), und zwar **erst, wenn Sie auf „Chromecast auswählen“ klicken**; vorher werden keine Daten an Google übertragen. Nach dem Klick werden Ihre IP-Adresse und technische Daten an Google übermittelt, auch in die USA. Rechtsgrundlage ist Ihre Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO). Details: [Datenschutzerklärung von Google](https://policies.google.com/privacy). Bei **AirPlay** (Safari) wird kein zusätzliches Skript geladen, das übernimmt Ihr Apple-Gerät. Die Videos und Hörspiele selbst kommen in beiden Fällen direkt vom jeweiligen Sender.
+
 ## Externe Links
 
 Erst wenn Sie einen Link zu einer Mediathek, zu IMDb, TMDB, Rotten Tomatoes, Metacritic oder filmdienst anklicken, verlassen Sie diese Website; dort gelten die Datenschutzbestimmungen des jeweiligen Anbieters.

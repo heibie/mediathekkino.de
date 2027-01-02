@@ -386,16 +386,16 @@ a { color: var(--accent-2); }
 .files a.info { font-size: 0.95rem; line-height: 1; opacity: 0.75; }
 .files a.info:hover { opacity: 1; text-decoration: none; }
 
-/* Nur lokal (mediatopp): Plex-Bestand + Download über die Downloadstation */
-.plex-have { color: #86efac; }
-.l-title small.plex-have { font-size: 0.75rem; margin-left: 0.3rem; }
-.plex-row { margin: 0.8rem 0 0; font-size: 0.9rem; color: var(--muted); }
-.plex-row.plex-have { color: #86efac; }
-.plex-dl { font: inherit; color: #0d0d12; background: var(--accent); border: 0; border-radius: 6px; padding: 0.3rem 0.7rem; cursor: pointer; }
-.plex-dl small { opacity: 0.7; }
-.plex-dl:disabled { background: #3a3a46; color: var(--muted); cursor: default; }
+/* Nur lokal (mediatopp): Jellyfin-Bestand + Download über die Downloadstation */
+.lib-have { color: #86efac; }
+.l-title small.lib-have { font-size: 0.75rem; margin-left: 0.3rem; }
+.lib-row { margin: 0.8rem 0 0; font-size: 0.9rem; color: var(--muted); }
+.lib-row.lib-have { color: #86efac; }
+.lib-dl { font: inherit; color: #0d0d12; background: var(--accent); border: 0; border-radius: 6px; padding: 0.3rem 0.7rem; cursor: pointer; }
+.lib-dl small { opacity: 0.7; }
+.lib-dl:disabled { background: #3a3a46; color: var(--muted); cursor: default; }
 
-/* hidden-Attribut gegen display:flex/inline-flex der Filter durchsetzen (FSK-Gruppe, „nicht in Plex“) */
+/* hidden-Attribut gegen display:flex/inline-flex der Filter durchsetzen (FSK-Gruppe, „nicht in Jellyfin“) */
 [hidden] { display: none !important; }
 
 /* Reiter Filme / Serien */
@@ -577,11 +577,33 @@ button.ep-dl:hover { border-color: var(--accent); }
 .ep-dl.have, .ep-dl.done { color: #86efac; }
 .ep-dl small { font-size: 0.65rem; margin-left: 0.1rem; }
 .ds-season { margin: 0.2rem 0.75rem 0.5rem; font-size: 0.8rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.4rem 0.8rem; align-items: center; }
-.ds-season .plex-dl { font-size: 0.8rem; }
-.l-title small.plex-part { font-size: 0.75rem; margin-left: 0.3rem; color: #fcd34d; }
-.l-title small.plex-have { color: #86efac; }
+.ds-season .lib-dl { font-size: 0.8rem; }
+.l-title small.lib-part { font-size: 0.75rem; margin-left: 0.3rem; color: #fcd34d; }
+.l-title small.lib-have { color: #86efac; }
 .ep-badge.ds-miss { background: rgba(252, 211, 77, 0.18); color: #fcd34d; }
 .ep-badge.ds-all { background: rgba(134, 239, 172, 0.15); color: #86efac; }
 /* Hörspiele: Download-Knopf vor dem Folgentitel, „alle Teile“ eines Werks (nur lokal) */
 .hs-ep-title .ep-dl { display: inline-block; min-width: 1.6rem; margin-right: 0.45rem; text-align: center; }
 .hs-ep-meta .ds-werk { font-size: 0.78rem; color: #fcd34d; white-space: nowrap; }
+
+/* An den Fernseher senden (assets/cast.js) */
+.cast-btn { display: inline-flex; align-items: center; padding: 0.1rem 0.25rem; border: 0; background: none; color: var(--accent-2); cursor: pointer; vertical-align: middle; }
+.cast-btn:hover, .cast-btn:focus-visible { color: var(--accent); }
+.ep-links .cast-btn, .hs-ep-meta .cast-btn { padding: 0 0.2rem; }
+.ep-links .cast-btn svg, .hs-ep-meta .cast-btn svg { width: 16px; height: 16px; }
+.cast-dialog { width: min(26rem, calc(100vw - 2rem)); padding: 1.2rem; border: 1px solid var(--line); border-radius: 10px; background: #16161d; color: var(--text); }
+.cast-dialog::backdrop { background: rgba(0, 0, 0, 0.65); }
+.cast-dialog h3 { display: flex; align-items: center; gap: 0.5rem; margin: 0 2rem 0.7rem 0; }
+.cast-dialog p { margin: 0 0 0.8rem; }
+.cast-dialog label { display: block; margin-bottom: 0.8rem; }
+.cast-dialog select { max-width: 100%; font: inherit; }
+.cast-dialog video { display: block; width: 100%; max-height: 40vh; margin-bottom: 0.8rem; background: #000; }
+.cast-close { position: absolute; top: 0.7rem; right: 0.7rem; padding: 0.3rem 0.5rem; border: 0; background: none; color: var(--muted); font-size: 1rem; cursor: pointer; }
+.cast-go { display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 0.8rem; padding: 0.55rem 0.9rem; border: 0; border-radius: 6px; background: var(--accent); color: #0d0d12; font: inherit; font-weight: 600; cursor: pointer; }
+.cast-go:disabled { opacity: 0.6; cursor: default; }
+.cast-remote { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.8rem; }
+.cast-remote[hidden] { display: none; }
+.cast-remote button { padding: 0.35rem 0.6rem; border: 1px solid var(--line); border-radius: 6px; background: none; color: var(--text); font: inherit; font-size: 0.85rem; cursor: pointer; }
+.cast-hint { color: var(--muted); font-size: 0.78rem; }
+.cast-hint a { color: var(--accent-2); }
+.cast-dialog .cast-status { margin: 0; min-height: 1.3em; font-size: 0.88rem; }
