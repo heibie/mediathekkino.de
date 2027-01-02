@@ -117,13 +117,10 @@ Bitte beachten:
 
 - **Selten abrufen:** Die Daten ändern sich in der Regel zweimal am Tag. Bitte die Datei zwischenspeichern und beim nächsten Abruf den Header `If-Modified-Since` mitschicken. Ist nichts neu, antwortet der Server mit `304` und überträgt keine Daten. Komprimierung (gzip) ist eingeschaltet.
 - **Ablaufdatum prüfen:** Angebote können zwischen zwei Datenläufen verschwinden, maßgeblich ist `available_until`.
-- **Nicht-kommerziell:** TMDB- und IMDb-Daten dürfen nur nicht-kommerziell genutzt werden, und beide Quellen müssen in der App genannt werden. Für alles andere, auch Werbung oder Kaufpreise, bitte die Rechte direkt dort klären.
+- **Nur nicht-kommerziell:** Die Daten dürfen nur für nicht-kommerzielle Apps und Dienste genutzt werden, also ohne Kaufpreis, Abo oder Werbung. Das geben auch die Bedingungen von TMDB und IMDb vor (siehe Tabelle oben).
+- **Quellen nennen:** Bitte in der App gut sichtbar auf [mediathekkino.de](https://mediathekkino.de) als Quelle verweisen und außerdem TMDB und IMDb nennen.
 
 Die Dateien `films.json`, `series.json` und `hoerspiele.json` sind für diese Webseite gedacht, ihr Aufbau kann sich jederzeit ändern. Über eine kurze Nachricht an [kontakt@bielinski.de](mailto:kontakt@bielinski.de) freue ich mich, dann kann ich bei Änderungen Bescheid geben.
-
-### Gibt es die Daten auch maschinenlesbar?
-
-Ja, als Gesamtdatei je Bereich, siehe [Hinweise für Entwickler](#entwickler). Für die Weiterverwendung gelten die Bedingungen der jeweiligen Quellen (siehe Tabelle oben), insbesondere sind TMDB- und IMDb-Daten nur nicht-kommerziell nutzbar.
 
 ## Technik
 
