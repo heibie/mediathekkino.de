@@ -59,6 +59,7 @@ jobs:
       # Serien: eigener Schritt, ein Fehler hier darf den Filmlauf nicht verhindern
       # (dann bleibt die bisherige series.json stehen)
       - name: Seriendaten bauen
+        id: serien
         continue-on-error: true
         timeout-minutes: 30
         env:
@@ -68,6 +69,7 @@ jobs:
         run: python3 scripts/build_series.py
 
       - name: Serien-Feed bauen
+        id: serien_feed
         continue-on-error: true
         run: python3 scripts/feed_series.py
 
@@ -79,12 +81,14 @@ jobs:
         run: python3 scripts/build_hoerspiele.py
 
       - name: Hörspiel-Feed bauen
+        id: hoerspiele_feed
         if: steps.hoerspiele.outcome == 'success'
         continue-on-error: true
         run: python3 scripts/feed_hoerspiele.py
 
       # Kennzahlen für statistik.html (braucht die Hörspiel-Details aus diesem Lauf)
       - name: Statistik bauen
+        id: statistik
         if: steps.hoerspiele.outcome == 'success'
         continue-on-error: true
         run: python3 scripts/build_stats.py
@@ -92,6 +96,7 @@ jobs:
       # Details pro Reihe (data/hoerspiel/, ~18 MB) sind nicht im Git → direkt auf den Server;
       # die Übersicht data/hoerspiele.json kommt mit dem Commit über deploy.yml nach
       - name: Hörspiel-Details hochladen
+        id: hoerspiele_upload
         if: steps.hoerspiele.outcome == 'success'
         continue-on-error: true
         env:
@@ -113,6 +118,7 @@ jobs:
 
       # Grenzfälle der Schlagwort-Erkennung (mögliche neue Hörspielreihen) → Issue zum Prüfen
       - name: Hörspiel-Kandidaten melden
+        id: kandidaten
         if: steps.hoerspiele.outcome == 'success'
         continue-on-error: true
         env:
@@ -152,4 +158,24 @@ jobs:
             git commit -m "data: Filmdaten aktualisiert ($(date -u +'%Y-%m-%d %H:%M') UTC)"
             git pull --rebase   # falls während des Laufs Code gepusht wurde
             git push
+          fi
+
+      # Die Schritte oben laufen mit continue-on-error, damit ein Ausfall den Rest nicht verhindert.
+      # Damit er nicht unbemerkt bleibt: Lauf am Ende (nach dem Speichern) als fehlgeschlagen markieren.
+      - name: Ausgefallene Schritte melden
+        env:
+          ERGEBNIS: |
+            Seriendaten=${{ steps.serien.outcome }}
+            Serien-Feed=${{ steps.serien_feed.outcome }}
+            Hörspieldaten=${{ steps.hoerspiele.outcome }}
+            Hörspiel-Feed=${{ steps.hoerspiele_feed.outcome }}
+            Statistik=${{ steps.statistik.outcome }}
+            Hörspiel-Details=${{ steps.hoerspiele_upload.outcome }}
+            Hörspiel-Kandidaten=${{ steps.kandidaten.outcome }}
+        run: |
+          echo "$ERGEBNIS"
+          AUS=$(echo "$ERGEBNIS" | grep -E '=(failure|cancelled)$' | cut -d= -f1 | paste -sd, - || true)
+          if [ -n "$AUS" ]; then
+            echo "::error title=Datenlauf unvollständig::Ausgefallen: $AUS. Alles andere wurde gespeichert, für diese Teile bleibt der alte Stand online."
+            exit 1
           fi
